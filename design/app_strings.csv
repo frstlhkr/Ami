@@ -1,0 +1,348 @@
+key,en,fr,ar
+action_answer_call,Answer reminder call,"""Répondre à l'appel de rappel""",الرد على مكالمة التذكير
+action_cancel_reminder,Cancel reminder,Annuler le rappel,إلغاء التذكير
+action_decline,Decline,Refuser,رفض
+action_done,Done,Fait,تم
+action_end_call,End call,Raccrocher,إنهاء المكالمة
+action_open,Open,Ouvrir,فتح
+action_play,Play,Écouter,تشغيل
+action_repeat,Repeat,Répéter,إعادة
+action_snooze,Snooze,Reporter,تأجيل
+action_stop,Stop,Arrêter,إيقاف
+action_stop_listening,Stop listening,"""Arrêter l'écoute""",إيقاف الاستماع
+activation_phrase,Activation phrase,"""Phrase d'activation""",عبارة التفعيل
+activation_phrase_hint,"Short, distinctive phrases work best (2–3 words). Detection runs on your phone only.",Les phrases courtes et distinctives fonctionnent mieux (2–3 mots). La détection se fait uniquement sur ton téléphone.,العبارات القصيرة والمميزة تعمل بشكل أفضل (كلمتان أو ثلاث). يتم الاكتشاف على هاتفك فقط.
+activation_sound,Beep when activated,"""Bip à l'activation""",صوت تنبيه عند التفعيل
+alarms_rearmed,All alarms re-armed from the database.,Toutes les alarmes ont été reprogrammées depuis la base de données.,تمت إعادة جدولة جميع المنبهات من قاعدة البيانات.
+alert_title,Ami is reminding you,Ami te rappelle,آمي يذكّرك
+all_data_deleted,All reminders and history were deleted.,"""Tous les rappels et l'historique ont été supprimés.""",تم حذف جميع التذكيرات والسجل.
+always_confirm,Always confirm before saving,"""Toujours confirmer avant d'enregistrer""",التأكيد دائماً قبل الحفظ
+always_confirm_desc,Ami already asks whenever something is uncertain.,"""Ami demande déjà dès qu'un élément est incertain.""",آمي يسأل بالفعل كلما كان هناك شيء غير مؤكد.
+app_name,Ami,Ami,آمي
+ask_delivery_each_time,Ask how to remind me each time,Me demander le mode de rappel à chaque fois,اسألني عن طريقة التذكير في كل مرة
+ask_delivery_each_time_desc,"""When you don't say \""by call\"", \""out loud\"" or \""notification\"".""","Quand tu ne précises pas « par appel », « à voix haute » ou « notification ».",عندما لا تذكر «بمكالمة» أو «بالصوت» أو «بإشعار».
+assistant_empty,"Say or type something like \""Remind me in 30 minutes to take my medicine\"".",Dis ou écris par exemple « Rappelle-moi dans 30 minutes de prendre mon médicament ».,قل أو اكتب مثلاً «ذكرني بعد نصف ساعة أن أتناول دوائي».
+assistant_role_button,Choose Ami as assistant,Choisir Ami comme assistant,اختيار آمي كمساعد
+assistant_role_on,"""Ami is your phone's assistant. Long-press Home or the power button (or swipe up from a bottom corner) and Ami starts listening instantly — no errors, no extra steps.""","""Ami est l'assistant du téléphone. Appui long sur Accueil ou le bouton marche (ou balayage depuis un coin inférieur) et Ami écoute aussitôt.""",آمي هو مساعد هاتفك. اضغط مطولاً على زر الرئيسية أو زر التشغيل (أو اسحب من الزاوية السفلية) وسيبدأ آمي بالاستماع فوراً.
+assistant_role_text,"""Android only lets the phone's chosen assistant respond to the system shortcut. Choose Ami in “Digital assistant app”, then long-press Home or the power button to talk to Ami from anywhere, even from other apps.""","""Android ne laisse que l'assistant choisi répondre au raccourci système. Choisis Ami dans « Application d'assistant numérique », puis fais un appui long sur Accueil ou le bouton marche pour parler à Ami de partout.""",يسمح أندرويد فقط للمساعد المختار بالاستجابة لاختصار النظام. اختر آمي في «تطبيق المساعد الرقمي»، ثم اضغط مطولاً على زر الرئيسية أو زر التشغيل للتحدث مع آمي من أي مكان.
+assistant_role_title,Like “Hey Google”: make Ami your assistant,"""Comme « Ok Google » : fais d'Ami ton assistant""",مثل «Hey Google»: اجعل آمي مساعدك
+assistant_tip_text,"""Set Ami as your phone's assistant: long-press Home (or the power button) and Ami starts listening — like “Hey Google”.""",Définis Ami comme assistant du téléphone : appui long sur Accueil (ou le bouton marche) et Ami écoute — comme « Ok Google ».,اجعل آمي مساعد هاتفك: اضغط مطولاً على زر الرئيسية (أو زر التشغيل) وسيبدأ آمي بالاستماع — مثل «Hey Google».
+assistant_tip_title,Talk to Ami from anywhere,"""Parle à Ami de n'importe où""",تحدث مع آمي من أي مكان
+assistant_title,Talk to Ami,Parler à Ami,تحدث مع آمي
+audio_stream,Play spoken reminders on,Diffuser les rappels vocaux sur,تشغيل التذكيرات الصوتية عبر
+back,Back,Retour,رجوع
+background_listening,Background activation,Activation en arrière-plan,التفعيل في الخلفية
+background_listening_desc,"Listen for the activation phrase, even with the screen off. Uses more battery and shows a permanent notification.","""Écouter la phrase d'activation, même écran éteint. Consomme plus de batterie et affiche une notification permanente.""",الاستماع لعبارة التفعيل حتى مع إطفاء الشاشة. يستهلك بطارية أكثر ويعرض إشعاراً دائماً.
+background_needs_model,Requires an offline speech model for the recognition language.,Nécessite un modèle vocal hors ligne pour la langue de reconnaissance.,يتطلب نموذج كلام دون اتصال للغة التعرّف.
+backup,Backup,Sauvegarde,النسخ الاحتياطي
+battery_guidance,Battery & reliability guidance,Conseils batterie et fiabilité,إرشادات البطارية والموثوقية
+call_in_progress,Reminder call in progress,Appel de rappel en cours,مكالمة تذكير جارية
+call_incoming_title,Reminder call from Ami,"""Appel de rappel d'Ami""",مكالمة تذكير من آمي
+call_missed_title,Missed reminder call,Appel de rappel manqué,مكالمة تذكير فائتة
+call_mode_explain,"Reminder calls are simulated inside Ami: an incoming-call style screen rings, and Ami speaks the reminder when you answer. No real phone call is made, no SIM or network is used, and nothing is charged.","""Les appels de rappel sont simulés dans Ami : un écran d'appel entrant sonne et Ami lit le rappel quand tu réponds. Aucun vrai appel téléphonique n'est passé, aucune carte SIM ni réseau n'est utilisé, rien n'est facturé.""",مكالمات التذكير محاكاة داخل آمي: ترن شاشة تشبه المكالمة الواردة، ويقرأ آمي التذكير عند الرد. لا يتم إجراء أي مكالمة هاتفية حقيقية، ولا تُستخدم شريحة SIM أو الشبكة، ولا توجد أي رسوم.
+call_not_real,Simulated reminder call — not a real phone call,Appel de rappel simulé — pas un vrai appel téléphonique,مكالمة تذكير محاكاة — ليست مكالمة هاتفية حقيقية
+cancel,Cancel,Annuler,إلغاء
+channel_calls,Reminder calls,Appels de rappel,مكالمات التذكير
+channel_listening,Background activation,Activation en arrière-plan,التفعيل في الخلفية
+channel_reminders,Reminders,Rappels,التذكيرات
+channel_reminders_silent,Spoken reminders,Rappels vocaux,التذكيرات الصوتية
+channel_speaking,Speaking a reminder,"""Lecture d'un rappel""",قراءة تذكير
+channel_status,Status & missed reminders,État et rappels manqués,الحالة والتذكيرات الفائتة
+clear_history,Clear history,"""Effacer l'historique""",مسح السجل
+close,Close,Fermer,إغلاق
+conversation,Conversation,Conversation,المحادثة
+crash_text,Sorry! A technical report was saved on your phone only. You can share it so the problem can be fixed.,Désolé ! Un rapport technique a été enregistré uniquement sur ton téléphone. Tu peux le partager pour corriger le problème.,عذراً! تم حفظ تقرير تقني على هاتفك فقط. يمكنك مشاركته لإصلاح المشكلة.
+crash_title,Ami closed unexpectedly,"""Ami s'est fermé de façon inattendue""",أُغلق آمي بشكل غير متوقع
+custom_template,Custom message,Message personnalisé,رسالة مخصصة
+custom_template_hint,Use {task} where the reminder should go.,"""Utilise {task} à l'endroit du rappel.""",استخدم {task} في مكان نص التذكير.
+default_delivery,Default delivery mode,Mode de rappel par défaut,طريقة التذكير الافتراضية
+default_period_times,Default times for vague moments,Heures par défaut pour les moments vagues,أوقات افتراضية للأوقات غير المحددة
+default_period_times_desc,"E.g. \""tomorrow morning\"" → 09:00. When off, Ami asks for the time.","""Ex. « demain matin » → 09:00. Désactivé, Ami demande l'heure.""",مثلاً «غداً صباحاً» ← 09:00. عند الإيقاف، يسأل آمي عن الساعة.
+default_popup_window_title,Pop-Up Window,Fenêtre pop-up,نافذة منبثقة
+default_snooze,Default snooze,Report par défaut,مدة التأجيل الافتراضية
+delete,Delete,Supprimer,حذف
+delete_all_confirm,This permanently deletes every reminder and the whole history from this phone. Continue?,"""Cela supprime définitivement tous les rappels et tout l'historique de ce téléphone. Continuer ?""",سيؤدي هذا إلى حذف جميع التذكيرات والسجل بالكامل من هذا الهاتف نهائياً. هل تريد المتابعة؟
+delete_all_data,Delete all my data,Supprimer toutes mes données,حذف جميع بياناتي
+delete_all_data_desc,"Removes reminders, history and scheduled alarms. Speech models can be removed in Language & voice.","""Supprime les rappels, l'historique et les alarmes programmées. Les modèles vocaux se suppriment dans Langue et voix.""",يحذف التذكيرات والسجل والمنبهات المجدولة. يمكن حذف نماذج الكلام من قسم اللغة والصوت.
+delete_confirm_title,Delete this reminder?,Supprimer ce rappel ?,حذف هذا التذكير؟
+delete_data,Delete data,Supprimer les données,حذف البيانات
+delivered_at,Delivered %s,Délivré le %s,تم التذكير في %s
+delivery_mode,How should Ami remind you?,Comment Ami doit-il te le rappeler ?,كيف يذكّرك آمي؟
+diag_alarms,Alarms,Alarmes,المنبهات
+diag_alarms_count,%1$d of %2$d active reminders have an alarm set.,%1$d rappels actifs sur %2$d ont une alarme programmée.,%1$d من أصل %2$d تذكيرات نشطة لديها منبه مجدول.
+diag_alarms_scheduled,Scheduled alarms,Alarmes programmées,المنبهات المجدولة
+diag_battery,Battery optimization,Optimisation de la batterie,تحسين البطارية
+diag_battery_ok,Ami is not restricted.,"""Ami n'est pas restreint.""",آمي غير مقيّد.
+diag_battery_restricted,"""Android may delay or stop Ami in the background. Choose \""Don't optimize\"" / \""Unrestricted\"" for best reliability.""",Android peut retarder ou arrêter Ami en arrière-plan. Choisis « Ne pas optimiser » / « Sans restriction » pour plus de fiabilité.,قد يؤخر أندرويد آمي أو يوقفه في الخلفية. اختر «عدم التحسين» / «غير مقيّد» لموثوقية أفضل.
+diag_device,Device,Appareil,الجهاز
+diag_exact,Exact alarms,Alarmes exactes,المنبهات الدقيقة
+diag_exact_missing,"Not allowed: reminders may arrive several minutes late. Enable \""Alarms & reminders\"" for Ami.",Non autorisé : les rappels peuvent arriver avec plusieurs minutes de retard. Active « Alarmes et rappels » pour Ami.,غير مسموح: قد تصل التذكيرات متأخرة عدة دقائق. فعّل «المنبهات والتذكيرات» لآمي.
+diag_exact_ok,"Allowed: reminders fire on time, even in Doze mode.","""Autorisé : les rappels se déclenchent à l'heure, même en mode Doze.""",مسموح: تعمل التذكيرات في وقتها حتى في وضع السكون.
+diag_fullscreen,Full-screen reminders,Rappels plein écran,التذكيرات بملء الشاشة
+diag_fullscreen_missing,Not allowed: the reminder call / spoken reminder screen will appear as a notification instead.,"""Non autorisé : l'écran d'appel / de rappel vocal s'affichera comme une notification.""",غير مسموح: ستظهر شاشة مكالمة التذكير أو التذكير الصوتي كإشعار بدلاً من ذلك.
+diag_limitations,Known limitations,Limites connues,القيود المعروفة
+diag_mic,Microphone,Microphone,الميكروفون
+diag_mic_missing,Needed for voice commands. Typing still works.,Nécessaire pour les commandes vocales. La saisie au clavier fonctionne toujours.,مطلوب للأوامر الصوتية. الكتابة تعمل دائماً.
+diag_model_for,Offline model (%s),Modèle hors ligne (%s),نموذج دون اتصال (%s)
+diag_notifications,Notifications,Notifications,الإشعارات
+diag_notifications_missing,Blocked: reminders cannot be shown!,"""Bloquées : les rappels ne peuvent pas s'afficher !""",محظورة: لا يمكن عرض التذكيرات!
+diag_permissions,Permissions,Autorisations,الأذونات
+diag_speech,Speech,Voix,الكلام
+diag_system_maybe_online,"Available, but may use the network on this device. Prefer an offline Vosk model.","Disponible, mais peut utiliser le réseau sur cet appareil. Préfère un modèle Vosk hors ligne.",متاح، لكنه قد يستخدم الشبكة على هذا الجهاز. يُفضّل نموذج Vosk دون اتصال.
+diag_system_none,Not available on this device.,Non disponible sur cet appareil.,غير متاح على هذا الجهاز.
+diag_system_ondevice,On-device recognizer available (offline).,"""Reconnaissance sur l'appareil disponible (hors ligne).""",يتوفر تعرّف على الجهاز (دون اتصال).
+diag_system_recognizer,Android speech recognizer,Reconnaissance vocale Android,التعرّف على الكلام في أندرويد
+diag_tts,Text-to-speech engine,Moteur de synthèse vocale,محرك تحويل النص إلى كلام
+diag_tts_lang,Voice (%s),Voix (%s),الصوت (%s)
+download,Download,Télécharger,تنزيل
+download_consent_text,"This downloads about %1$d MB from %2$s (the Vosk project). It is the only feature of Ami that uses the Internet. No reminder, audio or personal data is sent. After installation, recognition works fully offline.","""Cela télécharge environ %1$d Mo depuis %2$s (projet Vosk). C'est la seule fonction d'Ami qui utilise Internet. Aucun rappel, audio ni donnée personnelle n'est envoyé. Après l'installation, la reconnaissance fonctionne entièrement hors ligne.""",سيتم تنزيل نحو %1$d ميغابايت من %2$s (مشروع Vosk). هذه هي الميزة الوحيدة في آمي التي تستخدم الإنترنت. لا يتم إرسال أي تذكير أو صوت أو بيانات شخصية. بعد التثبيت، يعمل التعرّف دون اتصال بالكامل.
+download_consent_title,Download offline speech model?,Télécharger le modèle vocal hors ligne ?,تنزيل نموذج الكلام دون اتصال؟
+dynamic_color,Colors from my wallpaper,"""Couleurs de mon fond d'écran""",ألوان من خلفية الشاشة
+dynamic_color_desc,Use Material You colors (Android 12+).,Utiliser les couleurs Material You (Android 12+).,استخدام ألوان Material You (أندرويد 12+).
+edit,Edit,Modifier,تعديل
+edit_reminder,Edit reminder,Modifier le rappel,تعديل التذكير
+engine_auto,Automatic,Automatique,تلقائي
+engine_dialog,Phone voice input,Saisie vocale du téléphone,الإدخال الصوتي للهاتف
+engine_explain,"""Automatic uses the offline Vosk model when installed, otherwise Android's recognizer (on-device when available).""","""Automatique utilise le modèle Vosk hors ligne s'il est installé, sinon la reconnaissance d'Android (sur l'appareil si disponible).""",الوضع التلقائي يستخدم نموذج Vosk دون اتصال إذا كان مثبتاً، وإلا يستخدم مُعرِّف أندرويد (على الجهاز إن توفر).
+engine_in_use,Recognizer: %s,Reconnaissance : %s,المُعرِّف: %s
+engine_maybe_online,may use the network,peut utiliser le réseau,قد يستخدم الشبكة
+engine_none,No speech recognizer available — you can still type.,Aucune reconnaissance vocale disponible — tu peux toujours écrire.,لا يوجد مُعرِّف كلام متاح — يمكنك الكتابة دائماً.
+engine_system,Android,Android,أندرويد
+engine_vosk,Vosk (offline),Vosk (hors ligne),Vosk (دون اتصال)
+error_a11y_label,Error: invalid,Erreur : Non valide,خطأ: غير صالح
+error_duplicate,You already have this exact reminder.,Tu as déjà exactement ce rappel.,لديك هذا التذكير بالفعل.
+error_empty_text,Please write what to remind you about.,Écris ce dont tu veux te souvenir.,اكتب ما الذي تريد التذكير به.
+error_icon_content_description,Error,Erreur,خطأ
+error_past,This time is already in the past.,Cette heure est déjà passée.,هذا الوقت قد مضى بالفعل.
+every_n,Repeat every,Répéter tous les,التكرار كل
+export_done,Reminders exported.,Rappels exportés.,تم تصدير التذكيرات.
+export_failed,Export failed,"""Échec de l'export""",فشل التصدير
+export_reminders,Export reminders (JSON),Exporter les rappels (JSON),تصدير التذكيرات (JSON)
+exposed_dropdown_menu_content_description,Show dropdown menu,Afficher le menu déroulant,عرض القائمة المنسدلة
+filter_all,All,Tous,الكل
+filter_recurring,Recurring,Récurrents,متكررة
+filter_today,Today,"""Aujourd'hui""",اليوم
+follow_timezone,"""Follow the phone's time zone""",Suivre le fuseau horaire du téléphone,اتباع المنطقة الزمنية للهاتف
+follow_timezone_desc,"\""Every day at 8:00\"" stays at 8:00 local time when you travel. \""In 30 minutes\"" reminders never move.",« Tous les jours à 8:00 » reste à 8:00 heure locale en voyage. Les rappels « dans 30 minutes » ne bougent jamais.,«كل يوم على الساعة 8:00» يبقى على 8:00 بالتوقيت المحلي عند السفر. تذكيرات «بعد 30 دقيقة» لا تتغير أبداً.
+get_offline_model,Get an offline model,Obtenir un modèle hors ligne,الحصول على نموذج دون اتصال
+grant,Allow,Autoriser,السماح
+granted,Allowed,Autorisé,مسموح
+greet_afternoon,Good afternoon 👋,Bon après-midi 👋,مساء الخير 👋
+greet_evening,Good evening 🌙,Bonsoir 🌙,مساء الخير 🌙
+greet_morning,Good morning ☀️,Bonjour ☀️,صباح الخير ☀️
+greet_night,"Hello, night owl 🌙",Bonne nuit 🌙,تصبح على خير 🌙
+hero_subtitle,Just say it naturally — like “remind me tomorrow at 8 to call my brother”.,"""Dis-le simplement — « rappelle-moi demain à 8 h d'appeler mon frère ».""",قلها ببساطة — «ذكرني غدا على الساعة الثامنة أن أتصل بأخي».
+hero_subtitle_memo,"""Record your own voice — I'll play it back at the right time.""",Enregistre ta propre voix — je te la ferai réécouter au bon moment.,سجّل صوتك — وسأعيد تشغيله في الوقت المناسب.
+hero_title,What should I remember for you?,De quoi dois-je me souvenir pour toi ?,بماذا أذكّرك؟
+history_empty,No history yet.,"""Pas encore d'historique.""",لا يوجد سجل بعد.
+home_greeting,"""Hi! I'm Ami 👋""","""Salut ! Moi c'est Ami 👋""",مرحباً! أنا آمي 👋
+home_setup_needed,A few settings need your attention,Quelques réglages demandent ton attention,بعض الإعدادات تحتاج إلى انتباهك
+home_setup_needed_desc,Tap to make sure your reminders are delivered on time.,"""Appuie pour t'assurer que tes rappels arrivent à l'heure.""",اضغط للتأكد من وصول تذكيراتك في وقتها.
+home_subtitle,Tap the microphone and tell me what to remember.,Appuie sur le micro et dis-moi ce dont je dois me souvenir.,اضغط على الميكروفون وأخبرني بما يجب أن أتذكره.
+import_done,%d reminders imported.,%d rappels importés.,تم استيراد %d من التذكيرات.
+import_failed,Import failed,"""Échec de l'import""",فشل الاستيراد
+import_reminders,Import reminders,Importer des rappels,استيراد التذكيرات
+import_zip,Import .zip,Importer un .zip,استيراد ملف ‎.zip
+in_progress,In progress,En cours,قيد التقدم
+indeterminate,Partially checked,Partiellement coché,تم وضع علامة في المربّع بشكل جزئي
+install_voice_data,Install voice data,Installer les données vocales,تثبيت بيانات الصوت
+last_heard,Last heard,Dernière écoute,آخر ما سُمع
+limitations_text,"""• Android can delay or stop background apps (battery savers, manufacturer restrictions). Ami re-arms alarms after reboot, updates, time changes and on every launch, but delivery cannot be guaranteed on every configuration.
+• Without exact-alarm access, reminders may be a few minutes late.
+• Force-stopping Ami cancels all alarms until you open it again.
+• Background activation needs an offline model, a permanent notification, and must be started while Ami is open; after a reboot you'll be asked to resume it with one tap.
+• Offline recognition quality depends on the model; Arabic models are large and dialect-specific.
+• Spoken reminders depend on an installed offline TextToSpeech voice for the language.
+• Reminder calls are simulated in the app; no real phone call is made.""","""• Android peut retarder ou arrêter les applis en arrière-plan (économiseurs de batterie, restrictions du fabricant). Ami reprogramme les alarmes après un redémarrage, une mise à jour, un changement d'heure et à chaque ouverture, mais la délivrance ne peut pas être garantie sur toutes les configurations.
+• Sans accès aux alarmes exactes, les rappels peuvent avoir quelques minutes de retard.
+• Forcer l'arrêt d'Ami annule toutes les alarmes jusqu'à sa prochaine ouverture.
+• L'activation en arrière-plan nécessite un modèle hors ligne, une notification permanente, et doit être démarrée avec Ami ouvert ; après un redémarrage, il te sera proposé de la reprendre d'un geste.
+• La qualité de reconnaissance hors ligne dépend du modèle ; les modèles arabes sont volumineux et propres à un dialecte.
+• Les rappels vocaux nécessitent une voix de synthèse hors ligne installée pour la langue.
+• Les appels de rappel sont simulés dans l'appli ; aucun vrai appel n'est passé.""","""• قد يؤخر أندرويد التطبيقات في الخلفية أو يوقفها (موفر البطارية وقيود الشركة المصنعة). يعيد آمي جدولة المنبهات بعد إعادة التشغيل والتحديثات وتغيير الوقت وعند كل فتح، لكن لا يمكن ضمان التذكير في جميع الإعدادات.
+• بدون إذن المنبهات الدقيقة، قد تتأخر التذكيرات بضع دقائق.
+• فرض إيقاف آمي يلغي جميع المنبهات حتى تفتحه مجدداً.
+• يتطلب التفعيل في الخلفية نموذجاً دون اتصال وإشعاراً دائماً، ويجب بدؤه وآمي مفتوح؛ بعد إعادة التشغيل سيُطلب منك استئنافه بلمسة واحدة.
+• تعتمد جودة التعرّف دون اتصال على النموذج؛ النماذج العربية كبيرة الحجم وخاصة بلهجة معينة.
+• تعتمد التذكيرات الصوتية على وجود صوت تحويل نص إلى كلام مثبت دون اتصال للغة.
+• مكالمات التذكير محاكاة داخل التطبيق؛ لا يتم إجراء أي مكالمة حقيقية."""
+listening_command,"""I'm listening…""","""Je t'écoute…""",أنا أستمع…
+listening_paused,Paused while the app uses the microphone,"""En pause pendant que l'appli utilise le micro""",متوقف مؤقتاً أثناء استخدام التطبيق للميكروفون
+listening_starting,Starting…,Démarrage…,جارٍ البدء…
+listening_text,Say “%s” to talk to Ami,Dis « %s » pour parler à Ami,قل «%s» للتحدث مع آمي
+listening_title,Ami is listening for its name,Ami écoute son nom,آمي يستمع لاسمه
+memo_auto_stop,Stop recording automatically,"""Arrêter l'enregistrement automatiquement""",إيقاف التسجيل تلقائياً
+memo_auto_stop_desc,When you stop talking for 2 seconds.,Quand tu te tais pendant 2 secondes.,عندما تتوقف عن الكلام لمدة ثانيتين.
+memo_autostop_hint,Recording stops by itself when you stop talking.,"""L'enregistrement s'arrête tout seul quand tu te tais.""",يتوقف التسجيل تلقائياً عندما تتوقف عن الكلام.
+memo_done_talking,"""I'm done""","""J'ai fini""",انتهيت
+memo_error_mic,"""I can't use the microphone. Please allow it in settings.""",Je ne peux pas utiliser le micro. Autorise-le dans les réglages.,لا أستطيع استخدام الميكروفون. يرجى السماح به من الإعدادات.
+memo_error_short,That recording was too short. Tap the microphone to try again.,Enregistrement trop court. Appuie sur le micro pour réessayer.,التسجيل قصير جداً. اضغط على الميكروفون للمحاولة مجدداً.
+memo_error_time,"""I didn't catch the time. Pick it below.""","""Je n'ai pas compris l'heure. Choisis-la ci-dessous.""",لم أفهم الوقت. اختره أدناه.
+memo_intro_setting,Friendly intro before my recording,Petite intro avant mon enregistrement,مقدمة ودية قبل تسجيلي
+memo_intro_setting_desc,"""“Hey buddy! Here's the reminder you recorded…”""",« Coucou ! Voici le rappel que tu as enregistré… »,«أهلاً يا صديقي! هذا هو التذكير الذي سجّلته…»
+memo_label_optional,Title (optional),Titre (facultatif),العنوان (اختياري)
+memo_mode,Microphone records my voice,Le micro enregistre ma voix,الميكروفون يسجّل صوتي
+memo_mode_desc,"Instead of understanding words, Ami records you and only asks when to play it back.","""Au lieu de comprendre les mots, Ami t'enregistre et demande seulement quand te le faire réécouter.""",بدلاً من فهم الكلمات، يسجّلك آمي ويسأل فقط متى يعيد تشغيله.
+memo_ready_title,Tap to record,Appuie pour enregistrer,اضغط للتسجيل
+memo_recording_hint,"""Say your reminder in your own words. I'll replay it exactly as you said it.""",Dis ton rappel avec tes mots. Je te le ferai réécouter tel quel.,قل تذكيرك بكلماتك. سأعيد تشغيله كما قلته تماماً.
+memo_recording_title,"""I'm recording your voice…""","""J'enregistre ta voix…""",أسجّل صوتك…
+memo_redo,Redo,Refaire,إعادة
+memo_save,Save voice reminder,Enregistrer le rappel vocal,حفظ التذكير الصوتي
+memo_saved,"""Done! I'll play your recording""","""C'est noté ! Je te ferai écouter ton enregistrement""",تم! سأشغّل تسجيلك
+memo_say_time,Say when (e.g. “tomorrow at 8”),Dis quand (ex. « demain à 8 h »),قل متى (مثلاً «غداً على الساعة 8»)
+memo_start,Start recording,"""Commencer l'enregistrement""",بدء التسجيل
+memo_when_title,When should I play it back?,Quand dois-je te le faire réécouter ?,متى أعيد تشغيله لك؟
+memo_your_recording,Your recording,Ton enregistrement,تسجيلك
+message_style,Message style,Style des messages,أسلوب الرسائل
+mic_button_desc,Start talking to Ami,Commencer à parler à Ami,ابدأ التحدث مع آمي
+mic_hint,Tap to talk,Appuie pour parler,اضغط للتحدث
+mic_hint_memo,Tap to record,Appuie pour enregistrer,اضغط للتسجيل
+minutes_short,%d min,%d min,%d د
+mode_call,Reminder call,Appel de rappel,مكالمة تذكير
+mode_call_desc,"An incoming-call style screen rings; Ami speaks when you answer (simulated, not a real call).","""Un écran d'appel entrant sonne ; Ami parle quand tu réponds (simulé, pas un vrai appel).""",ترن شاشة تشبه المكالمة الواردة؛ يتحدث آمي عند الرد (محاكاة، ليست مكالمة حقيقية).
+mode_notification,Notification,Notification,إشعار
+mode_notification_desc,A notification with the reminder text and optional sound.,Une notification avec le texte du rappel et un son optionnel.,إشعار يحتوي على نص التذكير مع صوت اختياري.
+mode_spoken,Spoken,Vocal,صوتي
+mode_spoken_desc,"An alarm, then Ami says the reminder out loud.","Une alarme, puis Ami lit le rappel à voix haute.",منبه، ثم يقرأ آمي التذكير بصوت عالٍ.
+model_install_failed,Model installation failed,"""Échec de l'installation du modèle""",فشل تثبيت النموذج
+model_installed,Model installed.,Modèle installé.,تم تثبيت النموذج.
+model_installed_name,Installed: %1$s (%2$d MB),Installé : %1$s (%2$d Mo),مثبت: %1$s (%2$d ميغابايت)
+model_not_installed,Not installed,Non installé,غير مثبت
+monthly_on_day,On day %d of the month,Le %d de chaque mois,في اليوم %d من الشهر
+more_actions,More actions,"""Plus d'actions""",إجراءات أخرى
+needs_attention,Delivered — waiting for you,Délivrés — en attente,تم التذكير — بانتظارك
+new_conversation,New,Nouveau,جديد
+new_reminder,New reminder,Nouveau rappel,تذكير جديد
+next_reminder,Next reminder,Prochain rappel,التذكير التالي
+no_upcoming,No upcoming reminders,Aucun rappel à venir,لا توجد تذكيرات قادمة
+no_upcoming_hint,Nothing planned yet. Tap the microphone and tell me what to remember.,Rien de prévu. Appuie sur le micro et dis-moi ce dont je dois me souvenir.,لا شيء مخطط بعد. اضغط على الميكروفون وأخبرني بما أتذكره.
+notice_fallback_dialog,"""The built-in listener had a problem, so I opened your phone's voice input instead. Tap to check voice settings.""","""L'écoute intégrée a eu un souci, j'ai donc ouvert la saisie vocale du téléphone. Appuie pour vérifier les réglages vocaux.""",واجه الاستماع المدمج مشكلة، لذلك فتحت الإدخال الصوتي للهاتف. اضغط للتحقق من إعدادات الصوت.
+notice_no_engine,No offline speech recognition for this language yet. Tap to download a model (or type your command).,Pas encore de reconnaissance vocale hors ligne pour cette langue. Appuie pour télécharger un modèle (ou écris ta commande).,لا يوجد تعرّف على الكلام دون اتصال لهذه اللغة بعد. اضغط لتنزيل نموذج (أو اكتب أمرك).
+notice_tts_missing,"""No offline voice is installed for this language, so Ami can't speak it. Tap to fix.""","""Aucune voix hors ligne n'est installée pour cette langue, Ami ne peut donc pas la parler. Appuie pour corriger.""",لا يوجد صوت دون اتصال مثبت لهذه اللغة، لذلك لا يستطيع آمي التحدث بها. اضغط للإصلاح.
+notif_missed_title,Missed reminder,Rappel manqué,تذكير فائت
+notif_reminder_title,Reminder from Ami,"""Rappel d'Ami""",تذكير من آمي
+offline_models,Offline speech models,Modèles vocaux hors ligne,نماذج الكلام دون اتصال
+offline_models_desc,Speech is recognized on your phone. Download once (Wi-Fi recommended) or import a model .zip you already have.,La voix est reconnue sur ton téléphone. Télécharge une fois (Wi-Fi conseillé) ou importe un .zip de modèle que tu as déjà.,يتم التعرّف على الكلام على هاتفك. نزّل مرة واحدة (يُنصح بشبكة Wi-Fi) أو استورد ملف ‎.zip لنموذج لديك.
+ok,OK,OK,موافق
+open_app_settings,"""Open Ami's system settings""","""Ouvrir les réglages système d'Ami""",فتح إعدادات النظام لآمي
+open_settings,Open settings,Ouvrir les réglages,فتح الإعدادات
+outcome_cancelled,Cancelled,Annulé,ملغى
+outcome_deleted,Deleted,Supprimé,محذوف
+outcome_delivered,Delivered,Délivré,تم التذكير
+outcome_done,Done,Fait,تم
+outcome_missed,Missed,Manqué,فائت
+outcome_rescheduled,Rescheduled,Reprogrammé,أعيدت جدولته
+outcome_snoozed,Snoozed,Reporté,مؤجل
+period_afternoon,Afternoon,Après-midi,بعد الظهر
+period_evening,Evening,Soir,المساء
+period_morning,Morning,Matin,الصباح
+period_night,Night,Nuit,الليل
+phase_idle,Tap to talk,Appuie pour parler,اضغط للتحدث
+phase_listening,Listening…,"""J'écoute…""",أستمع…
+phase_speaking,Speaking…,Je parle…,أتحدث…
+phase_thinking,Thinking…,Je réfléchis…,أفكر…
+phrase_test_matched,✅ Recognized as your activation phrase,"""✅ Reconnue comme ta phrase d'activation""",✅ تم التعرف عليها كعبارة التفعيل
+phrase_test_not_matched,❌ Not recognized,❌ Non reconnue,❌ لم يتم التعرف عليها
+phrase_test_nothing,Nothing was heard.,"""Rien n'a été entendu.""",لم يُسمع شيء.
+preview,Preview,Aperçu,معاينة
+privacy_statement,"""Ami works offline. Your reminders are stored only on this phone. Speech is processed on the device; recordings are never saved or uploaded. Ami needs no account and no API key.
+
+The only optional online feature is downloading offline speech models from the Vosk project when you ask for it. If you choose the Android system recognizer on a device without on-device recognition, Android itself may use the network — Ami shows a warning when that can happen.""","""Ami fonctionne hors ligne. Tes rappels sont stockés uniquement sur ce téléphone. La voix est traitée sur l'appareil ; les enregistrements ne sont jamais sauvegardés ni envoyés. Ami ne nécessite ni compte ni clé d'API.
+
+La seule fonction en ligne optionnelle est le téléchargement des modèles vocaux hors ligne du projet Vosk, quand tu le demandes. Si tu choisis la reconnaissance système d'Android sur un appareil sans reconnaissance embarquée, Android lui-même peut utiliser le réseau — Ami l'indique alors.""","""يعمل آمي دون اتصال. تُخزَّن تذكيراتك على هذا الهاتف فقط. تتم معالجة الكلام على الجهاز؛ ولا يتم حفظ التسجيلات أو رفعها أبداً. لا يحتاج آمي إلى حساب أو مفتاح API.
+
+الميزة الاختيارية الوحيدة عبر الإنترنت هي تنزيل نماذج الكلام دون اتصال من مشروع Vosk عندما تطلب ذلك. إذا اخترت مُعرِّف أندرويد على جهاز لا يدعم التعرّف على الجهاز، فقد يستخدم أندرويد نفسه الشبكة — ويعرض آمي تنبيهاً عندما يحدث ذلك."""
+quick_10min,In 10 min,Dans 10 min,بعد 10 د
+quick_1h,In 1 hour,Dans 1 heure,بعد ساعة
+quick_30min,In 30 min,Dans 30 min,بعد 30 د
+quick_tomorrow,Tomorrow 08:00,Demain 08:00,غداً 08:00
+quick_tonight,Tonight 20:00,Ce soir 20:00,الليلة 20:00
+rearm_alarms,Re-arm all alarms now,Reprogrammer toutes les alarmes,إعادة جدولة جميع المنبهات الآن
+recognition_engine,Recognition engine,Moteur de reconnaissance,محرك التعرّف
+recognition_language,Recognition language,Langue de reconnaissance,لغة التعرّف
+record_phrase,Say it,Le dire,قلها
+record_voice_memo,Voice memo,Mémo vocal,مذكرة صوتية
+reminder_text,What should I remind you about?,De quoi dois-je te rappeler ?,بماذا أذكّرك؟
+repeat,Repeat,Répétition,التكرار
+repeat_daily,Daily,Quotidien,يومي
+repeat_monthly,Monthly,Mensuel,شهري
+repeat_none,Once,Une fois,مرة واحدة
+repeat_weekly,Weekly,Hebdomadaire,أسبوعي
+repeat_yearly,Yearly,Annuel,سنوي
+respect_silent,Respect silent mode,Respecter le mode silencieux,احترام الوضع الصامت
+respect_silent_desc,"In silent or vibrate mode, spoken reminders only vibrate and notify.","En mode silencieux ou vibreur, les rappels vocaux vibrent et notifient seulement.",في الوضع الصامت أو الاهتزاز، تكتفي التذكيرات الصوتية بالاهتزاز والإشعار.
+response_language,Ami answers in,Ami répond en,يجيب آمي بـ
+resume_listening_text,Android requires one tap to restart background activation after a reboot or update.,"""Android exige un geste pour relancer l'activation en arrière-plan après un redémarrage ou une mise à jour.""",يتطلب أندرويد لمسة واحدة لإعادة تشغيل التفعيل في الخلفية بعد إعادة التشغيل أو التحديث.
+resume_listening_title,"""Tap to resume Ami's activation phrase""","""Appuie pour réactiver la phrase d'activation""",اضغط لاستئناف عبارة تفعيل آمي
+retry,Retry,Réessayer,إعادة المحاولة
+same_as_command,Same as I speak,Même langue que moi,نفس لغتي
+save,Save,Enregistrer,حفظ
+search,Search,Rechercher,بحث
+searchview_clear_text_content_description,Clear text,Effacer le texte,محو النص
+searchview_navigation_content_description,Back,Retour,رجوع
+see_all,See all,Tout voir,عرض الكل
+send,Send,Envoyer,إرسال
+settings_delivery,Reminder delivery,Mode de rappel,طريقة التذكير
+settings_diagnostics,Permissions & troubleshooting,Autorisations et dépannage,الأذونات واستكشاف الأخطاء
+settings_diagnostics_desc,Check why a reminder might not arrive,Vérifier pourquoi un rappel pourrait ne pas arriver,تحقق من سبب عدم وصول تذكير ما
+settings_language_voice,Language & voice,Langue et voix,اللغة والصوت
+settings_privacy,Privacy & data,Confidentialité et données,الخصوصية والبيانات
+settings_privacy_desc,"Offline storage, export, import, delete","Stockage local, export, import, suppression",تخزين محلي، تصدير، استيراد، حذف
+settings_voice_activation,Voice activation,Activation vocale,التفعيل الصوتي
+share_report,Share report,Partager le rapport,مشاركة التقرير
+shortcut_memo,Voice memo,Mémo vocal,مذكرة صوتية
+shortcut_talk,Talk to Ami,Parler à Ami,تحدث مع آمي
+side_sheet_accessibility_pane_title,Side Sheet,Feuille latérale,ورقة جانبية
+snooze_for,Snooze %d min,Reporter de %d min,تأجيل %d د
+snoozed,Snoozed,Reporté,مؤجل
+speaking_title,Ami is speaking a reminder,Ami lit un rappel,آمي يقرأ تذكيراً
+speech_rate,Speaking speed,Vitesse de parole,سرعة الكلام
+spoken_confirmations,Detailed spoken confirmations,Confirmations vocales détaillées,تأكيدات صوتية مفصّلة
+spoken_confirmations_desc,Repeat the reminder and time after saving.,"""Répéter le rappel et l'heure après l'enregistrement.""",إعادة ذكر التذكير والوقت بعد الحفظ.
+spoken_repeat,Say it,Le dire,عدد مرات القراءة
+spoken_settings,Spoken reminders,Rappels vocaux,التذكيرات الصوتية
+spoken_volume,Spoken reminder volume,Volume des rappels vocaux,مستوى صوت التذكيرات
+stop,Stop,Arrêter,إيقاف
+stream_alarm,Alarm,Alarme,المنبه
+stream_media,Media,Média,الوسائط
+stream_notification,Notification,Notification,الإشعارات
+style_custom,Custom,Personnalisé,مخصص
+style_friendly,Friendly,Amical,ودود
+style_short,Short,Court,مختصر
+tab,Tab,Onglet,علامة تبويب
+talk_instead,Talk to Ami instead,Parler à Ami,تحدث مع آمي بدلاً من ذلك
+test,Test,Tester,تجربة
+test_phrase,Test,Tester,تجربة
+test_reminder_text,Test reminder,Rappel de test,تذكير تجريبي
+test_scheduled,Test reminder in 10 seconds…,Rappel de test dans 10 secondes…,تذكير تجريبي بعد 10 ثوانٍ…
+test_voice,Test voice,Tester la voix,تجربة الصوت
+theme,Theme,Thème,المظهر
+theme_dark,Dark,Sombre,داكن
+theme_light,Light,Clair,فاتح
+theme_system,System,Système,النظام
+tile_hint,"""Tip: add the “Talk to Ami” tile to your Quick Settings, or long-press Ami's icon for shortcuts.""","""Astuce : ajoute la tuile « Parler à Ami » aux réglages rapides, ou fais un appui long sur l'icône d'Ami.""",نصيحة: أضف مربع «تحدث مع آمي» إلى الإعدادات السريعة، أو اضغط مطولاً على أيقونة آمي.
+tile_label,Talk to Ami,Parler à Ami,تحدث مع آمي
+tip_generic,"""For best reliability: allow exact alarms, set battery usage to \""Unrestricted\"", and don't swipe Ami away from recent apps if your phone kills background apps.""","""Pour une fiabilité maximale : autorise les alarmes exactes, mets l'utilisation de la batterie sur « Sans restriction », et ne ferme pas Ami depuis les applis récentes si ton téléphone tue les applis en arrière-plan.""",لأفضل موثوقية: اسمح بالمنبهات الدقيقة، واضبط استخدام البطارية على «غير مقيّد»، ولا تغلق آمي من التطبيقات الحديثة إذا كان هاتفك يوقف التطبيقات في الخلفية.
+tip_huawei,"Huawei/Honor: Settings › Battery › App launch › Ami › Manage manually, and enable Auto-launch, Secondary launch and Run in background.","""Huawei/Honor : Paramètres › Batterie › Lancement d'applis › Ami › Gérer manuellement, puis active Lancement auto, Lancement secondaire et Exécution en arrière-plan.""",هواوي/هونر: الإعدادات › البطارية › تشغيل التطبيقات › آمي › إدارة يدوية، وفعّل التشغيل التلقائي والتشغيل الثانوي والتشغيل في الخلفية.
+tip_oppo,"OPPO/realme/OnePlus: Settings › Battery › Ami › Allow background activity, and enable Auto launch in app settings.","""OPPO/realme/OnePlus : Paramètres › Batterie › Ami › Autoriser l'activité en arrière-plan, et active le lancement auto.""",أوبو/ريلمي/ون بلس: الإعدادات › البطارية › آمي › السماح بالنشاط في الخلفية، وفعّل التشغيل التلقائي.
+tip_samsung,"""Samsung: Settings › Battery › Background usage limits — make sure Ami is not in \""Sleeping\"" or \""Deep sleeping\"" apps, and set Ami's battery to \""Unrestricted\"".""","""Samsung : Paramètres › Batterie › Limites d'utilisation en arrière-plan — vérifie qu'Ami n'est pas dans les applis « en veille » ou « en veille prolongée », et mets la batterie d'Ami sur « Sans restriction ».""",سامسونج: الإعدادات › البطارية › حدود الاستخدام في الخلفية — تأكد من أن آمي ليس ضمن التطبيقات «الخاملة» أو «الخاملة بعمق»، واضبط بطارية آمي على «غير مقيّد».
+tip_vivo,"vivo: Settings › Battery › High background power consumption › allow Ami, and enable Auto-start.","vivo : Paramètres › Batterie › Consommation élevée en arrière-plan › autoriser Ami, et active le démarrage auto.",فيفو: الإعدادات › البطارية › استهلاك عالٍ في الخلفية › اسمح لآمي، وفعّل التشغيل التلقائي.
+tip_xiaomi,"Xiaomi/Redmi/POCO: enable Autostart for Ami, and set Battery saver to \""No restrictions\"" (Settings › Apps › Ami).","""Xiaomi/Redmi/POCO : active le Démarrage automatique pour Ami et règle l'économiseur de batterie sur « Aucune restriction » (Paramètres › Applis › Ami).""",شاومي/ريدمي/بوكو: فعّل التشغيل التلقائي لآمي، واضبط موفر البطارية على «بلا قيود» (الإعدادات › التطبيقات › آمي).
+tomorrow_short,Tomorrow,Demain,غداً
+tts_only_online,Only online voices found: install an offline voice for this language in your TTS engine.,Seules des voix en ligne trouvées : installe une voix hors ligne pour cette langue dans ton moteur de synthèse.,تم العثور على أصوات عبر الإنترنت فقط: ثبّت صوتاً دون اتصال لهذه اللغة في محرك تحويل النص إلى كلام.
+tts_status_missing,Voice data not installed for this language.,Données vocales non installées pour cette langue.,بيانات الصوت غير مثبتة لهذه اللغة.
+tts_status_ok,Available offline,Disponible hors ligne,متاح دون اتصال
+tts_status_unsupported,Not supported by the current TTS engine.,Non pris en charge par le moteur de synthèse actuel.,غير مدعوم من محرك تحويل النص إلى كلام الحالي.
+tts_unavailable,Text-to-speech is unavailable on this device.,"""La synthèse vocale n'est pas disponible sur cet appareil.""",تحويل النص إلى كلام غير متاح على هذا الجهاز.
+tts_voices,Spoken voice,Voix parlée,صوت المتحدث
+type_command_hint,Or type a command…,Ou écris une commande…,أو اكتب أمراً…
+ui_language,App language,"""Langue de l'appli""",لغة التطبيق
+use_google_voice,"""Use the phone's voice input""",Utiliser la saisie vocale du téléphone,استخدام الإدخال الصوتي للهاتف
+voice_memo_label,Voice memo,Mémo vocal,مذكرة صوتية
+wake_busy,Active,Actif,نشط
+wake_error_background_start,Android blocked starting the microphone in the background. Open Ami to start it.,Android a bloqué le démarrage du micro en arrière-plan. Ouvre Ami pour le lancer.,منع أندرويد تشغيل الميكروفون في الخلفية. افتح آمي لتشغيله.
+wake_error_no_model,No offline model for the recognition language. Install one in Language & voice.,Aucun modèle hors ligne pour la langue de reconnaissance. Installe-en un dans Langue et voix.,لا يوجد نموذج دون اتصال للغة التعرّف. ثبّت واحداً من قسم اللغة والصوت.
+wake_limitations,"How it works: Ami keeps a small offline recognizer running that only looks for your phrase (keyword-spotting mode). Audio never leaves the phone. Android requires a permanent notification, the service must be started while Ami is open, and some manufacturers stop it anyway — check Permissions & troubleshooting. It uses noticeably more battery than reminders alone.","""Fonctionnement : Ami garde actif un petit module de reconnaissance hors ligne qui ne cherche que ta phrase (mode détection de mot-clé). L'audio ne quitte jamais le téléphone. Android exige une notification permanente, le service doit être démarré avec Ami ouvert, et certains fabricants l'arrêtent malgré tout — vois Autorisations et dépannage. Cela consomme nettement plus de batterie que les rappels seuls.""",طريقة العمل: يُبقي آمي مُعرِّفاً صغيراً دون اتصال يعمل ويبحث فقط عن عبارتك (وضع رصد الكلمات المفتاحية). لا يغادر الصوت الهاتف أبداً. يتطلب أندرويد إشعاراً دائماً، ويجب بدء الخدمة وآمي مفتوح، وبعض الشركات المصنعة توقفها رغم ذلك — راجع الأذونات واستكشاف الأخطاء. يستهلك بطارية أكثر بشكل ملحوظ من التذكيرات وحدها.
+wake_off,Off,Désactivée,متوقف
+wake_status,Status,État,الحالة
+wake_waiting,Waiting for “%s”,En attente de « %s »,بانتظار «%s»

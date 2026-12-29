@@ -1,0 +1,1617 @@
+{
+  "action_answer_call": {
+    "en": "Answer reminder call",
+    "fr": "\"Répondre à l'appel de rappel\"",
+    "ar": "الرد على مكالمة التذكير"
+  },
+  "action_cancel_reminder": {
+    "en": "Cancel reminder",
+    "fr": "Annuler le rappel",
+    "ar": "إلغاء التذكير"
+  },
+  "action_decline": {
+    "en": "Decline",
+    "fr": "Refuser",
+    "ar": "رفض"
+  },
+  "action_done": {
+    "en": "Done",
+    "fr": "Fait",
+    "ar": "تم"
+  },
+  "action_end_call": {
+    "en": "End call",
+    "fr": "Raccrocher",
+    "ar": "إنهاء المكالمة"
+  },
+  "action_open": {
+    "en": "Open",
+    "fr": "Ouvrir",
+    "ar": "فتح"
+  },
+  "action_play": {
+    "en": "Play",
+    "fr": "Écouter",
+    "ar": "تشغيل"
+  },
+  "action_repeat": {
+    "en": "Repeat",
+    "fr": "Répéter",
+    "ar": "إعادة"
+  },
+  "action_snooze": {
+    "en": "Snooze",
+    "fr": "Reporter",
+    "ar": "تأجيل"
+  },
+  "action_stop": {
+    "en": "Stop",
+    "fr": "Arrêter",
+    "ar": "إيقاف"
+  },
+  "action_stop_listening": {
+    "en": "Stop listening",
+    "fr": "\"Arrêter l'écoute\"",
+    "ar": "إيقاف الاستماع"
+  },
+  "activation_phrase": {
+    "en": "Activation phrase",
+    "fr": "\"Phrase d'activation\"",
+    "ar": "عبارة التفعيل"
+  },
+  "activation_phrase_hint": {
+    "en": "Short, distinctive phrases work best (2–3 words). Detection runs on your phone only.",
+    "fr": "Les phrases courtes et distinctives fonctionnent mieux (2–3 mots). La détection se fait uniquement sur ton téléphone.",
+    "ar": "العبارات القصيرة والمميزة تعمل بشكل أفضل (كلمتان أو ثلاث). يتم الاكتشاف على هاتفك فقط."
+  },
+  "activation_sound": {
+    "en": "Beep when activated",
+    "fr": "\"Bip à l'activation\"",
+    "ar": "صوت تنبيه عند التفعيل"
+  },
+  "alarms_rearmed": {
+    "en": "All alarms re-armed from the database.",
+    "fr": "Toutes les alarmes ont été reprogrammées depuis la base de données.",
+    "ar": "تمت إعادة جدولة جميع المنبهات من قاعدة البيانات."
+  },
+  "alert_title": {
+    "en": "Ami is reminding you",
+    "fr": "Ami te rappelle",
+    "ar": "آمي يذكّرك"
+  },
+  "all_data_deleted": {
+    "en": "All reminders and history were deleted.",
+    "fr": "\"Tous les rappels et l'historique ont été supprimés.\"",
+    "ar": "تم حذف جميع التذكيرات والسجل."
+  },
+  "always_confirm": {
+    "en": "Always confirm before saving",
+    "fr": "\"Toujours confirmer avant d'enregistrer\"",
+    "ar": "التأكيد دائماً قبل الحفظ"
+  },
+  "always_confirm_desc": {
+    "en": "Ami already asks whenever something is uncertain.",
+    "fr": "\"Ami demande déjà dès qu'un élément est incertain.\"",
+    "ar": "آمي يسأل بالفعل كلما كان هناك شيء غير مؤكد."
+  },
+  "app_name": {
+    "en": "Ami",
+    "fr": "Ami",
+    "ar": "آمي"
+  },
+  "ask_delivery_each_time": {
+    "en": "Ask how to remind me each time",
+    "fr": "Me demander le mode de rappel à chaque fois",
+    "ar": "اسألني عن طريقة التذكير في كل مرة"
+  },
+  "ask_delivery_each_time_desc": {
+    "en": "\"When you don't say \\\"by call\\\", \\\"out loud\\\" or \\\"notification\\\".\"",
+    "fr": "Quand tu ne précises pas « par appel », « à voix haute » ou « notification ».",
+    "ar": "عندما لا تذكر «بمكالمة» أو «بالصوت» أو «بإشعار»."
+  },
+  "assistant_empty": {
+    "en": "Say or type something like \\\"Remind me in 30 minutes to take my medicine\\\".",
+    "fr": "Dis ou écris par exemple « Rappelle-moi dans 30 minutes de prendre mon médicament ».",
+    "ar": "قل أو اكتب مثلاً «ذكرني بعد نصف ساعة أن أتناول دوائي»."
+  },
+  "assistant_role_button": {
+    "en": "Choose Ami as assistant",
+    "fr": "Choisir Ami comme assistant",
+    "ar": "اختيار آمي كمساعد"
+  },
+  "assistant_role_on": {
+    "en": "\"Ami is your phone's assistant. Long-press Home or the power button (or swipe up from a bottom corner) and Ami starts listening instantly — no errors, no extra steps.\"",
+    "fr": "\"Ami est l'assistant du téléphone. Appui long sur Accueil ou le bouton marche (ou balayage depuis un coin inférieur) et Ami écoute aussitôt.\"",
+    "ar": "آمي هو مساعد هاتفك. اضغط مطولاً على زر الرئيسية أو زر التشغيل (أو اسحب من الزاوية السفلية) وسيبدأ آمي بالاستماع فوراً."
+  },
+  "assistant_role_text": {
+    "en": "\"Android only lets the phone's chosen assistant respond to the system shortcut. Choose Ami in “Digital assistant app”, then long-press Home or the power button to talk to Ami from anywhere, even from other apps.\"",
+    "fr": "\"Android ne laisse que l'assistant choisi répondre au raccourci système. Choisis Ami dans « Application d'assistant numérique », puis fais un appui long sur Accueil ou le bouton marche pour parler à Ami de partout.\"",
+    "ar": "يسمح أندرويد فقط للمساعد المختار بالاستجابة لاختصار النظام. اختر آمي في «تطبيق المساعد الرقمي»، ثم اضغط مطولاً على زر الرئيسية أو زر التشغيل للتحدث مع آمي من أي مكان."
+  },
+  "assistant_role_title": {
+    "en": "Like “Hey Google”: make Ami your assistant",
+    "fr": "\"Comme « Ok Google » : fais d'Ami ton assistant\"",
+    "ar": "مثل «Hey Google»: اجعل آمي مساعدك"
+  },
+  "assistant_tip_text": {
+    "en": "\"Set Ami as your phone's assistant: long-press Home (or the power button) and Ami starts listening — like “Hey Google”.\"",
+    "fr": "Définis Ami comme assistant du téléphone : appui long sur Accueil (ou le bouton marche) et Ami écoute — comme « Ok Google ».",
+    "ar": "اجعل آمي مساعد هاتفك: اضغط مطولاً على زر الرئيسية (أو زر التشغيل) وسيبدأ آمي بالاستماع — مثل «Hey Google»."
+  },
+  "assistant_tip_title": {
+    "en": "Talk to Ami from anywhere",
+    "fr": "\"Parle à Ami de n'importe où\"",
+    "ar": "تحدث مع آمي من أي مكان"
+  },
+  "assistant_title": {
+    "en": "Talk to Ami",
+    "fr": "Parler à Ami",
+    "ar": "تحدث مع آمي"
+  },
+  "audio_stream": {
+    "en": "Play spoken reminders on",
+    "fr": "Diffuser les rappels vocaux sur",
+    "ar": "تشغيل التذكيرات الصوتية عبر"
+  },
+  "back": {
+    "en": "Back",
+    "fr": "Retour",
+    "ar": "رجوع"
+  },
+  "background_listening": {
+    "en": "Background activation",
+    "fr": "Activation en arrière-plan",
+    "ar": "التفعيل في الخلفية"
+  },
+  "background_listening_desc": {
+    "en": "Listen for the activation phrase, even with the screen off. Uses more battery and shows a permanent notification.",
+    "fr": "\"Écouter la phrase d'activation, même écran éteint. Consomme plus de batterie et affiche une notification permanente.\"",
+    "ar": "الاستماع لعبارة التفعيل حتى مع إطفاء الشاشة. يستهلك بطارية أكثر ويعرض إشعاراً دائماً."
+  },
+  "background_needs_model": {
+    "en": "Requires an offline speech model for the recognition language.",
+    "fr": "Nécessite un modèle vocal hors ligne pour la langue de reconnaissance.",
+    "ar": "يتطلب نموذج كلام دون اتصال للغة التعرّف."
+  },
+  "backup": {
+    "en": "Backup",
+    "fr": "Sauvegarde",
+    "ar": "النسخ الاحتياطي"
+  },
+  "battery_guidance": {
+    "en": "Battery & reliability guidance",
+    "fr": "Conseils batterie et fiabilité",
+    "ar": "إرشادات البطارية والموثوقية"
+  },
+  "call_in_progress": {
+    "en": "Reminder call in progress",
+    "fr": "Appel de rappel en cours",
+    "ar": "مكالمة تذكير جارية"
+  },
+  "call_incoming_title": {
+    "en": "Reminder call from Ami",
+    "fr": "\"Appel de rappel d'Ami\"",
+    "ar": "مكالمة تذكير من آمي"
+  },
+  "call_missed_title": {
+    "en": "Missed reminder call",
+    "fr": "Appel de rappel manqué",
+    "ar": "مكالمة تذكير فائتة"
+  },
+  "call_mode_explain": {
+    "en": "Reminder calls are simulated inside Ami: an incoming-call style screen rings, and Ami speaks the reminder when you answer. No real phone call is made, no SIM or network is used, and nothing is charged.",
+    "fr": "\"Les appels de rappel sont simulés dans Ami : un écran d'appel entrant sonne et Ami lit le rappel quand tu réponds. Aucun vrai appel téléphonique n'est passé, aucune carte SIM ni réseau n'est utilisé, rien n'est facturé.\"",
+    "ar": "مكالمات التذكير محاكاة داخل آمي: ترن شاشة تشبه المكالمة الواردة، ويقرأ آمي التذكير عند الرد. لا يتم إجراء أي مكالمة هاتفية حقيقية، ولا تُستخدم شريحة SIM أو الشبكة، ولا توجد أي رسوم."
+  },
+  "call_not_real": {
+    "en": "Simulated reminder call — not a real phone call",
+    "fr": "Appel de rappel simulé — pas un vrai appel téléphonique",
+    "ar": "مكالمة تذكير محاكاة — ليست مكالمة هاتفية حقيقية"
+  },
+  "cancel": {
+    "en": "Cancel",
+    "fr": "Annuler",
+    "ar": "إلغاء"
+  },
+  "channel_calls": {
+    "en": "Reminder calls",
+    "fr": "Appels de rappel",
+    "ar": "مكالمات التذكير"
+  },
+  "channel_listening": {
+    "en": "Background activation",
+    "fr": "Activation en arrière-plan",
+    "ar": "التفعيل في الخلفية"
+  },
+  "channel_reminders": {
+    "en": "Reminders",
+    "fr": "Rappels",
+    "ar": "التذكيرات"
+  },
+  "channel_reminders_silent": {
+    "en": "Spoken reminders",
+    "fr": "Rappels vocaux",
+    "ar": "التذكيرات الصوتية"
+  },
+  "channel_speaking": {
+    "en": "Speaking a reminder",
+    "fr": "\"Lecture d'un rappel\"",
+    "ar": "قراءة تذكير"
+  },
+  "channel_status": {
+    "en": "Status & missed reminders",
+    "fr": "État et rappels manqués",
+    "ar": "الحالة والتذكيرات الفائتة"
+  },
+  "clear_history": {
+    "en": "Clear history",
+    "fr": "\"Effacer l'historique\"",
+    "ar": "مسح السجل"
+  },
+  "close": {
+    "en": "Close",
+    "fr": "Fermer",
+    "ar": "إغلاق"
+  },
+  "conversation": {
+    "en": "Conversation",
+    "fr": "Conversation",
+    "ar": "المحادثة"
+  },
+  "crash_text": {
+    "en": "Sorry! A technical report was saved on your phone only. You can share it so the problem can be fixed.",
+    "fr": "Désolé ! Un rapport technique a été enregistré uniquement sur ton téléphone. Tu peux le partager pour corriger le problème.",
+    "ar": "عذراً! تم حفظ تقرير تقني على هاتفك فقط. يمكنك مشاركته لإصلاح المشكلة."
+  },
+  "crash_title": {
+    "en": "Ami closed unexpectedly",
+    "fr": "\"Ami s'est fermé de façon inattendue\"",
+    "ar": "أُغلق آمي بشكل غير متوقع"
+  },
+  "custom_template": {
+    "en": "Custom message",
+    "fr": "Message personnalisé",
+    "ar": "رسالة مخصصة"
+  },
+  "custom_template_hint": {
+    "en": "Use {task} where the reminder should go.",
+    "fr": "\"Utilise {task} à l'endroit du rappel.\"",
+    "ar": "استخدم {task} في مكان نص التذكير."
+  },
+  "default_delivery": {
+    "en": "Default delivery mode",
+    "fr": "Mode de rappel par défaut",
+    "ar": "طريقة التذكير الافتراضية"
+  },
+  "default_period_times": {
+    "en": "Default times for vague moments",
+    "fr": "Heures par défaut pour les moments vagues",
+    "ar": "أوقات افتراضية للأوقات غير المحددة"
+  },
+  "default_period_times_desc": {
+    "en": "E.g. \\\"tomorrow morning\\\" → 09:00. When off, Ami asks for the time.",
+    "fr": "\"Ex. « demain matin » → 09:00. Désactivé, Ami demande l'heure.\"",
+    "ar": "مثلاً «غداً صباحاً» ← 09:00. عند الإيقاف، يسأل آمي عن الساعة."
+  },
+  "default_popup_window_title": {
+    "en": "Pop-Up Window",
+    "fr": "Fenêtre pop-up",
+    "ar": "نافذة منبثقة"
+  },
+  "default_snooze": {
+    "en": "Default snooze",
+    "fr": "Report par défaut",
+    "ar": "مدة التأجيل الافتراضية"
+  },
+  "delete": {
+    "en": "Delete",
+    "fr": "Supprimer",
+    "ar": "حذف"
+  },
+  "delete_all_confirm": {
+    "en": "This permanently deletes every reminder and the whole history from this phone. Continue?",
+    "fr": "\"Cela supprime définitivement tous les rappels et tout l'historique de ce téléphone. Continuer ?\"",
+    "ar": "سيؤدي هذا إلى حذف جميع التذكيرات والسجل بالكامل من هذا الهاتف نهائياً. هل تريد المتابعة؟"
+  },
+  "delete_all_data": {
+    "en": "Delete all my data",
+    "fr": "Supprimer toutes mes données",
+    "ar": "حذف جميع بياناتي"
+  },
+  "delete_all_data_desc": {
+    "en": "Removes reminders, history and scheduled alarms. Speech models can be removed in Language & voice.",
+    "fr": "\"Supprime les rappels, l'historique et les alarmes programmées. Les modèles vocaux se suppriment dans Langue et voix.\"",
+    "ar": "يحذف التذكيرات والسجل والمنبهات المجدولة. يمكن حذف نماذج الكلام من قسم اللغة والصوت."
+  },
+  "delete_confirm_title": {
+    "en": "Delete this reminder?",
+    "fr": "Supprimer ce rappel ?",
+    "ar": "حذف هذا التذكير؟"
+  },
+  "delete_data": {
+    "en": "Delete data",
+    "fr": "Supprimer les données",
+    "ar": "حذف البيانات"
+  },
+  "delivered_at": {
+    "en": "Delivered %s",
+    "fr": "Délivré le %s",
+    "ar": "تم التذكير في %s"
+  },
+  "delivery_mode": {
+    "en": "How should Ami remind you?",
+    "fr": "Comment Ami doit-il te le rappeler ?",
+    "ar": "كيف يذكّرك آمي؟"
+  },
+  "diag_alarms": {
+    "en": "Alarms",
+    "fr": "Alarmes",
+    "ar": "المنبهات"
+  },
+  "diag_alarms_count": {
+    "en": "%1$d of %2$d active reminders have an alarm set.",
+    "fr": "%1$d rappels actifs sur %2$d ont une alarme programmée.",
+    "ar": "%1$d من أصل %2$d تذكيرات نشطة لديها منبه مجدول."
+  },
+  "diag_alarms_scheduled": {
+    "en": "Scheduled alarms",
+    "fr": "Alarmes programmées",
+    "ar": "المنبهات المجدولة"
+  },
+  "diag_battery": {
+    "en": "Battery optimization",
+    "fr": "Optimisation de la batterie",
+    "ar": "تحسين البطارية"
+  },
+  "diag_battery_ok": {
+    "en": "Ami is not restricted.",
+    "fr": "\"Ami n'est pas restreint.\"",
+    "ar": "آمي غير مقيّد."
+  },
+  "diag_battery_restricted": {
+    "en": "\"Android may delay or stop Ami in the background. Choose \\\"Don't optimize\\\" / \\\"Unrestricted\\\" for best reliability.\"",
+    "fr": "Android peut retarder ou arrêter Ami en arrière-plan. Choisis « Ne pas optimiser » / « Sans restriction » pour plus de fiabilité.",
+    "ar": "قد يؤخر أندرويد آمي أو يوقفه في الخلفية. اختر «عدم التحسين» / «غير مقيّد» لموثوقية أفضل."
+  },
+  "diag_device": {
+    "en": "Device",
+    "fr": "Appareil",
+    "ar": "الجهاز"
+  },
+  "diag_exact": {
+    "en": "Exact alarms",
+    "fr": "Alarmes exactes",
+    "ar": "المنبهات الدقيقة"
+  },
+  "diag_exact_missing": {
+    "en": "Not allowed: reminders may arrive several minutes late. Enable \\\"Alarms & reminders\\\" for Ami.",
+    "fr": "Non autorisé : les rappels peuvent arriver avec plusieurs minutes de retard. Active « Alarmes et rappels » pour Ami.",
+    "ar": "غير مسموح: قد تصل التذكيرات متأخرة عدة دقائق. فعّل «المنبهات والتذكيرات» لآمي."
+  },
+  "diag_exact_ok": {
+    "en": "Allowed: reminders fire on time, even in Doze mode.",
+    "fr": "\"Autorisé : les rappels se déclenchent à l'heure, même en mode Doze.\"",
+    "ar": "مسموح: تعمل التذكيرات في وقتها حتى في وضع السكون."
+  },
+  "diag_fullscreen": {
+    "en": "Full-screen reminders",
+    "fr": "Rappels plein écran",
+    "ar": "التذكيرات بملء الشاشة"
+  },
+  "diag_fullscreen_missing": {
+    "en": "Not allowed: the reminder call / spoken reminder screen will appear as a notification instead.",
+    "fr": "\"Non autorisé : l'écran d'appel / de rappel vocal s'affichera comme une notification.\"",
+    "ar": "غير مسموح: ستظهر شاشة مكالمة التذكير أو التذكير الصوتي كإشعار بدلاً من ذلك."
+  },
+  "diag_limitations": {
+    "en": "Known limitations",
+    "fr": "Limites connues",
+    "ar": "القيود المعروفة"
+  },
+  "diag_mic": {
+    "en": "Microphone",
+    "fr": "Microphone",
+    "ar": "الميكروفون"
+  },
+  "diag_mic_missing": {
+    "en": "Needed for voice commands. Typing still works.",
+    "fr": "Nécessaire pour les commandes vocales. La saisie au clavier fonctionne toujours.",
+    "ar": "مطلوب للأوامر الصوتية. الكتابة تعمل دائماً."
+  },
+  "diag_model_for": {
+    "en": "Offline model (%s)",
+    "fr": "Modèle hors ligne (%s)",
+    "ar": "نموذج دون اتصال (%s)"
+  },
+  "diag_notifications": {
+    "en": "Notifications",
+    "fr": "Notifications",
+    "ar": "الإشعارات"
+  },
+  "diag_notifications_missing": {
+    "en": "Blocked: reminders cannot be shown!",
+    "fr": "\"Bloquées : les rappels ne peuvent pas s'afficher !\"",
+    "ar": "محظورة: لا يمكن عرض التذكيرات!"
+  },
+  "diag_permissions": {
+    "en": "Permissions",
+    "fr": "Autorisations",
+    "ar": "الأذونات"
+  },
+  "diag_speech": {
+    "en": "Speech",
+    "fr": "Voix",
+    "ar": "الكلام"
+  },
+  "diag_system_maybe_online": {
+    "en": "Available, but may use the network on this device. Prefer an offline Vosk model.",
+    "fr": "Disponible, mais peut utiliser le réseau sur cet appareil. Préfère un modèle Vosk hors ligne.",
+    "ar": "متاح، لكنه قد يستخدم الشبكة على هذا الجهاز. يُفضّل نموذج Vosk دون اتصال."
+  },
+  "diag_system_none": {
+    "en": "Not available on this device.",
+    "fr": "Non disponible sur cet appareil.",
+    "ar": "غير متاح على هذا الجهاز."
+  },
+  "diag_system_ondevice": {
+    "en": "On-device recognizer available (offline).",
+    "fr": "\"Reconnaissance sur l'appareil disponible (hors ligne).\"",
+    "ar": "يتوفر تعرّف على الجهاز (دون اتصال)."
+  },
+  "diag_system_recognizer": {
+    "en": "Android speech recognizer",
+    "fr": "Reconnaissance vocale Android",
+    "ar": "التعرّف على الكلام في أندرويد"
+  },
+  "diag_tts": {
+    "en": "Text-to-speech engine",
+    "fr": "Moteur de synthèse vocale",
+    "ar": "محرك تحويل النص إلى كلام"
+  },
+  "diag_tts_lang": {
+    "en": "Voice (%s)",
+    "fr": "Voix (%s)",
+    "ar": "الصوت (%s)"
+  },
+  "download": {
+    "en": "Download",
+    "fr": "Télécharger",
+    "ar": "تنزيل"
+  },
+  "download_consent_text": {
+    "en": "This downloads about %1$d MB from %2$s (the Vosk project). It is the only feature of Ami that uses the Internet. No reminder, audio or personal data is sent. After installation, recognition works fully offline.",
+    "fr": "\"Cela télécharge environ %1$d Mo depuis %2$s (projet Vosk). C'est la seule fonction d'Ami qui utilise Internet. Aucun rappel, audio ni donnée personnelle n'est envoyé. Après l'installation, la reconnaissance fonctionne entièrement hors ligne.\"",
+    "ar": "سيتم تنزيل نحو %1$d ميغابايت من %2$s (مشروع Vosk). هذه هي الميزة الوحيدة في آمي التي تستخدم الإنترنت. لا يتم إرسال أي تذكير أو صوت أو بيانات شخصية. بعد التثبيت، يعمل التعرّف دون اتصال بالكامل."
+  },
+  "download_consent_title": {
+    "en": "Download offline speech model?",
+    "fr": "Télécharger le modèle vocal hors ligne ?",
+    "ar": "تنزيل نموذج الكلام دون اتصال؟"
+  },
+  "dynamic_color": {
+    "en": "Colors from my wallpaper",
+    "fr": "\"Couleurs de mon fond d'écran\"",
+    "ar": "ألوان من خلفية الشاشة"
+  },
+  "dynamic_color_desc": {
+    "en": "Use Material You colors (Android 12+).",
+    "fr": "Utiliser les couleurs Material You (Android 12+).",
+    "ar": "استخدام ألوان Material You (أندرويد 12+)."
+  },
+  "edit": {
+    "en": "Edit",
+    "fr": "Modifier",
+    "ar": "تعديل"
+  },
+  "edit_reminder": {
+    "en": "Edit reminder",
+    "fr": "Modifier le rappel",
+    "ar": "تعديل التذكير"
+  },
+  "engine_auto": {
+    "en": "Automatic",
+    "fr": "Automatique",
+    "ar": "تلقائي"
+  },
+  "engine_dialog": {
+    "en": "Phone voice input",
+    "fr": "Saisie vocale du téléphone",
+    "ar": "الإدخال الصوتي للهاتف"
+  },
+  "engine_explain": {
+    "en": "\"Automatic uses the offline Vosk model when installed, otherwise Android's recognizer (on-device when available).\"",
+    "fr": "\"Automatique utilise le modèle Vosk hors ligne s'il est installé, sinon la reconnaissance d'Android (sur l'appareil si disponible).\"",
+    "ar": "الوضع التلقائي يستخدم نموذج Vosk دون اتصال إذا كان مثبتاً، وإلا يستخدم مُعرِّف أندرويد (على الجهاز إن توفر)."
+  },
+  "engine_in_use": {
+    "en": "Recognizer: %s",
+    "fr": "Reconnaissance : %s",
+    "ar": "المُعرِّف: %s"
+  },
+  "engine_maybe_online": {
+    "en": "may use the network",
+    "fr": "peut utiliser le réseau",
+    "ar": "قد يستخدم الشبكة"
+  },
+  "engine_none": {
+    "en": "No speech recognizer available — you can still type.",
+    "fr": "Aucune reconnaissance vocale disponible — tu peux toujours écrire.",
+    "ar": "لا يوجد مُعرِّف كلام متاح — يمكنك الكتابة دائماً."
+  },
+  "engine_system": {
+    "en": "Android",
+    "fr": "Android",
+    "ar": "أندرويد"
+  },
+  "engine_vosk": {
+    "en": "Vosk (offline)",
+    "fr": "Vosk (hors ligne)",
+    "ar": "Vosk (دون اتصال)"
+  },
+  "error_a11y_label": {
+    "en": "Error: invalid",
+    "fr": "Erreur : Non valide",
+    "ar": "خطأ: غير صالح"
+  },
+  "error_duplicate": {
+    "en": "You already have this exact reminder.",
+    "fr": "Tu as déjà exactement ce rappel.",
+    "ar": "لديك هذا التذكير بالفعل."
+  },
+  "error_empty_text": {
+    "en": "Please write what to remind you about.",
+    "fr": "Écris ce dont tu veux te souvenir.",
+    "ar": "اكتب ما الذي تريد التذكير به."
+  },
+  "error_icon_content_description": {
+    "en": "Error",
+    "fr": "Erreur",
+    "ar": "خطأ"
+  },
+  "error_past": {
+    "en": "This time is already in the past.",
+    "fr": "Cette heure est déjà passée.",
+    "ar": "هذا الوقت قد مضى بالفعل."
+  },
+  "every_n": {
+    "en": "Repeat every",
+    "fr": "Répéter tous les",
+    "ar": "التكرار كل"
+  },
+  "export_done": {
+    "en": "Reminders exported.",
+    "fr": "Rappels exportés.",
+    "ar": "تم تصدير التذكيرات."
+  },
+  "export_failed": {
+    "en": "Export failed",
+    "fr": "\"Échec de l'export\"",
+    "ar": "فشل التصدير"
+  },
+  "export_reminders": {
+    "en": "Export reminders (JSON)",
+    "fr": "Exporter les rappels (JSON)",
+    "ar": "تصدير التذكيرات (JSON)"
+  },
+  "exposed_dropdown_menu_content_description": {
+    "en": "Show dropdown menu",
+    "fr": "Afficher le menu déroulant",
+    "ar": "عرض القائمة المنسدلة"
+  },
+  "filter_all": {
+    "en": "All",
+    "fr": "Tous",
+    "ar": "الكل"
+  },
+  "filter_recurring": {
+    "en": "Recurring",
+    "fr": "Récurrents",
+    "ar": "متكررة"
+  },
+  "filter_today": {
+    "en": "Today",
+    "fr": "\"Aujourd'hui\"",
+    "ar": "اليوم"
+  },
+  "follow_timezone": {
+    "en": "\"Follow the phone's time zone\"",
+    "fr": "Suivre le fuseau horaire du téléphone",
+    "ar": "اتباع المنطقة الزمنية للهاتف"
+  },
+  "follow_timezone_desc": {
+    "en": "\\\"Every day at 8:00\\\" stays at 8:00 local time when you travel. \\\"In 30 minutes\\\" reminders never move.",
+    "fr": "« Tous les jours à 8:00 » reste à 8:00 heure locale en voyage. Les rappels « dans 30 minutes » ne bougent jamais.",
+    "ar": "«كل يوم على الساعة 8:00» يبقى على 8:00 بالتوقيت المحلي عند السفر. تذكيرات «بعد 30 دقيقة» لا تتغير أبداً."
+  },
+  "get_offline_model": {
+    "en": "Get an offline model",
+    "fr": "Obtenir un modèle hors ligne",
+    "ar": "الحصول على نموذج دون اتصال"
+  },
+  "grant": {
+    "en": "Allow",
+    "fr": "Autoriser",
+    "ar": "السماح"
+  },
+  "granted": {
+    "en": "Allowed",
+    "fr": "Autorisé",
+    "ar": "مسموح"
+  },
+  "greet_afternoon": {
+    "en": "Good afternoon 👋",
+    "fr": "Bon après-midi 👋",
+    "ar": "مساء الخير 👋"
+  },
+  "greet_evening": {
+    "en": "Good evening 🌙",
+    "fr": "Bonsoir 🌙",
+    "ar": "مساء الخير 🌙"
+  },
+  "greet_morning": {
+    "en": "Good morning ☀️",
+    "fr": "Bonjour ☀️",
+    "ar": "صباح الخير ☀️"
+  },
+  "greet_night": {
+    "en": "Hello, night owl 🌙",
+    "fr": "Bonne nuit 🌙",
+    "ar": "تصبح على خير 🌙"
+  },
+  "hero_subtitle": {
+    "en": "Just say it naturally — like “remind me tomorrow at 8 to call my brother”.",
+    "fr": "\"Dis-le simplement — « rappelle-moi demain à 8 h d'appeler mon frère ».\"",
+    "ar": "قلها ببساطة — «ذكرني غدا على الساعة الثامنة أن أتصل بأخي»."
+  },
+  "hero_subtitle_memo": {
+    "en": "\"Record your own voice — I'll play it back at the right time.\"",
+    "fr": "Enregistre ta propre voix — je te la ferai réécouter au bon moment.",
+    "ar": "سجّل صوتك — وسأعيد تشغيله في الوقت المناسب."
+  },
+  "hero_title": {
+    "en": "What should I remember for you?",
+    "fr": "De quoi dois-je me souvenir pour toi ?",
+    "ar": "بماذا أذكّرك؟"
+  },
+  "history_empty": {
+    "en": "No history yet.",
+    "fr": "\"Pas encore d'historique.\"",
+    "ar": "لا يوجد سجل بعد."
+  },
+  "home_greeting": {
+    "en": "\"Hi! I'm Ami 👋\"",
+    "fr": "\"Salut ! Moi c'est Ami 👋\"",
+    "ar": "مرحباً! أنا آمي 👋"
+  },
+  "home_setup_needed": {
+    "en": "A few settings need your attention",
+    "fr": "Quelques réglages demandent ton attention",
+    "ar": "بعض الإعدادات تحتاج إلى انتباهك"
+  },
+  "home_setup_needed_desc": {
+    "en": "Tap to make sure your reminders are delivered on time.",
+    "fr": "\"Appuie pour t'assurer que tes rappels arrivent à l'heure.\"",
+    "ar": "اضغط للتأكد من وصول تذكيراتك في وقتها."
+  },
+  "home_subtitle": {
+    "en": "Tap the microphone and tell me what to remember.",
+    "fr": "Appuie sur le micro et dis-moi ce dont je dois me souvenir.",
+    "ar": "اضغط على الميكروفون وأخبرني بما يجب أن أتذكره."
+  },
+  "import_done": {
+    "en": "%d reminders imported.",
+    "fr": "%d rappels importés.",
+    "ar": "تم استيراد %d من التذكيرات."
+  },
+  "import_failed": {
+    "en": "Import failed",
+    "fr": "\"Échec de l'import\"",
+    "ar": "فشل الاستيراد"
+  },
+  "import_reminders": {
+    "en": "Import reminders",
+    "fr": "Importer des rappels",
+    "ar": "استيراد التذكيرات"
+  },
+  "import_zip": {
+    "en": "Import .zip",
+    "fr": "Importer un .zip",
+    "ar": "استيراد ملف ‎.zip"
+  },
+  "in_progress": {
+    "en": "In progress",
+    "fr": "En cours",
+    "ar": "قيد التقدم"
+  },
+  "indeterminate": {
+    "en": "Partially checked",
+    "fr": "Partiellement coché",
+    "ar": "تم وضع علامة في المربّع بشكل جزئي"
+  },
+  "install_voice_data": {
+    "en": "Install voice data",
+    "fr": "Installer les données vocales",
+    "ar": "تثبيت بيانات الصوت"
+  },
+  "last_heard": {
+    "en": "Last heard",
+    "fr": "Dernière écoute",
+    "ar": "آخر ما سُمع"
+  },
+  "limitations_text": {
+    "en": "\"• Android can delay or stop background apps (battery savers, manufacturer restrictions). Ami re-arms alarms after reboot, updates, time changes and on every launch, but delivery cannot be guaranteed on every configuration.\n• Without exact-alarm access, reminders may be a few minutes late.\n• Force-stopping Ami cancels all alarms until you open it again.\n• Background activation needs an offline model, a permanent notification, and must be started while Ami is open; after a reboot you'll be asked to resume it with one tap.\n• Offline recognition quality depends on the model; Arabic models are large and dialect-specific.\n• Spoken reminders depend on an installed offline TextToSpeech voice for the language.\n• Reminder calls are simulated in the app; no real phone call is made.\"",
+    "fr": "\"• Android peut retarder ou arrêter les applis en arrière-plan (économiseurs de batterie, restrictions du fabricant). Ami reprogramme les alarmes après un redémarrage, une mise à jour, un changement d'heure et à chaque ouverture, mais la délivrance ne peut pas être garantie sur toutes les configurations.\n• Sans accès aux alarmes exactes, les rappels peuvent avoir quelques minutes de retard.\n• Forcer l'arrêt d'Ami annule toutes les alarmes jusqu'à sa prochaine ouverture.\n• L'activation en arrière-plan nécessite un modèle hors ligne, une notification permanente, et doit être démarrée avec Ami ouvert ; après un redémarrage, il te sera proposé de la reprendre d'un geste.\n• La qualité de reconnaissance hors ligne dépend du modèle ; les modèles arabes sont volumineux et propres à un dialecte.\n• Les rappels vocaux nécessitent une voix de synthèse hors ligne installée pour la langue.\n• Les appels de rappel sont simulés dans l'appli ; aucun vrai appel n'est passé.\"",
+    "ar": "\"• قد يؤخر أندرويد التطبيقات في الخلفية أو يوقفها (موفر البطارية وقيود الشركة المصنعة). يعيد آمي جدولة المنبهات بعد إعادة التشغيل والتحديثات وتغيير الوقت وعند كل فتح، لكن لا يمكن ضمان التذكير في جميع الإعدادات.\n• بدون إذن المنبهات الدقيقة، قد تتأخر التذكيرات بضع دقائق.\n• فرض إيقاف آمي يلغي جميع المنبهات حتى تفتحه مجدداً.\n• يتطلب التفعيل في الخلفية نموذجاً دون اتصال وإشعاراً دائماً، ويجب بدؤه وآمي مفتوح؛ بعد إعادة التشغيل سيُطلب منك استئنافه بلمسة واحدة.\n• تعتمد جودة التعرّف دون اتصال على النموذج؛ النماذج العربية كبيرة الحجم وخاصة بلهجة معينة.\n• تعتمد التذكيرات الصوتية على وجود صوت تحويل نص إلى كلام مثبت دون اتصال للغة.\n• مكالمات التذكير محاكاة داخل التطبيق؛ لا يتم إجراء أي مكالمة حقيقية.\""
+  },
+  "listening_command": {
+    "en": "\"I'm listening…\"",
+    "fr": "\"Je t'écoute…\"",
+    "ar": "أنا أستمع…"
+  },
+  "listening_paused": {
+    "en": "Paused while the app uses the microphone",
+    "fr": "\"En pause pendant que l'appli utilise le micro\"",
+    "ar": "متوقف مؤقتاً أثناء استخدام التطبيق للميكروفون"
+  },
+  "listening_starting": {
+    "en": "Starting…",
+    "fr": "Démarrage…",
+    "ar": "جارٍ البدء…"
+  },
+  "listening_text": {
+    "en": "Say “%s” to talk to Ami",
+    "fr": "Dis « %s » pour parler à Ami",
+    "ar": "قل «%s» للتحدث مع آمي"
+  },
+  "listening_title": {
+    "en": "Ami is listening for its name",
+    "fr": "Ami écoute son nom",
+    "ar": "آمي يستمع لاسمه"
+  },
+  "memo_auto_stop": {
+    "en": "Stop recording automatically",
+    "fr": "\"Arrêter l'enregistrement automatiquement\"",
+    "ar": "إيقاف التسجيل تلقائياً"
+  },
+  "memo_auto_stop_desc": {
+    "en": "When you stop talking for 2 seconds.",
+    "fr": "Quand tu te tais pendant 2 secondes.",
+    "ar": "عندما تتوقف عن الكلام لمدة ثانيتين."
+  },
+  "memo_autostop_hint": {
+    "en": "Recording stops by itself when you stop talking.",
+    "fr": "\"L'enregistrement s'arrête tout seul quand tu te tais.\"",
+    "ar": "يتوقف التسجيل تلقائياً عندما تتوقف عن الكلام."
+  },
+  "memo_done_talking": {
+    "en": "\"I'm done\"",
+    "fr": "\"J'ai fini\"",
+    "ar": "انتهيت"
+  },
+  "memo_error_mic": {
+    "en": "\"I can't use the microphone. Please allow it in settings.\"",
+    "fr": "Je ne peux pas utiliser le micro. Autorise-le dans les réglages.",
+    "ar": "لا أستطيع استخدام الميكروفون. يرجى السماح به من الإعدادات."
+  },
+  "memo_error_short": {
+    "en": "That recording was too short. Tap the microphone to try again.",
+    "fr": "Enregistrement trop court. Appuie sur le micro pour réessayer.",
+    "ar": "التسجيل قصير جداً. اضغط على الميكروفون للمحاولة مجدداً."
+  },
+  "memo_error_time": {
+    "en": "\"I didn't catch the time. Pick it below.\"",
+    "fr": "\"Je n'ai pas compris l'heure. Choisis-la ci-dessous.\"",
+    "ar": "لم أفهم الوقت. اختره أدناه."
+  },
+  "memo_intro_setting": {
+    "en": "Friendly intro before my recording",
+    "fr": "Petite intro avant mon enregistrement",
+    "ar": "مقدمة ودية قبل تسجيلي"
+  },
+  "memo_intro_setting_desc": {
+    "en": "\"“Hey buddy! Here's the reminder you recorded…”\"",
+    "fr": "« Coucou ! Voici le rappel que tu as enregistré… »",
+    "ar": "«أهلاً يا صديقي! هذا هو التذكير الذي سجّلته…»"
+  },
+  "memo_label_optional": {
+    "en": "Title (optional)",
+    "fr": "Titre (facultatif)",
+    "ar": "العنوان (اختياري)"
+  },
+  "memo_mode": {
+    "en": "Microphone records my voice",
+    "fr": "Le micro enregistre ma voix",
+    "ar": "الميكروفون يسجّل صوتي"
+  },
+  "memo_mode_desc": {
+    "en": "Instead of understanding words, Ami records you and only asks when to play it back.",
+    "fr": "\"Au lieu de comprendre les mots, Ami t'enregistre et demande seulement quand te le faire réécouter.\"",
+    "ar": "بدلاً من فهم الكلمات، يسجّلك آمي ويسأل فقط متى يعيد تشغيله."
+  },
+  "memo_ready_title": {
+    "en": "Tap to record",
+    "fr": "Appuie pour enregistrer",
+    "ar": "اضغط للتسجيل"
+  },
+  "memo_recording_hint": {
+    "en": "\"Say your reminder in your own words. I'll replay it exactly as you said it.\"",
+    "fr": "Dis ton rappel avec tes mots. Je te le ferai réécouter tel quel.",
+    "ar": "قل تذكيرك بكلماتك. سأعيد تشغيله كما قلته تماماً."
+  },
+  "memo_recording_title": {
+    "en": "\"I'm recording your voice…\"",
+    "fr": "\"J'enregistre ta voix…\"",
+    "ar": "أسجّل صوتك…"
+  },
+  "memo_redo": {
+    "en": "Redo",
+    "fr": "Refaire",
+    "ar": "إعادة"
+  },
+  "memo_save": {
+    "en": "Save voice reminder",
+    "fr": "Enregistrer le rappel vocal",
+    "ar": "حفظ التذكير الصوتي"
+  },
+  "memo_saved": {
+    "en": "\"Done! I'll play your recording\"",
+    "fr": "\"C'est noté ! Je te ferai écouter ton enregistrement\"",
+    "ar": "تم! سأشغّل تسجيلك"
+  },
+  "memo_say_time": {
+    "en": "Say when (e.g. “tomorrow at 8”)",
+    "fr": "Dis quand (ex. « demain à 8 h »)",
+    "ar": "قل متى (مثلاً «غداً على الساعة 8»)"
+  },
+  "memo_start": {
+    "en": "Start recording",
+    "fr": "\"Commencer l'enregistrement\"",
+    "ar": "بدء التسجيل"
+  },
+  "memo_when_title": {
+    "en": "When should I play it back?",
+    "fr": "Quand dois-je te le faire réécouter ?",
+    "ar": "متى أعيد تشغيله لك؟"
+  },
+  "memo_your_recording": {
+    "en": "Your recording",
+    "fr": "Ton enregistrement",
+    "ar": "تسجيلك"
+  },
+  "message_style": {
+    "en": "Message style",
+    "fr": "Style des messages",
+    "ar": "أسلوب الرسائل"
+  },
+  "mic_button_desc": {
+    "en": "Start talking to Ami",
+    "fr": "Commencer à parler à Ami",
+    "ar": "ابدأ التحدث مع آمي"
+  },
+  "mic_hint": {
+    "en": "Tap to talk",
+    "fr": "Appuie pour parler",
+    "ar": "اضغط للتحدث"
+  },
+  "mic_hint_memo": {
+    "en": "Tap to record",
+    "fr": "Appuie pour enregistrer",
+    "ar": "اضغط للتسجيل"
+  },
+  "minutes_short": {
+    "en": "%d min",
+    "fr": "%d min",
+    "ar": "%d د"
+  },
+  "mode_call": {
+    "en": "Reminder call",
+    "fr": "Appel de rappel",
+    "ar": "مكالمة تذكير"
+  },
+  "mode_call_desc": {
+    "en": "An incoming-call style screen rings; Ami speaks when you answer (simulated, not a real call).",
+    "fr": "\"Un écran d'appel entrant sonne ; Ami parle quand tu réponds (simulé, pas un vrai appel).\"",
+    "ar": "ترن شاشة تشبه المكالمة الواردة؛ يتحدث آمي عند الرد (محاكاة، ليست مكالمة حقيقية)."
+  },
+  "mode_notification": {
+    "en": "Notification",
+    "fr": "Notification",
+    "ar": "إشعار"
+  },
+  "mode_notification_desc": {
+    "en": "A notification with the reminder text and optional sound.",
+    "fr": "Une notification avec le texte du rappel et un son optionnel.",
+    "ar": "إشعار يحتوي على نص التذكير مع صوت اختياري."
+  },
+  "mode_spoken": {
+    "en": "Spoken",
+    "fr": "Vocal",
+    "ar": "صوتي"
+  },
+  "mode_spoken_desc": {
+    "en": "An alarm, then Ami says the reminder out loud.",
+    "fr": "Une alarme, puis Ami lit le rappel à voix haute.",
+    "ar": "منبه، ثم يقرأ آمي التذكير بصوت عالٍ."
+  },
+  "model_install_failed": {
+    "en": "Model installation failed",
+    "fr": "\"Échec de l'installation du modèle\"",
+    "ar": "فشل تثبيت النموذج"
+  },
+  "model_installed": {
+    "en": "Model installed.",
+    "fr": "Modèle installé.",
+    "ar": "تم تثبيت النموذج."
+  },
+  "model_installed_name": {
+    "en": "Installed: %1$s (%2$d MB)",
+    "fr": "Installé : %1$s (%2$d Mo)",
+    "ar": "مثبت: %1$s (%2$d ميغابايت)"
+  },
+  "model_not_installed": {
+    "en": "Not installed",
+    "fr": "Non installé",
+    "ar": "غير مثبت"
+  },
+  "monthly_on_day": {
+    "en": "On day %d of the month",
+    "fr": "Le %d de chaque mois",
+    "ar": "في اليوم %d من الشهر"
+  },
+  "more_actions": {
+    "en": "More actions",
+    "fr": "\"Plus d'actions\"",
+    "ar": "إجراءات أخرى"
+  },
+  "needs_attention": {
+    "en": "Delivered — waiting for you",
+    "fr": "Délivrés — en attente",
+    "ar": "تم التذكير — بانتظارك"
+  },
+  "new_conversation": {
+    "en": "New",
+    "fr": "Nouveau",
+    "ar": "جديد"
+  },
+  "new_reminder": {
+    "en": "New reminder",
+    "fr": "Nouveau rappel",
+    "ar": "تذكير جديد"
+  },
+  "next_reminder": {
+    "en": "Next reminder",
+    "fr": "Prochain rappel",
+    "ar": "التذكير التالي"
+  },
+  "no_upcoming": {
+    "en": "No upcoming reminders",
+    "fr": "Aucun rappel à venir",
+    "ar": "لا توجد تذكيرات قادمة"
+  },
+  "no_upcoming_hint": {
+    "en": "Nothing planned yet. Tap the microphone and tell me what to remember.",
+    "fr": "Rien de prévu. Appuie sur le micro et dis-moi ce dont je dois me souvenir.",
+    "ar": "لا شيء مخطط بعد. اضغط على الميكروفون وأخبرني بما أتذكره."
+  },
+  "notice_fallback_dialog": {
+    "en": "\"The built-in listener had a problem, so I opened your phone's voice input instead. Tap to check voice settings.\"",
+    "fr": "\"L'écoute intégrée a eu un souci, j'ai donc ouvert la saisie vocale du téléphone. Appuie pour vérifier les réglages vocaux.\"",
+    "ar": "واجه الاستماع المدمج مشكلة، لذلك فتحت الإدخال الصوتي للهاتف. اضغط للتحقق من إعدادات الصوت."
+  },
+  "notice_no_engine": {
+    "en": "No offline speech recognition for this language yet. Tap to download a model (or type your command).",
+    "fr": "Pas encore de reconnaissance vocale hors ligne pour cette langue. Appuie pour télécharger un modèle (ou écris ta commande).",
+    "ar": "لا يوجد تعرّف على الكلام دون اتصال لهذه اللغة بعد. اضغط لتنزيل نموذج (أو اكتب أمرك)."
+  },
+  "notice_tts_missing": {
+    "en": "\"No offline voice is installed for this language, so Ami can't speak it. Tap to fix.\"",
+    "fr": "\"Aucune voix hors ligne n'est installée pour cette langue, Ami ne peut donc pas la parler. Appuie pour corriger.\"",
+    "ar": "لا يوجد صوت دون اتصال مثبت لهذه اللغة، لذلك لا يستطيع آمي التحدث بها. اضغط للإصلاح."
+  },
+  "notif_missed_title": {
+    "en": "Missed reminder",
+    "fr": "Rappel manqué",
+    "ar": "تذكير فائت"
+  },
+  "notif_reminder_title": {
+    "en": "Reminder from Ami",
+    "fr": "\"Rappel d'Ami\"",
+    "ar": "تذكير من آمي"
+  },
+  "offline_models": {
+    "en": "Offline speech models",
+    "fr": "Modèles vocaux hors ligne",
+    "ar": "نماذج الكلام دون اتصال"
+  },
+  "offline_models_desc": {
+    "en": "Speech is recognized on your phone. Download once (Wi-Fi recommended) or import a model .zip you already have.",
+    "fr": "La voix est reconnue sur ton téléphone. Télécharge une fois (Wi-Fi conseillé) ou importe un .zip de modèle que tu as déjà.",
+    "ar": "يتم التعرّف على الكلام على هاتفك. نزّل مرة واحدة (يُنصح بشبكة Wi-Fi) أو استورد ملف ‎.zip لنموذج لديك."
+  },
+  "ok": {
+    "en": "OK",
+    "fr": "OK",
+    "ar": "موافق"
+  },
+  "open_app_settings": {
+    "en": "\"Open Ami's system settings\"",
+    "fr": "\"Ouvrir les réglages système d'Ami\"",
+    "ar": "فتح إعدادات النظام لآمي"
+  },
+  "open_settings": {
+    "en": "Open settings",
+    "fr": "Ouvrir les réglages",
+    "ar": "فتح الإعدادات"
+  },
+  "outcome_cancelled": {
+    "en": "Cancelled",
+    "fr": "Annulé",
+    "ar": "ملغى"
+  },
+  "outcome_deleted": {
+    "en": "Deleted",
+    "fr": "Supprimé",
+    "ar": "محذوف"
+  },
+  "outcome_delivered": {
+    "en": "Delivered",
+    "fr": "Délivré",
+    "ar": "تم التذكير"
+  },
+  "outcome_done": {
+    "en": "Done",
+    "fr": "Fait",
+    "ar": "تم"
+  },
+  "outcome_missed": {
+    "en": "Missed",
+    "fr": "Manqué",
+    "ar": "فائت"
+  },
+  "outcome_rescheduled": {
+    "en": "Rescheduled",
+    "fr": "Reprogrammé",
+    "ar": "أعيدت جدولته"
+  },
+  "outcome_snoozed": {
+    "en": "Snoozed",
+    "fr": "Reporté",
+    "ar": "مؤجل"
+  },
+  "period_afternoon": {
+    "en": "Afternoon",
+    "fr": "Après-midi",
+    "ar": "بعد الظهر"
+  },
+  "period_evening": {
+    "en": "Evening",
+    "fr": "Soir",
+    "ar": "المساء"
+  },
+  "period_morning": {
+    "en": "Morning",
+    "fr": "Matin",
+    "ar": "الصباح"
+  },
+  "period_night": {
+    "en": "Night",
+    "fr": "Nuit",
+    "ar": "الليل"
+  },
+  "phase_idle": {
+    "en": "Tap to talk",
+    "fr": "Appuie pour parler",
+    "ar": "اضغط للتحدث"
+  },
+  "phase_listening": {
+    "en": "Listening…",
+    "fr": "\"J'écoute…\"",
+    "ar": "أستمع…"
+  },
+  "phase_speaking": {
+    "en": "Speaking…",
+    "fr": "Je parle…",
+    "ar": "أتحدث…"
+  },
+  "phase_thinking": {
+    "en": "Thinking…",
+    "fr": "Je réfléchis…",
+    "ar": "أفكر…"
+  },
+  "phrase_test_matched": {
+    "en": "✅ Recognized as your activation phrase",
+    "fr": "\"✅ Reconnue comme ta phrase d'activation\"",
+    "ar": "✅ تم التعرف عليها كعبارة التفعيل"
+  },
+  "phrase_test_not_matched": {
+    "en": "❌ Not recognized",
+    "fr": "❌ Non reconnue",
+    "ar": "❌ لم يتم التعرف عليها"
+  },
+  "phrase_test_nothing": {
+    "en": "Nothing was heard.",
+    "fr": "\"Rien n'a été entendu.\"",
+    "ar": "لم يُسمع شيء."
+  },
+  "preview": {
+    "en": "Preview",
+    "fr": "Aperçu",
+    "ar": "معاينة"
+  },
+  "privacy_statement": {
+    "en": "\"Ami works offline. Your reminders are stored only on this phone. Speech is processed on the device; recordings are never saved or uploaded. Ami needs no account and no API key.\n\nThe only optional online feature is downloading offline speech models from the Vosk project when you ask for it. If you choose the Android system recognizer on a device without on-device recognition, Android itself may use the network — Ami shows a warning when that can happen.\"",
+    "fr": "\"Ami fonctionne hors ligne. Tes rappels sont stockés uniquement sur ce téléphone. La voix est traitée sur l'appareil ; les enregistrements ne sont jamais sauvegardés ni envoyés. Ami ne nécessite ni compte ni clé d'API.\n\nLa seule fonction en ligne optionnelle est le téléchargement des modèles vocaux hors ligne du projet Vosk, quand tu le demandes. Si tu choisis la reconnaissance système d'Android sur un appareil sans reconnaissance embarquée, Android lui-même peut utiliser le réseau — Ami l'indique alors.\"",
+    "ar": "\"يعمل آمي دون اتصال. تُخزَّن تذكيراتك على هذا الهاتف فقط. تتم معالجة الكلام على الجهاز؛ ولا يتم حفظ التسجيلات أو رفعها أبداً. لا يحتاج آمي إلى حساب أو مفتاح API.\n\nالميزة الاختيارية الوحيدة عبر الإنترنت هي تنزيل نماذج الكلام دون اتصال من مشروع Vosk عندما تطلب ذلك. إذا اخترت مُعرِّف أندرويد على جهاز لا يدعم التعرّف على الجهاز، فقد يستخدم أندرويد نفسه الشبكة — ويعرض آمي تنبيهاً عندما يحدث ذلك.\""
+  },
+  "quick_10min": {
+    "en": "In 10 min",
+    "fr": "Dans 10 min",
+    "ar": "بعد 10 د"
+  },
+  "quick_1h": {
+    "en": "In 1 hour",
+    "fr": "Dans 1 heure",
+    "ar": "بعد ساعة"
+  },
+  "quick_30min": {
+    "en": "In 30 min",
+    "fr": "Dans 30 min",
+    "ar": "بعد 30 د"
+  },
+  "quick_tomorrow": {
+    "en": "Tomorrow 08:00",
+    "fr": "Demain 08:00",
+    "ar": "غداً 08:00"
+  },
+  "quick_tonight": {
+    "en": "Tonight 20:00",
+    "fr": "Ce soir 20:00",
+    "ar": "الليلة 20:00"
+  },
+  "rearm_alarms": {
+    "en": "Re-arm all alarms now",
+    "fr": "Reprogrammer toutes les alarmes",
+    "ar": "إعادة جدولة جميع المنبهات الآن"
+  },
+  "recognition_engine": {
+    "en": "Recognition engine",
+    "fr": "Moteur de reconnaissance",
+    "ar": "محرك التعرّف"
+  },
+  "recognition_language": {
+    "en": "Recognition language",
+    "fr": "Langue de reconnaissance",
+    "ar": "لغة التعرّف"
+  },
+  "record_phrase": {
+    "en": "Say it",
+    "fr": "Le dire",
+    "ar": "قلها"
+  },
+  "record_voice_memo": {
+    "en": "Voice memo",
+    "fr": "Mémo vocal",
+    "ar": "مذكرة صوتية"
+  },
+  "reminder_text": {
+    "en": "What should I remind you about?",
+    "fr": "De quoi dois-je te rappeler ?",
+    "ar": "بماذا أذكّرك؟"
+  },
+  "repeat": {
+    "en": "Repeat",
+    "fr": "Répétition",
+    "ar": "التكرار"
+  },
+  "repeat_daily": {
+    "en": "Daily",
+    "fr": "Quotidien",
+    "ar": "يومي"
+  },
+  "repeat_monthly": {
+    "en": "Monthly",
+    "fr": "Mensuel",
+    "ar": "شهري"
+  },
+  "repeat_none": {
+    "en": "Once",
+    "fr": "Une fois",
+    "ar": "مرة واحدة"
+  },
+  "repeat_weekly": {
+    "en": "Weekly",
+    "fr": "Hebdomadaire",
+    "ar": "أسبوعي"
+  },
+  "repeat_yearly": {
+    "en": "Yearly",
+    "fr": "Annuel",
+    "ar": "سنوي"
+  },
+  "respect_silent": {
+    "en": "Respect silent mode",
+    "fr": "Respecter le mode silencieux",
+    "ar": "احترام الوضع الصامت"
+  },
+  "respect_silent_desc": {
+    "en": "In silent or vibrate mode, spoken reminders only vibrate and notify.",
+    "fr": "En mode silencieux ou vibreur, les rappels vocaux vibrent et notifient seulement.",
+    "ar": "في الوضع الصامت أو الاهتزاز، تكتفي التذكيرات الصوتية بالاهتزاز والإشعار."
+  },
+  "response_language": {
+    "en": "Ami answers in",
+    "fr": "Ami répond en",
+    "ar": "يجيب آمي بـ"
+  },
+  "resume_listening_text": {
+    "en": "Android requires one tap to restart background activation after a reboot or update.",
+    "fr": "\"Android exige un geste pour relancer l'activation en arrière-plan après un redémarrage ou une mise à jour.\"",
+    "ar": "يتطلب أندرويد لمسة واحدة لإعادة تشغيل التفعيل في الخلفية بعد إعادة التشغيل أو التحديث."
+  },
+  "resume_listening_title": {
+    "en": "\"Tap to resume Ami's activation phrase\"",
+    "fr": "\"Appuie pour réactiver la phrase d'activation\"",
+    "ar": "اضغط لاستئناف عبارة تفعيل آمي"
+  },
+  "retry": {
+    "en": "Retry",
+    "fr": "Réessayer",
+    "ar": "إعادة المحاولة"
+  },
+  "same_as_command": {
+    "en": "Same as I speak",
+    "fr": "Même langue que moi",
+    "ar": "نفس لغتي"
+  },
+  "save": {
+    "en": "Save",
+    "fr": "Enregistrer",
+    "ar": "حفظ"
+  },
+  "search": {
+    "en": "Search",
+    "fr": "Rechercher",
+    "ar": "بحث"
+  },
+  "searchview_clear_text_content_description": {
+    "en": "Clear text",
+    "fr": "Effacer le texte",
+    "ar": "محو النص"
+  },
+  "searchview_navigation_content_description": {
+    "en": "Back",
+    "fr": "Retour",
+    "ar": "رجوع"
+  },
+  "see_all": {
+    "en": "See all",
+    "fr": "Tout voir",
+    "ar": "عرض الكل"
+  },
+  "send": {
+    "en": "Send",
+    "fr": "Envoyer",
+    "ar": "إرسال"
+  },
+  "settings_delivery": {
+    "en": "Reminder delivery",
+    "fr": "Mode de rappel",
+    "ar": "طريقة التذكير"
+  },
+  "settings_diagnostics": {
+    "en": "Permissions & troubleshooting",
+    "fr": "Autorisations et dépannage",
+    "ar": "الأذونات واستكشاف الأخطاء"
+  },
+  "settings_diagnostics_desc": {
+    "en": "Check why a reminder might not arrive",
+    "fr": "Vérifier pourquoi un rappel pourrait ne pas arriver",
+    "ar": "تحقق من سبب عدم وصول تذكير ما"
+  },
+  "settings_language_voice": {
+    "en": "Language & voice",
+    "fr": "Langue et voix",
+    "ar": "اللغة والصوت"
+  },
+  "settings_privacy": {
+    "en": "Privacy & data",
+    "fr": "Confidentialité et données",
+    "ar": "الخصوصية والبيانات"
+  },
+  "settings_privacy_desc": {
+    "en": "Offline storage, export, import, delete",
+    "fr": "Stockage local, export, import, suppression",
+    "ar": "تخزين محلي، تصدير، استيراد، حذف"
+  },
+  "settings_voice_activation": {
+    "en": "Voice activation",
+    "fr": "Activation vocale",
+    "ar": "التفعيل الصوتي"
+  },
+  "share_report": {
+    "en": "Share report",
+    "fr": "Partager le rapport",
+    "ar": "مشاركة التقرير"
+  },
+  "shortcut_memo": {
+    "en": "Voice memo",
+    "fr": "Mémo vocal",
+    "ar": "مذكرة صوتية"
+  },
+  "shortcut_talk": {
+    "en": "Talk to Ami",
+    "fr": "Parler à Ami",
+    "ar": "تحدث مع آمي"
+  },
+  "side_sheet_accessibility_pane_title": {
+    "en": "Side Sheet",
+    "fr": "Feuille latérale",
+    "ar": "ورقة جانبية"
+  },
+  "snooze_for": {
+    "en": "Snooze %d min",
+    "fr": "Reporter de %d min",
+    "ar": "تأجيل %d د"
+  },
+  "snoozed": {
+    "en": "Snoozed",
+    "fr": "Reporté",
+    "ar": "مؤجل"
+  },
+  "speaking_title": {
+    "en": "Ami is speaking a reminder",
+    "fr": "Ami lit un rappel",
+    "ar": "آمي يقرأ تذكيراً"
+  },
+  "speech_rate": {
+    "en": "Speaking speed",
+    "fr": "Vitesse de parole",
+    "ar": "سرعة الكلام"
+  },
+  "spoken_confirmations": {
+    "en": "Detailed spoken confirmations",
+    "fr": "Confirmations vocales détaillées",
+    "ar": "تأكيدات صوتية مفصّلة"
+  },
+  "spoken_confirmations_desc": {
+    "en": "Repeat the reminder and time after saving.",
+    "fr": "\"Répéter le rappel et l'heure après l'enregistrement.\"",
+    "ar": "إعادة ذكر التذكير والوقت بعد الحفظ."
+  },
+  "spoken_repeat": {
+    "en": "Say it",
+    "fr": "Le dire",
+    "ar": "عدد مرات القراءة"
+  },
+  "spoken_settings": {
+    "en": "Spoken reminders",
+    "fr": "Rappels vocaux",
+    "ar": "التذكيرات الصوتية"
+  },
+  "spoken_volume": {
+    "en": "Spoken reminder volume",
+    "fr": "Volume des rappels vocaux",
+    "ar": "مستوى صوت التذكيرات"
+  },
+  "stop": {
+    "en": "Stop",
+    "fr": "Arrêter",
+    "ar": "إيقاف"
+  },
+  "stream_alarm": {
+    "en": "Alarm",
+    "fr": "Alarme",
+    "ar": "المنبه"
+  },
+  "stream_media": {
+    "en": "Media",
+    "fr": "Média",
+    "ar": "الوسائط"
+  },
+  "stream_notification": {
+    "en": "Notification",
+    "fr": "Notification",
+    "ar": "الإشعارات"
+  },
+  "style_custom": {
+    "en": "Custom",
+    "fr": "Personnalisé",
+    "ar": "مخصص"
+  },
+  "style_friendly": {
+    "en": "Friendly",
+    "fr": "Amical",
+    "ar": "ودود"
+  },
+  "style_short": {
+    "en": "Short",
+    "fr": "Court",
+    "ar": "مختصر"
+  },
+  "tab": {
+    "en": "Tab",
+    "fr": "Onglet",
+    "ar": "علامة تبويب"
+  },
+  "talk_instead": {
+    "en": "Talk to Ami instead",
+    "fr": "Parler à Ami",
+    "ar": "تحدث مع آمي بدلاً من ذلك"
+  },
+  "test": {
+    "en": "Test",
+    "fr": "Tester",
+    "ar": "تجربة"
+  },
+  "test_phrase": {
+    "en": "Test",
+    "fr": "Tester",
+    "ar": "تجربة"
+  },
+  "test_reminder_text": {
+    "en": "Test reminder",
+    "fr": "Rappel de test",
+    "ar": "تذكير تجريبي"
+  },
+  "test_scheduled": {
+    "en": "Test reminder in 10 seconds…",
+    "fr": "Rappel de test dans 10 secondes…",
+    "ar": "تذكير تجريبي بعد 10 ثوانٍ…"
+  },
+  "test_voice": {
+    "en": "Test voice",
+    "fr": "Tester la voix",
+    "ar": "تجربة الصوت"
+  },
+  "theme": {
+    "en": "Theme",
+    "fr": "Thème",
+    "ar": "المظهر"
+  },
+  "theme_dark": {
+    "en": "Dark",
+    "fr": "Sombre",
+    "ar": "داكن"
+  },
+  "theme_light": {
+    "en": "Light",
+    "fr": "Clair",
+    "ar": "فاتح"
+  },
+  "theme_system": {
+    "en": "System",
+    "fr": "Système",
+    "ar": "النظام"
+  },
+  "tile_hint": {
+    "en": "\"Tip: add the “Talk to Ami” tile to your Quick Settings, or long-press Ami's icon for shortcuts.\"",
+    "fr": "\"Astuce : ajoute la tuile « Parler à Ami » aux réglages rapides, ou fais un appui long sur l'icône d'Ami.\"",
+    "ar": "نصيحة: أضف مربع «تحدث مع آمي» إلى الإعدادات السريعة، أو اضغط مطولاً على أيقونة آمي."
+  },
+  "tile_label": {
+    "en": "Talk to Ami",
+    "fr": "Parler à Ami",
+    "ar": "تحدث مع آمي"
+  },
+  "tip_generic": {
+    "en": "\"For best reliability: allow exact alarms, set battery usage to \\\"Unrestricted\\\", and don't swipe Ami away from recent apps if your phone kills background apps.\"",
+    "fr": "\"Pour une fiabilité maximale : autorise les alarmes exactes, mets l'utilisation de la batterie sur « Sans restriction », et ne ferme pas Ami depuis les applis récentes si ton téléphone tue les applis en arrière-plan.\"",
+    "ar": "لأفضل موثوقية: اسمح بالمنبهات الدقيقة، واضبط استخدام البطارية على «غير مقيّد»، ولا تغلق آمي من التطبيقات الحديثة إذا كان هاتفك يوقف التطبيقات في الخلفية."
+  },
+  "tip_huawei": {
+    "en": "Huawei/Honor: Settings › Battery › App launch › Ami › Manage manually, and enable Auto-launch, Secondary launch and Run in background.",
+    "fr": "\"Huawei/Honor : Paramètres › Batterie › Lancement d'applis › Ami › Gérer manuellement, puis active Lancement auto, Lancement secondaire et Exécution en arrière-plan.\"",
+    "ar": "هواوي/هونر: الإعدادات › البطارية › تشغيل التطبيقات › آمي › إدارة يدوية، وفعّل التشغيل التلقائي والتشغيل الثانوي والتشغيل في الخلفية."
+  },
+  "tip_oppo": {
+    "en": "OPPO/realme/OnePlus: Settings › Battery › Ami › Allow background activity, and enable Auto launch in app settings.",
+    "fr": "\"OPPO/realme/OnePlus : Paramètres › Batterie › Ami › Autoriser l'activité en arrière-plan, et active le lancement auto.\"",
+    "ar": "أوبو/ريلمي/ون بلس: الإعدادات › البطارية › آمي › السماح بالنشاط في الخلفية، وفعّل التشغيل التلقائي."
+  },
+  "tip_samsung": {
+    "en": "\"Samsung: Settings › Battery › Background usage limits — make sure Ami is not in \\\"Sleeping\\\" or \\\"Deep sleeping\\\" apps, and set Ami's battery to \\\"Unrestricted\\\".\"",
+    "fr": "\"Samsung : Paramètres › Batterie › Limites d'utilisation en arrière-plan — vérifie qu'Ami n'est pas dans les applis « en veille » ou « en veille prolongée », et mets la batterie d'Ami sur « Sans restriction ».\"",
+    "ar": "سامسونج: الإعدادات › البطارية › حدود الاستخدام في الخلفية — تأكد من أن آمي ليس ضمن التطبيقات «الخاملة» أو «الخاملة بعمق»، واضبط بطارية آمي على «غير مقيّد»."
+  },
+  "tip_vivo": {
+    "en": "vivo: Settings › Battery › High background power consumption › allow Ami, and enable Auto-start.",
+    "fr": "vivo : Paramètres › Batterie › Consommation élevée en arrière-plan › autoriser Ami, et active le démarrage auto.",
+    "ar": "فيفو: الإعدادات › البطارية › استهلاك عالٍ في الخلفية › اسمح لآمي، وفعّل التشغيل التلقائي."
+  },
+  "tip_xiaomi": {
+    "en": "Xiaomi/Redmi/POCO: enable Autostart for Ami, and set Battery saver to \\\"No restrictions\\\" (Settings › Apps › Ami).",
+    "fr": "\"Xiaomi/Redmi/POCO : active le Démarrage automatique pour Ami et règle l'économiseur de batterie sur « Aucune restriction » (Paramètres › Applis › Ami).\"",
+    "ar": "شاومي/ريدمي/بوكو: فعّل التشغيل التلقائي لآمي، واضبط موفر البطارية على «بلا قيود» (الإعدادات › التطبيقات › آمي)."
+  },
+  "tomorrow_short": {
+    "en": "Tomorrow",
+    "fr": "Demain",
+    "ar": "غداً"
+  },
+  "tts_only_online": {
+    "en": "Only online voices found: install an offline voice for this language in your TTS engine.",
+    "fr": "Seules des voix en ligne trouvées : installe une voix hors ligne pour cette langue dans ton moteur de synthèse.",
+    "ar": "تم العثور على أصوات عبر الإنترنت فقط: ثبّت صوتاً دون اتصال لهذه اللغة في محرك تحويل النص إلى كلام."
+  },
+  "tts_status_missing": {
+    "en": "Voice data not installed for this language.",
+    "fr": "Données vocales non installées pour cette langue.",
+    "ar": "بيانات الصوت غير مثبتة لهذه اللغة."
+  },
+  "tts_status_ok": {
+    "en": "Available offline",
+    "fr": "Disponible hors ligne",
+    "ar": "متاح دون اتصال"
+  },
+  "tts_status_unsupported": {
+    "en": "Not supported by the current TTS engine.",
+    "fr": "Non pris en charge par le moteur de synthèse actuel.",
+    "ar": "غير مدعوم من محرك تحويل النص إلى كلام الحالي."
+  },
+  "tts_unavailable": {
+    "en": "Text-to-speech is unavailable on this device.",
+    "fr": "\"La synthèse vocale n'est pas disponible sur cet appareil.\"",
+    "ar": "تحويل النص إلى كلام غير متاح على هذا الجهاز."
+  },
+  "tts_voices": {
+    "en": "Spoken voice",
+    "fr": "Voix parlée",
+    "ar": "صوت المتحدث"
+  },
+  "type_command_hint": {
+    "en": "Or type a command…",
+    "fr": "Ou écris une commande…",
+    "ar": "أو اكتب أمراً…"
+  },
+  "ui_language": {
+    "en": "App language",
+    "fr": "\"Langue de l'appli\"",
+    "ar": "لغة التطبيق"
+  },
+  "use_google_voice": {
+    "en": "\"Use the phone's voice input\"",
+    "fr": "Utiliser la saisie vocale du téléphone",
+    "ar": "استخدام الإدخال الصوتي للهاتف"
+  },
+  "voice_memo_label": {
+    "en": "Voice memo",
+    "fr": "Mémo vocal",
+    "ar": "مذكرة صوتية"
+  },
+  "wake_busy": {
+    "en": "Active",
+    "fr": "Actif",
+    "ar": "نشط"
+  },
+  "wake_error_background_start": {
+    "en": "Android blocked starting the microphone in the background. Open Ami to start it.",
+    "fr": "Android a bloqué le démarrage du micro en arrière-plan. Ouvre Ami pour le lancer.",
+    "ar": "منع أندرويد تشغيل الميكروفون في الخلفية. افتح آمي لتشغيله."
+  },
+  "wake_error_no_model": {
+    "en": "No offline model for the recognition language. Install one in Language & voice.",
+    "fr": "Aucun modèle hors ligne pour la langue de reconnaissance. Installe-en un dans Langue et voix.",
+    "ar": "لا يوجد نموذج دون اتصال للغة التعرّف. ثبّت واحداً من قسم اللغة والصوت."
+  },
+  "wake_limitations": {
+    "en": "How it works: Ami keeps a small offline recognizer running that only looks for your phrase (keyword-spotting mode). Audio never leaves the phone. Android requires a permanent notification, the service must be started while Ami is open, and some manufacturers stop it anyway — check Permissions & troubleshooting. It uses noticeably more battery than reminders alone.",
+    "fr": "\"Fonctionnement : Ami garde actif un petit module de reconnaissance hors ligne qui ne cherche que ta phrase (mode détection de mot-clé). L'audio ne quitte jamais le téléphone. Android exige une notification permanente, le service doit être démarré avec Ami ouvert, et certains fabricants l'arrêtent malgré tout — vois Autorisations et dépannage. Cela consomme nettement plus de batterie que les rappels seuls.\"",
+    "ar": "طريقة العمل: يُبقي آمي مُعرِّفاً صغيراً دون اتصال يعمل ويبحث فقط عن عبارتك (وضع رصد الكلمات المفتاحية). لا يغادر الصوت الهاتف أبداً. يتطلب أندرويد إشعاراً دائماً، ويجب بدء الخدمة وآمي مفتوح، وبعض الشركات المصنعة توقفها رغم ذلك — راجع الأذونات واستكشاف الأخطاء. يستهلك بطارية أكثر بشكل ملحوظ من التذكيرات وحدها."
+  },
+  "wake_off": {
+    "en": "Off",
+    "fr": "Désactivée",
+    "ar": "متوقف"
+  },
+  "wake_status": {
+    "en": "Status",
+    "fr": "État",
+    "ar": "الحالة"
+  },
+  "wake_waiting": {
+    "en": "Waiting for “%s”",
+    "fr": "En attente de « %s »",
+    "ar": "بانتظار «%s»"
+  }
+}
