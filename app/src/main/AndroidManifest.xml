@@ -1,0 +1,74 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    package="com.ami.assistant">
+
+    <uses-permission android:name="android.permission.RECORD_AUDIO"/>
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS"/>
+    <uses-permission android:name="android.permission.USE_EXACT_ALARM"/>
+    <uses-permission android:name="android.permission.SCHEDULE_EXACT_ALARM" android:maxSdkVersion="32"/>
+    <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED"/>
+    <uses-permission android:name="android.permission.USE_FULL_SCREEN_INTENT"/>
+    <uses-permission android:name="android.permission.VIBRATE"/>
+    <uses-permission android:name="android.permission.WAKE_LOCK"/>
+
+    <application
+        android:allowBackup="true"
+        android:appCategory="android.app.app.category.SETTINGS"
+        android:icon="@mipmap/ic_launcher"
+        android:label="Ami"
+        android:roundIcon="@mipmap/ic_launcher_round"
+        android:supportsRtl="true"
+        android:theme="@style/Theme.Ami">
+
+        <service
+            android:name=".voice.WakeWordService"
+            android:exported="false"
+            android:foregroundServiceType="microphone"/>
+
+        <service
+            android:name=".speech.SpeakService"
+            android:exported="false"
+            android:foregroundServiceType="mediaPlayback"/>
+
+        <receiver
+            android:name=".alarm.SystemEventReceiver"
+            android:exported="false">
+            <intent-filter>
+                <action android:name="android.intent.action.BOOT_COMPLETED"/>
+                <action android:name="android.intent.action.MY_PACKAGE_REPLACED"/>
+                <action android:name="android.intent.action.TIME_ZONE_CHANGED"/>
+            </intent-filter>
+        </receiver>
+
+        <activity
+            android:name=".ui.MainActivity"
+            android:exported="true"
+            android:label="Ami"
+            android:theme="@style/Theme.Ami"
+            android:launchMode="singleTask">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN"/>
+                <category android:name="android.intent.category.LAUNCHER"/>
+                <action android:name="android.intent.action.VOICE_COMMAND"/>
+                <action android:name="android.intent.action.ASSIST"/>
+                <action android:name="com.ami.assistant.action.TALK"/>
+                <action android:name="com.ami.assistant.action.MEMO"/>
+            </intent-filter>
+        </activity>
+
+        <activity
+            android:name=".delivery.ReminderAlertActivity"
+            android:exported="false"
+            android:theme="@style/Theme.Ami.FullScreen"
+            android:launchMode="singleTop"
+            android:taskAffinity=""/>
+
+        <activity
+            android:name=".delivery.ReminderCallActivity"
+            android:exported="false"
+            android:theme="@style/Theme.Ami.FullScreen"
+            android:launchMode="singleTop"
+            android:taskAffinity=""/>
+
+    </application>
+</manifest>

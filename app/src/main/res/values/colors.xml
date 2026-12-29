@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="ami_teal">#FF00897B</color>
+    <color name="ami_teal_light">#FF80CBC4</color>
+    <color name="ami_teal_dark">#FF006064</color>
+    <color name="background">#FFF7FAF9</color>
+    <color name="surface">#FFFFFFFF</color>
+    <color name="error">#FFB00020</color>
+    <color name="on_background">#FF212121</color>
+    <color name="on_surface">#FF212121</color>
+    <color name="primary">#FF00897B</color>
+    <color name="primaryContainer">#FFE0F2F1</color>
+    <color name="onPrimaryContainer">#FF006064</color>
+</resources>

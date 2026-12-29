@@ -1,0 +1,71 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Ami</string>
+
+    <!-- Modes de livraison -->
+    <string name="delivery_mode_spoken">Parlé</string>
+    <string name="delivery_mode_call">Appel</string>
+    <string name="delivery_mode_notification">Notification</string>
+
+    <!-- Styles de message -->
+    <string name="message_style_friendly">Amical</string>
+    <string name="message_style_short">Court</string>
+    <string name="message_style_custom">Personnalisé</string>
+
+    <!-- Rappels -->
+    <string name="reminder_created">Rappel créé</string>
+    <string name="reminder_updated">Rappel mis à jour</string>
+    <string name="reminder_deleted">Rappel supprimé</string>
+
+    <!-- Voix -->
+    <string name="voice_recording">Enregistrement…</string>
+    <string name="voice_play">Lire</string>
+    <string name="voice_stop">Arrêter</string>
+
+    <!-- Diagnostics -->
+    <string name="diag_micro">Microphone</string>
+    <string name="diag_notifications">Notifications</string>
+    <string name="diag_alarms">Alarmes exactes</string>
+
+    <!-- Thème -->
+    <string name="theme_light">Clair</string>
+    <string name="theme_sombre">Sombre</string>
+    <string name="theme_system">Système</string>
+
+    <!-- Langues -->
+    <string name="lang_francais">Français</string>
+    <string name="lang_anglais">Anglais</string>
+    <string name="lang_arabe">Arabe</string>
+
+    <!-- Navigation -->
+    <string name="nav_home">Accueil</string>
+    <string name="nav_reminders">Rappels</string>
+    <string name="nav_history">Historique</string>
+    <string name="nav_settings">Réglages</string>
+
+    <!-- Écran création -->
+    <string name="create_title">Nouveau rappel</string>
+    <string name="create_hint">Que dois-je vous rappeler ?</string>
+    <string name="create_date_label">Date</string>
+    <string name="create_time_label">Heure</string>
+    <string name="create_recurrence_label">Récurrence</string>
+    <string name="create_delivery_label">Comment prévenir ?</string>
+    <string name="create_confirm">Créer le rappel</string>
+    <string name="create_cancel">Annuler</string>
+
+    <!-- Réglages -->
+    <string name="settings_title">Réglages</string>
+    <string name="settings_language_voice">Langue et voix</string>
+    <string name="settings_app_language">Langue de l\'application</string>
+    <string name="settings_tts">Synthèse vocale</string>
+    <string name="settings_wake_word">Activation vocale</string>
+    <string name="settings_background_listening">Écoute en arrière-plan</string>
+    <string name="settings_delivery">Livraison des rappels</string>
+    <string name="settings_default_delivery">Mode de livraison par défaut</string>
+    <string name="settings_diagnostic">Diagnostic</string>
+    <string name="settings_check_system">Vérifier le système</string>
+
+    <!-- Wake word -->
+    <string name="wake_word_phrase">Phrase d\'activation</string>
+    <string name="wake_word_default">hey ami</string>
+</resources>

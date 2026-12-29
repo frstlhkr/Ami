@@ -1,0 +1,47 @@
+name: Build Android AMI Release
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+
+jobs:
+  build:
+    runs-on: macos-latest  # Agent macOS qui a Android SDK/Xcode + Gradle préinstallé
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Set up JDK 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: 'temurin'
+          java-version: '17'
+
+      - name: Setup Android SDK
+        uses: reactivecirculus/SetupAndroidSDK@v4
+        with:
+          api-level: 35
+          ndk-version: 25.1.8939273
+
+      - name: Setup Android NDK
+        uses: reactivecirculus/SetupAndroidNDK@v4
+        with:
+          api-level: 35
+
+      - name: Grant permissions for Android Gradle plugin
+        run: chmod +755 ./gradlew
+
+      - name: Build Debug APK
+        run: ./gradlew assembleDebug
+
+      - name: Build Release APK
+        run: ./gradlew assembleRelease
+
+      - name: Upload Release APK as artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: ami-release-apk
+          path: app/build/outputs/apk/release/*.apk
