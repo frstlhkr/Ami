@@ -565,10 +565,10 @@ object CommandParser {
             if (rest.isBlank()) return ParseOutcome.Ask("task", Draft(dateTime = instant, recurrenceType = recurrenceType, recurrenceInterval = interval, deliveryMode = delivery))
             return ParseOutcome.Create(Draft(rest, instant, recurrenceType, interval, mask, 0, delivery))
         }
-        Regex("بعد (\\d+) (دقيقه|دقائق|ساعه|ساعات|يوم|ايام|اسبوع|اسابيع)").find(text)?.let { m ->
+        Regex("بعد (\\d+) (دقيقه|دقائق|دقايق|ساعه|ساعات|يوم|ايام|اسبوع|اسابيع)").find(text)?.let { m ->
             val n = m.groupValues[1].toIntOrNull() ?: 0
             val instant = when (m.groupValues[2]) {
-                "دقيقه", "دقائق" -> now.plusMinutes(n.toLong())
+                "دقيقه", "دقائق", "دقايق" -> now.plusMinutes(n.toLong())
                 "ساعه", "ساعات" -> now.plusHours(n.toLong())
                 "يوم", "ايام" -> now.plusDays(n.toLong())
                 else -> now.plusWeeks(n.toLong())
