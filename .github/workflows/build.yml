@@ -5,12 +5,20 @@ on:
     branches: [main]
     tags: ['v*']
   workflow_dispatch:
+    inputs:
+      variant:
+        description: 'Build variant: normal or alt (diagnostic: other package id, no minify)'
+        type: choice
+        options: [normal, alt]
+        default: normal
+        required: true
 
 permissions:
   contents: write
 
 jobs:
   build:
+    if: ${{ github.event_name != 'workflow_dispatch' || inputs.variant == 'normal' }}
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -75,3 +83,44 @@ jobs:
             - Rappels fiables : échéances exactes, ré-armement au démarrage, modes Notification / Voix / Appel, snooze, récurrences.
             - Sauvegarde JSON compatible avec la v1.
             Installation : désinstallez l'ancienne version signée avec l'ancienne clé (ou exportez vos rappels en JSON depuis Réglages, puis importez-les).
+
+  build-alt:
+    # Diagnostic variant: different applicationId + no minification, same signing key.
+    # Used to isolate "problem parsing the package" install failures.
+    if: ${{ github.event_name == 'workflow_dispatch' && inputs.variant == 'alt' }}
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up JDK 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+          cache: gradle
+
+      - name: Install SDK packages (runner's preinstalled SDK)
+        run: |
+          export ANDROID_HOME="${ANDROID_HOME:-/usr/local/lib/android/sdk}"
+          SDKMANAGER="$(command -v sdkmanager || find "$ANDROID_HOME" /opt /usr/local/lib/android -name sdkmanager -type f 2>/dev/null | head -n 1)"
+          yes | "$SDKMANAGER" --sdk_root="$ANDROID_HOME" --licenses >/dev/null 2>&1 || true
+          "$SDKMANAGER" --sdk_root="$ANDROID_HOME" "platforms;android-35" "build-tools;35.0.0"
+          echo "ANDROID_HOME=$ANDROID_HOME" >> "$GITHUB_ENV"
+
+      - name: Build ALT release APK (com.ami.assistant.v2, no minify)
+        env:
+          AMI_KEYSTORE_BASE64: ${{ secrets.AMI_KEYSTORE_BASE64 }}
+          AMI_KEYSTORE_PASSWORD: ${{ secrets.AMI_KEYSTORE_PASSWORD }}
+          AMI_KEY_ALIAS: ${{ secrets.AMI_KEY_ALIAS }}
+          AMI_KEY_PASSWORD: ${{ secrets.AMI_KEY_PASSWORD }}
+        run: |
+          ./gradlew assembleRelease -PamiAppId=com.ami.assistant.v2 -PamiNoMinify --stacktrace
+          mkdir -p dist
+          cp app/build/outputs/apk/release/app-release.apk dist/Ami-2.0.0-alt.apk
+
+      - name: Upload ALT artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: Ami-2.0.0-alt
+          path: dist/Ami-2.0.0-alt.apk
+          retention-days: 30

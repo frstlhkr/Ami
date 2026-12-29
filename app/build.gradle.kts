@@ -29,7 +29,8 @@ android {
     }
 
     defaultConfig {
-        applicationId = "com.ami.assistant"
+        // Overridable for diagnostic variant builds: -PamiAppId=com.ami.assistant.v2
+        applicationId = providers.gradleProperty("amiAppId").orNull ?: "com.ami.assistant"
         minSdk = 26
         targetSdk = 35
         versionCode = 3
@@ -40,8 +41,10 @@ android {
 
     buildTypes {
         release {
-            isMinifyEnabled = true
-            isShrinkResources = true
+            // -PamiNoMinify disables R8/shrink for diagnostic variant builds
+            val noMinify = providers.gradleProperty("amiNoMinify").orNull != null
+            isMinifyEnabled = !noMinify
+            isShrinkResources = !noMinify
             proguardFiles(
                 getDefaultProguardFile("proguard-android-optimize.txt"),
                 "proguard-rules.pro"
