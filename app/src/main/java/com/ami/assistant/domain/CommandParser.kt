@@ -275,7 +275,7 @@ object CommandParser {
         }
 
         // Heure explicite : "14h30", "14h", "14:30", "à 8 heures", "midi", "minuit"
-        val timeMatch = Regex("\\b(\\d{1,2})\\s*h\\s*(\\d{2})?\\b|\\b(\\d{1,2}):(\\d{2})\\b|\\b(\\d{1,2})\\s*heures?(\\s*(\\d{2}))?\\b|\\b(midi|minuit)\\b|\\b(\\d{1,2})h moins le quart\\b|\\b(\\d{1,2})h et demie\\b|\\b(\\d{1,2})h moins (\\d{1,2})\\b")
+        val timeMatch = Regex("\\b(\\d{1,2})\\s*h\\s*(\\d{2})?\\b(?!\\s*(?:moins|et demie)\\b)|\\b(\\d{1,2}):(\\d{2})\\b|\\b(\\d{1,2})\\s*heures?(\\s*(\\d{2}))?\\b|\\b(midi|minuit)\\b|\\b(\\d{1,2})h moins le quart\\b|\\b(\\d{1,2})h et demie\\b|\\b(\\d{1,2})h moins (\\d{1,2})\\b")
             .find(text)
         if (timeMatch != null) {
             val g = timeMatch.groupValues
