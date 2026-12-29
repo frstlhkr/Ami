@@ -1,3 +1,5 @@
+import java.util.Base64
+
 plugins {
     id("com.android.application")
     id("org.jetbrains.kotlin.android")
@@ -17,7 +19,7 @@ android {
             if (signingReady) {
                 val tmp = file("$buildDir/signing/release.jks")
                 tmp.parentFile.mkdirs()
-                tmp.writeBytes(java.util.Base64.getDecoder().decode(keystoreBase64))
+                tmp.writeBytes(Base64.getDecoder().decode(keystoreBase64))
                 storeFile = tmp
                 storePassword = providers.environmentVariable("AMI_KEYSTORE_PASSWORD").orNull
                 keyAlias = providers.environmentVariable("AMI_KEY_ALIAS").orNull ?: "ami"
