@@ -15,11 +15,12 @@ import kotlinx.coroutines.withContext
 /** Fires a reminder delivery. */
 class AlarmReceiver : BroadcastReceiver() {
     override fun onReceive(context: Context, intent: Intent?) {
-        val id = intent?.getLongExtra(AlarmScheduler.EXTRA_ID, -1L) ?: -1L
+        val safeIntent = intent ?: return
+        val id = safeIntent.getLongExtra(AlarmScheduler.EXTRA_ID, -1L)
         if (id <= 0) return
-        val kindName = intent.getStringExtra(AlarmScheduler.EXTRA_KIND) ?: AlarmKind.MAIN.name
+        val kindName = safeIntent.getStringExtra(AlarmScheduler.EXTRA_KIND) ?: AlarmKind.MAIN.name
         val kind = runCatching { AlarmKind.valueOf(kindName) }.getOrDefault(AlarmKind.MAIN)
-        val at = intent.getLongExtra(AlarmScheduler.EXTRA_AT, 0L)
+        val at = safeIntent.getLongExtra(AlarmScheduler.EXTRA_AT, 0L)
         val pending = goAsync()
         CoroutineScope(Dispatchers.IO).launch {
             try {
@@ -39,15 +40,16 @@ class AlarmReceiver : BroadcastReceiver() {
 /** Notification / call-screen actions: DONE, SNOOZE, DISMISS. */
 class ActionReceiver : BroadcastReceiver() {
     override fun onReceive(context: Context, intent: Intent?) {
-        val id = intent?.getLongExtra(EXTRA_ID, -1L) ?: -1L
+        val safeIntent = intent ?: return
+        val id = safeIntent.getLongExtra(EXTRA_ID, -1L)
         if (id <= 0) return
-        val minutes = intent.getIntExtra(EXTRA_MINUTES, 10)
+        val minutes = safeIntent.getIntExtra(EXTRA_MINUTES, 10)
         val pending = goAsync()
         CoroutineScope(Dispatchers.IO).launch {
             try {
                 val services = AmiApp.of(context.applicationContext as AmiApp)
                 val r = services.repository.byId(id) ?: return@launch
-                when (intent.action) {
+                when (safeIntent.action) {
                     ACTION_DONE -> services.repository.done(r)
                     ACTION_SNOOZE -> services.repository.snooze(r, minutes)
                     ACTION_DISMISS -> services.repository.dismiss(r)

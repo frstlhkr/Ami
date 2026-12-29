@@ -23,7 +23,7 @@ abstract class AmiDatabase : RoomDatabase() {
                     context.applicationContext,
                     AmiDatabase::class.java,
                     "ami.db"
-                ).fallbackToDestructiveMigration(dropAllTables = true).build()
+                ).fallbackToDestructiveMigration().build()
                     .also { INSTANCE = it }
             }
     }

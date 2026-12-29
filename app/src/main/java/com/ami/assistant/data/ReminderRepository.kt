@@ -11,7 +11,7 @@ import java.time.LocalDate
 import java.time.LocalTime
 import java.time.ZoneId
 
-data class Delivery(val reminder: ReminderEntity, val occurrenceAt: Long, val late: Boolean)
+data class FireDelivery(val reminder: ReminderEntity, val occurrenceAt: Long, val late: Boolean)
 
 class ReminderRepository(
     private val db: AmiDatabase,
@@ -102,7 +102,7 @@ class ReminderRepository(
      * Fire path (AlarmReceiver): transitions the reminder and returns the
      * delivery to present, or null when the alarm is stale/unknown.
      */
-    suspend fun fire(id: Long, kind: AlarmKind, at: Long): Delivery? {
+    suspend fun fire(id: Long, kind: AlarmKind, at: Long): FireDelivery? {
         val r = db.reminders().byId(id) ?: return null
         if (r.status != Status.ACTIVE) return null
         val now = System.currentTimeMillis()
@@ -133,14 +133,14 @@ class ReminderRepository(
                 )
                 alarms.schedule(r.id, AlarmKind.MAIN, nextMs)
                 logHistory(r.id, r.text, occurrenceAt, Outcome.DELIVERED, r.deliveryMode)
-                return Delivery(r.copy(lastFiredAt = now), occurrenceAt, late)
+                return FireDelivery(r.copy(lastFiredAt = now), occurrenceAt, late)
             }
         }
         db.reminders().update(
             r.copy(status = Status.FIRED, lastFiredAt = now, updatedAt = now, snoozeUntil = null)
         )
         logHistory(r.id, r.text, occurrenceAt, Outcome.DELIVERED, r.deliveryMode)
-        return Delivery(r.copy(status = Status.FIRED, lastFiredAt = now), occurrenceAt, late)
+        return FireDelivery(r.copy(status = Status.FIRED, lastFiredAt = now), occurrenceAt, late)
     }
 
     /** Re-arms every active alarm (boot, update, time change, manual). */
