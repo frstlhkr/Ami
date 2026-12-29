@@ -32,20 +32,20 @@ class TtsManager(context: Context) {
         tts = TextToSpeech(context.applicationContext, listener)
     }
 
-    fun speak(text: String, lang: String, rate: Float = 1.0f) {
+    fun speak(text: String, lang: String, rate: Float = 1.0f, queueAdd: Boolean = false) {
         if (!ready) {
             pendingText = text; pendingLang = lang; pendingRate = rate
             return
         }
-        speakInternal(text, lang, rate)
+        speakInternal(text, lang, rate, queueAdd)
     }
 
-    private fun speakInternal(text: String, lang: String, rate: Float) {
+    private fun speakInternal(text: String, lang: String, rate: Float, queueAdd: Boolean = false) {
         val engine = tts ?: return
-        val locale = if (lang == "en") Locale.US else Locale.FRENCH
+        val locale = when (lang) { "en" -> Locale.US; "ar" -> Locale("ar"); else -> Locale.FRENCH }
         engine.setLanguage(locale)
         engine.setSpeechRate(rate.coerceIn(0.5f, 2.0f))
-        engine.speak(text, TextToSpeech.QUEUE_FLUSH, Bundle(), "ami-tts")
+        engine.speak(text, if (queueAdd) TextToSpeech.QUEUE_ADD else TextToSpeech.QUEUE_FLUSH, Bundle(), "ami-tts")
     }
 
     fun stop() {
@@ -61,7 +61,7 @@ class TtsManager(context: Context) {
     fun isReady(): Boolean = ready
     fun languageAvailable(lang: String): Boolean {
         val engine = tts ?: return false
-        val locale = if (lang == "en") Locale.US else Locale.FRENCH
+        val locale = when (lang) { "en" -> Locale.US; "ar" -> Locale("ar"); else -> Locale.FRENCH }
         val r = engine.isLanguageAvailable(locale)
         return r >= TextToSpeech.LANG_AVAILABLE
     }

@@ -64,6 +64,50 @@ class ParsersTest {
         assertEquals(now.plusMinutes(5).toInstant(), d.dateTime!!.toInstant())
     }
 
+    @Test fun frHourAndHalf() {
+        val o = CommandParser.parseFrench("appeler maman dans une heure et demie", now, zone)
+        assertTrue(o is ParseOutcome.Create)
+        val d = (o as ParseOutcome.Create).draft
+        assertEquals(now.plusMinutes(90).toInstant(), d.dateTime!!.toInstant())
+    }
+
+    @Test fun frQuarterPast() {
+        val o = CommandParser.parseFrench("réunion demain à 8h moins le quart", now, zone)
+        assertTrue("expected Create, got $o", o is ParseOutcome.Create)
+        val d = (o as ParseOutcome.Create).draft
+        assertEquals(LocalTime.of(7, 45), d.dateTime!!.toLocalTime())
+        assertEquals(LocalDate.of(2026, 12, 30), d.dateTime!!.toLocalDate())
+    }
+
+    @Test fun frHalfPastClock() {
+        val o = CommandParser.parseFrench("sport demain à 9h et demie", now, zone)
+        assertTrue(o is ParseOutcome.Create)
+        assertEquals(LocalTime.of(9, 30), (o as ParseOutcome.Create).draft.dateTime!!.toLocalTime())
+    }
+
+    @Test fun frCustomPeriodTime() {
+        val periods = mapOf(
+            "matin" to LocalTime.of(7, 0), "apresmidi" to LocalTime.of(15, 0),
+            "soir" to LocalTime.of(21, 30), "nuit" to LocalTime.of(23, 0)
+        )
+        val o = CommandParser.parseFrench("cinéma ce soir", now, zone, periods, true)
+        assertTrue("expected Create, got $o", o is ParseOutcome.Create)
+        assertEquals(LocalTime.of(21, 30), (o as ParseOutcome.Create).draft.dateTime!!.toLocalTime())
+    }
+
+    @Test fun arIn10Minutes() {
+        val o = CommandParser.parseArabic("ذكرني بالاتصال بأمي بعد 10 دقائق", now, zone)
+        assertTrue("expected Create, got $o", o is ParseOutcome.Create)
+        val d = (o as ParseOutcome.Create).draft
+        assertEquals(now.plusMinutes(10).toInstant(), d.dateTime!!.toInstant())
+    }
+
+    @Test fun arArabicIndicDigits() {
+        val o = CommandParser.parseArabic("ذكرني بالمكالمه بعد ١٥ دقيقه", now, zone)
+        assertTrue("expected Create, got $o", o is ParseOutcome.Create)
+        assertEquals(now.plusMinutes(15).toInstant(), (o as ParseOutcome.Create).draft.dateTime!!.toInstant())
+    }
+
     // --- Wake matcher (the 2.0 fix) ---------------------------------------
 
     @Test fun wakeExact() {

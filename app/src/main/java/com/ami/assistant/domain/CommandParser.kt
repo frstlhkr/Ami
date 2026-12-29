@@ -14,7 +14,8 @@ data class Draft(
     val recurrenceInterval: Int = 1,
     val daysOfWeekMask: Int = 0,
     val dayOfMonth: Int = 0,
-    val deliveryMode: String? = null
+    val deliveryMode: String? = null,
+    val audioPath: String? = null
 )
 
 sealed interface ParseOutcome {
@@ -31,8 +32,26 @@ sealed interface ParseOutcome {
 
 object CommandParser {
 
-    fun parse(rawInput: String, lang: String, now: ZonedDateTime, zone: ZoneId): ParseOutcome =
-        if (lang == "en") parseEnglish(rawInput, now, zone) else parseFrench(rawInput, now, zone)
+    /** Default vague-period times (matin / après-midi / soir / nuit), as in 1.x. */
+    val DEFAULT_PERIOD_TIMES: Map<String, LocalTime> = mapOf(
+        "matin" to LocalTime.of(8, 0),
+        "apresmidi" to LocalTime.of(14, 0),
+        "soir" to LocalTime.of(20, 0),
+        "nuit" to LocalTime.of(22, 0)
+    )
+
+    fun parse(
+        rawInput: String,
+        lang: String,
+        now: ZonedDateTime,
+        zone: ZoneId,
+        periodTimes: Map<String, LocalTime> = DEFAULT_PERIOD_TIMES,
+        usePeriodDefaults: Boolean = true
+    ): ParseOutcome = when (lang) {
+        "en" -> parseEnglish(rawInput, now, zone)
+        "ar" -> parseArabic(rawInput, now, zone, periodTimes, usePeriodDefaults)
+        else -> parseFrench(rawInput, now, zone, periodTimes, usePeriodDefaults)
+    }
 
     // ------------------------------------------------------------------ FR
 
@@ -57,7 +76,13 @@ object CommandParser {
         return frNumbers[token]
     }
 
-    fun parseFrench(rawInput: String, now: ZonedDateTime, zone: ZoneId): ParseOutcome {
+    fun parseFrench(
+        rawInput: String,
+        now: ZonedDateTime,
+        zone: ZoneId,
+        periodTimes: Map<String, LocalTime> = DEFAULT_PERIOD_TIMES,
+        usePeriodDefaults: Boolean = true
+    ): ParseOutcome {
         val input = TextNormalizer.normalize(rawInput)
         if (input.isBlank()) return ParseOutcome.Error("Je n'ai rien entendu.")
         val today = now.toLocalDate()
@@ -143,6 +168,16 @@ object CommandParser {
         var time: LocalTime? = null
         var usedSpan: IntRange? = null
 
+        // "dans une heure et demie" / "dans 2 heures et demie" / "dans 1h30"
+        Regex("\\b(dans|d ici) (\\d+)\\s*h\\s*(\\d{2})\\b").find(text)?.let { m ->
+            val mins = (m.groupValues[2].toIntOrNull() ?: 0) * 60 + (m.groupValues[3].toIntOrNull() ?: 0)
+            return finishFr(text, m.range, now.plusMinutes(mins.toLong()), recurrenceType, interval, mask, dayOfMonth, delivery, now)
+        }
+        Regex("\\b(dans|d ici) (\\d+|un|une|deux|trois|quatre|cinq) heures? et demie\\b").find(text)?.let { m ->
+            val n = frNumber(m.groupValues[2]) ?: 1
+            return finishFr(text, m.range, now.plusMinutes(n * 60L + 30L), recurrenceType, interval, mask, dayOfMonth, delivery, now)
+        }
+
         // "dans N minutes/heures/jours"
         Regex("\\b(dans|d ici|d'ici) (\\d+|un|une|deux|trois|quatre|cinq|six|sept|huit|neuf|dix|quinze|vingt|trente) ?(minutes?|heures?|jours?|semaines?)\\b")
             .find(text)?.let { m ->
@@ -159,8 +194,10 @@ object CommandParser {
 
         // "apres-demain" / "demain" / "aujourd'hui" (+ période)
         val periodTime = mapOf(
-            "matin" to LocalTime.of(8, 0), "apres midi" to LocalTime.of(14, 0),
-            "soir" to LocalTime.of(19, 0), "nuit" to LocalTime.of(22, 0)
+            "matin" to (periodTimes["matin"] ?: LocalTime.of(8, 0)),
+            "apres midi" to (periodTimes["apresmidi"] ?: LocalTime.of(14, 0)),
+            "soir" to (periodTimes["soir"] ?: LocalTime.of(20, 0)),
+            "nuit" to (periodTimes["nuit"] ?: LocalTime.of(22, 0))
         )
         var explicitDate = false
         when {
@@ -179,14 +216,14 @@ object CommandParser {
             Regex("\\bce (matin|soir|soir|apres midi|apres-midi|apresmidi)\\b").containsMatchIn(text) -> {
                 date = today; explicitDate = true
                 usedSpan = Regex("\\bce (matin|soir|apres midi|apres-midi)\\b").find(text)!!.range
-                periodTime[Regex("\\bce (matin|soir|apres midi|apres-midi)\\b").find(text)!!.groupValues[1]]?.let { time = it }
+                if (usePeriodDefaults) periodTime[Regex("\\bce (matin|soir|apres midi|apres-midi)\\b").find(text)!!.groupValues[1]]?.let { time = it }
             }
             Regex("\\bcette nuit\\b").containsMatchIn(text) -> {
-                date = today; explicitDate = true; time = LocalTime.of(22, 0)
+                date = today; explicitDate = true; if (usePeriodDefaults) time = periodTime["nuit"]
                 usedSpan = Regex("\\bcette nuit\\b").find(text)!!.range
             }
             Regex("\\bce soir\\b").containsMatchIn(text) -> {
-                date = today; explicitDate = true; time = LocalTime.of(20, 0)
+                date = today; explicitDate = true; if (usePeriodDefaults) time = periodTime["soir"]
                 usedSpan = Regex("\\bce soir\\b").find(text)!!.range
             }
         }
@@ -238,11 +275,14 @@ object CommandParser {
         }
 
         // Heure explicite : "14h30", "14h", "14:30", "à 8 heures", "midi", "minuit"
-        val timeMatch = Regex("\\b(\\d{1,2})\\s*h\\s*(\\d{2})?\\b|\\b(\\d{1,2}):(\\d{2})\\b|\\b(\\d{1,2})\\s*heures?(\\s*(\\d{2}))?\\b|\\b(midi|minuit)\\b")
+        val timeMatch = Regex("\\b(\\d{1,2})\\s*h\\s*(\\d{2})?\\b|\\b(\\d{1,2}):(\\d{2})\\b|\\b(\\d{1,2})\\s*heures?(\\s*(\\d{2}))?\\b|\\b(midi|minuit)\\b|\\b(\\d{1,2})h moins le quart\\b|\\b(\\d{1,2})h et demie\\b|\\b(\\d{1,2})h moins (\\d{1,2})\\b")
             .find(text)
         if (timeMatch != null) {
             val g = timeMatch.groupValues
             when {
+                g[9].isNotEmpty() -> time = LocalTime.of((g[9].toInt().coerceIn(0, 23) + 23) % 24, 45)
+                g[10].isNotEmpty() -> time = LocalTime.of(g[10].toInt().coerceIn(0, 23), 30)
+                g[11].isNotEmpty() -> time = LocalTime.of(g[11].toInt().coerceIn(0, 23), 0).minusMinutes(g[12].toLongOrNull() ?: 0)
                 g[8] == "midi" -> time = LocalTime.NOON
                 g[8] == "minuit" -> time = LocalTime.MIDNIGHT
                 g[1].isNotEmpty() -> time = LocalTime.of(
@@ -264,7 +304,7 @@ object CommandParser {
         }
         // Période vague sans date ("ce matin" déjà géré) : "ce soir à 20h" couvert ci-dessus.
         if (time == null && date == null && Regex("\\bce soir\\b").containsMatchIn(text)) {
-            date = today; time = LocalTime.of(20, 0)
+            date = today; if (usePeriodDefaults) time = periodTime["soir"]
         }
         if (time == null && date != null && periodTime.isEmpty()) {
             // date sans heure -> défaut 9h00 (sera précisé si l'utilisateur veut autre chose)
@@ -395,6 +435,14 @@ object CommandParser {
             }
         }
 
+        Regex("\\bin (?:an|1) hour and a half\\b").find(text)?.let { m ->
+            val instant = now.plusMinutes(90)
+            var rest = (text.substring(0, m.range.first) + " " + text.substring(m.range.last + 1)).trim()
+            rest = cleanTaskEn(rest)
+            if (rest.isBlank()) return ParseOutcome.Ask("task", Draft(dateTime = instant, recurrenceType = recurrenceType, recurrenceInterval = interval, deliveryMode = delivery))
+            return ParseOutcome.Create(Draft(rest, instant, recurrenceType, interval, mask, 0, delivery))
+        }
+
         Regex("\\bin (\\d+) (minutes?|hours?|days?|weeks?)\\b").find(text)?.let { m ->
             val n = m.groupValues[1].toIntOrNull() ?: 0
             val instant = when {
@@ -463,4 +511,146 @@ object CommandParser {
         for (p in prefixes) if (t.startsWith(p)) { t = t.removePrefix(p).trim(); break }
         return t.trim(' ', '.', ',', '!').replace(Regex("\\s+"), " ").trim()
     }
+
+    // ------------------------------------------------------------------ AR (basique)
+
+    fun parseArabic(
+        rawInput: String,
+        now: ZonedDateTime,
+        zone: ZoneId,
+        periodTimes: Map<String, LocalTime> = DEFAULT_PERIOD_TIMES,
+        usePeriodDefaults: Boolean = true
+    ): ParseOutcome {
+        val input = TextNormalizer.normalize(rawInput)
+        if (input.isBlank()) return ParseOutcome.Error("لم أسمع شيئا.")
+        val today = now.toLocalDate()
+
+        if (input.contains("قائمه") || input.contains("اعرض تذكيراتي") || input == "تذكيراتي") return ParseOutcome.ListReminders
+        if (Regex("(احذف|الغي|الغ).*(اخر|الأخير|الاخير)").containsMatchIn(input)) return ParseOutcome.CancelLast
+        if (Regex("^اجل").containsMatchIn(input)) return ParseOutcome.SnoozeLast
+        if (input in setOf("مساعده", "ماذا تستطيع")) return ParseOutcome.Help
+
+        var delivery: String? = null
+        var text = input
+        if (text.contains("اتصل") || text.contains("مكالمه")) { delivery = Delivery.CALL; text = text.replace("اتصل بي", " ").replace("مكالمه", " ") }
+        if (text.contains("اشعار")) { delivery = Delivery.NOTIFICATION; text = text.replace("اشعار", " ") }
+
+        var recurrenceType = Recurrence.NONE
+        var interval = 1
+        var mask = 0
+        Regex("كل (\\d+) (ايام|اسابيع|شهور|سنوات|يوم|اسبوع)").find(text)?.let { m ->
+            interval = m.groupValues[1].toIntOrNull() ?: 1
+            recurrenceType = when (m.groupValues[2]) {
+                "ايام", "يوم" -> Recurrence.DAILY
+                "اسابيع", "اسبوع" -> Recurrence.WEEKLY
+                "شهور" -> Recurrence.MONTHLY
+                else -> Recurrence.YEARLY
+            }
+            text = text.removeRange(m.range).trim()
+        }
+        if (recurrenceType == Recurrence.NONE) {
+            when {
+                text.contains("كل يوم") -> { recurrenceType = Recurrence.DAILY; text = text.replace("كل يوم", " ") }
+                text.contains("كل اسبوع") -> { recurrenceType = Recurrence.WEEKLY; text = text.replace("كل اسبوع", " ") }
+                text.contains("كل شهر") -> { recurrenceType = Recurrence.MONTHLY; text = text.replace("كل شهر", " ") }
+                text.contains("كل سنه") -> { recurrenceType = Recurrence.YEARLY; text = text.replace("كل سنه", " ") }
+            }
+        }
+
+        // Relatifs : بعد ساعة ونصف / بعد N دقائق…
+        Regex("بعد ساعه ونصف").find(text)?.let { m ->
+            var rest = (text.substring(0, m.range.first) + " " + text.substring(m.range.last + 1)).trim()
+            rest = cleanTaskAr(rest)
+            val instant = now.plusMinutes(90)
+            if (rest.isBlank()) return ParseOutcome.Ask("task", Draft(dateTime = instant, recurrenceType = recurrenceType, recurrenceInterval = interval, deliveryMode = delivery))
+            return ParseOutcome.Create(Draft(rest, instant, recurrenceType, interval, mask, 0, delivery))
+        }
+        Regex("بعد (\\d+) (دقيقه|دقائق|ساعه|ساعات|يوم|ايام|اسبوع|اسابيع)").find(text)?.let { m ->
+            val n = m.groupValues[1].toIntOrNull() ?: 0
+            val instant = when (m.groupValues[2]) {
+                "دقيقه", "دقائق" -> now.plusMinutes(n.toLong())
+                "ساعه", "ساعات" -> now.plusHours(n.toLong())
+                "يوم", "ايام" -> now.plusDays(n.toLong())
+                else -> now.plusWeeks(n.toLong())
+            }
+            var rest = (text.substring(0, m.range.first) + " " + text.substring(m.range.last + 1)).trim()
+            rest = cleanTaskAr(rest)
+            if (rest.isBlank()) return ParseOutcome.Ask("task", Draft(dateTime = instant, recurrenceType = recurrenceType, recurrenceInterval = interval, deliveryMode = delivery))
+            return ParseOutcome.Create(Draft(rest, instant, recurrenceType, interval, mask, 0, delivery))
+        }
+
+        var date: LocalDate? = null
+        var time: LocalTime? = null
+        var span: IntRange? = null
+        val eveningT = periodTimes["soir"] ?: LocalTime.of(20, 0)
+        val morningT = periodTimes["matin"] ?: LocalTime.of(8, 0)
+        when {
+            Regex("بعد غد").containsMatchIn(text) -> { date = today.plusDays(2); span = Regex("بعد غد").find(text)!!.range }
+            text.contains("غدا") -> { date = today.plusDays(1); span = Regex("غدا").find(text)!!.range }
+            text.contains("الليله") -> { date = today; if (usePeriodDefaults) time = eveningT; span = Regex("الليله").find(text)!!.range }
+            text.contains("صباحا") && !text.contains("غدا") -> { date = today; if (usePeriodDefaults) time = morningT; span = Regex("صباحا").find(text)!!.range }
+            text.contains("مساء") && !text.contains("غدا") -> { date = today; if (usePeriodDefaults) time = eveningT; span = Regex("مساء").find(text)!!.range }
+            text.contains("اليوم") -> { date = today; span = Regex("اليوم").find(text)!!.range }
+        }
+        // Jour de semaine arabe → prochain
+        if (date == null) {
+            val daysAr = mapOf("الاثنين" to 1, "الثلاثاء" to 2, "الاربعاء" to 3, "الخميس" to 4, "الجمعه" to 5, "السبت" to 6, "الاحد" to 7)
+            for ((name, dow) in daysAr) {
+                val m = Regex(name).find(text)
+                if (m != null) {
+                    var d = today; var guard = 0
+                    do { d = d.plusDays(1); guard++ } while (d.dayOfWeek.value != dow && guard < 8)
+                    date = d; span = m.range; break
+                }
+            }
+        }
+        // Heure : الساعة 8 / 8:30 / 8 مساء
+        val timeMatch = Regex("الساعه (\\d{1,2})(?::(\\d{2}))?|(\\d{1,2}):(\\d{2})|(\\d{1,2}) (صباحا|مساء)").find(text)
+        if (timeMatch != null) {
+            val g = timeMatch.groupValues
+            val hourRaw = when {
+                g[1].isNotEmpty() -> g[1].toInt()
+                g[3].isNotEmpty() -> g[3].toInt()
+                else -> g[5].toIntOrNull() ?: 9
+            }
+            val minute = when {
+                g[2].isNotEmpty() -> g[2].toInt()
+                g[4].isNotEmpty() -> g[4].toInt()
+                else -> 0
+            }
+            var h = hourRaw.coerceIn(0, 23)
+            val periodWord = g[6]
+            if (periodWord == "مساء" && h in 1..11) h += 12
+            if (periodWord == "صباحا" && h == 12) h = 0
+            time = LocalTime.of(h, minute.coerceIn(0, 59))
+            if (span == null) span = timeMatch.range
+        }
+        if (date == null && time != null) date = today
+        if (time == null && date != null) time = LocalTime.of(9, 0)
+
+        var taskText = text
+        val spans = listOfNotNull(span, timeMatch?.range).distinct().sortedByDescending { it.first }
+        for (sp in spans) taskText = removeSpan(taskText, sp)
+        taskText = cleanTaskAr(taskText)
+
+        if (time == null) {
+            return if (taskText.isBlank()) ParseOutcome.Ask("task", Draft(recurrenceType = recurrenceType))
+            else ParseOutcome.Ask("time", Draft(task = taskText, recurrenceType = recurrenceType, recurrenceInterval = interval, deliveryMode = delivery))
+        }
+        var zdt = ZonedDateTime.of(date ?: today, time, zone)
+        if (span == null || date == null) {
+            if (!zdt.isAfter(now)) zdt = zdt.plusDays(1)
+        }
+        if (taskText.isBlank()) return ParseOutcome.Ask("task", Draft(dateTime = zdt, recurrenceType = recurrenceType, recurrenceInterval = interval, daysOfWeekMask = mask, deliveryMode = delivery))
+        return ParseOutcome.Create(Draft(taskText, zdt, recurrenceType, interval, mask, 0, delivery))
+    }
+
+    private fun cleanTaskAr(s: String): String {
+        var t = s.trim()
+        val prefixes = listOf("ذكرني ب", "ذكرني", "اضف تذكيرا ب", "اضف تذكيرا", "اضف لي تذكيرا", "لا تنس ان", "لا تنس")
+        for (p in prefixes) if (t.startsWith(p)) { t = t.removePrefix(p).trim(); break }
+        if (t.startsWith("ب")) t = t.removePrefix("ب").trim()
+        return t.trim(' ', '.', ',', '!').replace(Regex("\\s+"), " ").trim()
+    }
+
 }

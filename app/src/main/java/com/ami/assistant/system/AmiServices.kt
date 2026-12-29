@@ -12,5 +12,5 @@ class AmiServices(
     val settings: AmiSettings
 ) {
     val alarms: AlarmScheduler = AlarmScheduler(context)
-    val repository: ReminderRepository = ReminderRepository(db, alarms, context)
+    val repository: ReminderRepository = ReminderRepository(db, alarms, context, settings)
 }

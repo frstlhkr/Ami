@@ -5,9 +5,22 @@ import java.util.Locale
 
 object TextNormalizer {
 
+    private val arabicIndicDigits = mapOf(
+        '٠' to '0', '١' to '1', '٢' to '2', '٣' to '3', '٤' to '4',
+        '٥' to '5', '٦' to '6', '٧' to '7', '٨' to '8', '٩' to '9',
+        '۰' to '0', '۱' to '1', '۲' to '2', '۳' to '3', '۴' to '4',
+        '۵' to '5', '۶' to '6', '۷' to '7', '۸' to '8', '۹' to '9'
+    )
+
     /** Lowercase, strip accents & punctuation, collapse spaces. Pure Kotlin/JVM. */
     fun normalize(raw: String): String {
-        val lower = raw.lowercase(Locale.ROOT)
+        // Arabic-Indic digits → ASCII so times/numbers parse uniformly.
+        val digitsMapped = raw.map { arabicIndicDigits[it] ?: it }.joinToString("")
+        // Arabic letter normalisation for matching (أإآ→ا, ة→ه, ى→ي, ؤ→و, ئ→ي).
+        val arabicNorm = digitsMapped
+            .replace(Regex("[أإآ]"), "ا").replace('ة', 'ه').replace('ى', 'ي')
+            .replace('ؤ', 'و').replace('ئ', 'ي')
+        val lower = arabicNorm.lowercase(Locale.ROOT)
         val noAccents = Normalizer.normalize(lower, Normalizer.Form.NFD)
             .replace(Regex("\\p{Mn}+"), "")
         val cleaned = noAccents.replace(Regex("[^\\p{L}\\p{N}\\s]"), " ")

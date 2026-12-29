@@ -49,6 +49,8 @@ import kotlinx.coroutines.launch
 class AlertActivity : ComponentActivity() {
 
     private var tts: TtsManager? = null
+    private var mediaPlayer: android.media.MediaPlayer? = null
+    private var memoFile: java.io.File? = null
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -61,8 +63,44 @@ class AlertActivity : ComponentActivity() {
         val isCall = mode == Delivery.CALL
 
         tts = TtsManager(this)
+        val repeatCount = services.settings.spokenRepeat
+        fun speakRepeated() {
+            for (i in 0 until repeatCount) {
+                tts?.speak(message, lang, services.settings.speechRate, queueAdd = i > 0)
+            }
+        }
+        fun playMemo() {
+            val f = memoFile ?: return
+            runCatching {
+                mediaPlayer?.release()
+                mediaPlayer = android.media.MediaPlayer().apply {
+                    setDataSource(f.absolutePath)
+                    prepare()
+                    start()
+                }
+            }
+        }
         if (speak) {
-            tts?.speak(message, lang, services.settings.speechRate)
+            lifecycleScope.launch {
+                val reminder = runCatching { services.repository.byId(id) }.getOrNull()
+                val path = reminder?.audioPath
+                val file = path?.let { java.io.File(it) }?.takeIf { it.exists() && it.length() > 0 }
+                memoFile = file
+                if (file != null) {
+                    if (services.settings.memoIntro) {
+                        val intro = when (lang) {
+                            "en" -> "Here is your voice memo:"
+                            "ar" -> "إليك رسالتك الصوتية:"
+                            else -> "Voici votre mémo vocal :"
+                        }
+                        tts?.speak(intro, lang, services.settings.speechRate)
+                        kotlinx.coroutines.delay(1300)
+                    }
+                    playMemo()
+                } else {
+                    speakRepeated()
+                }
+            }
         }
 
         fun finishWith(action: suspend () -> Unit) {
@@ -84,7 +122,9 @@ class AlertActivity : ComponentActivity() {
                     isCall = isCall,
                     onDone = { finishWith { services.repository.byId(id)?.let { services.repository.done(it) } } },
                     onSnooze = { finishWith { services.repository.byId(id)?.let { services.repository.snooze(it, services.settings.snoozeMinutes) } } },
-                    onRepeat = { tts?.speak(message, lang, services.settings.speechRate) },
+                    onRepeat = {
+                        if (memoFile != null) playMemo() else speakRepeated()
+                    },
                     onDecline = { finishWith { services.repository.byId(id)?.let { services.repository.dismiss(it) } } }
                 )
             }
@@ -92,6 +132,8 @@ class AlertActivity : ComponentActivity() {
     }
 
     override fun onDestroy() {
+        runCatching { mediaPlayer?.release() }
+        mediaPlayer = null
         tts?.release(); tts = null
         super.onDestroy()
     }

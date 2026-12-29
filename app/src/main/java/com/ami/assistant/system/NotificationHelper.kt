@@ -88,10 +88,10 @@ object NotificationHelper {
     }
 
     /** Builds & posts the delivery notification. Returns true when a full-screen activity was attached. */
-    fun deliver(context: Context, reminder: ReminderEntity, message: String, respectSilent: Boolean): Boolean {
+    fun deliver(context: Context, reminder: ReminderEntity, message: String, respectSilent: Boolean, soundOn: Boolean = true): Boolean {
         ensureChannels(context)
         val isCall = reminder.deliveryMode == DeliveryMode.CALL
-        val silent = respectSilent && isSilenced(context)
+        val silent = (respectSilent && isSilenced(context)) || !soundOn
         val channel = when {
             isCall -> CHANNEL_CALLS
             silent -> CHANNEL_SILENT

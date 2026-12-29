@@ -10,11 +10,13 @@ import com.ami.assistant.data.Recurrence
 import com.ami.assistant.domain.CommandParser
 import com.ami.assistant.domain.Draft
 import com.ami.assistant.domain.ParseOutcome
+import com.ami.assistant.voice.MemoRecorder
 import com.ami.assistant.voice.TtsManager
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.stateIn
+import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 import java.time.LocalDate
 import java.time.LocalTime
@@ -59,6 +61,25 @@ class MainViewModel(app: Application) : AndroidViewModel(app) {
     val silentState = MutableStateFlow(settings.respectSilent)
     val rateState = MutableStateFlow(settings.speechRate)
     val beepState = MutableStateFlow(settings.activationSound)
+    val styleState = MutableStateFlow(settings.templateStyle)
+    val customTemplateState = MutableStateFlow(settings.customTemplate)
+    val repeatState = MutableStateFlow(settings.spokenRepeat)
+    val confirmState = MutableStateFlow(settings.alwaysConfirm)
+    val periodsState = MutableStateFlow(settings.useDefaultPeriodTimes)
+    val morningState = MutableStateFlow(settings.morningTime)
+    val afternoonState = MutableStateFlow(settings.afternoonTime)
+    val eveningState = MutableStateFlow(settings.eveningTime)
+    val nightState = MutableStateFlow(settings.nightTime)
+    val followTzState = MutableStateFlow(settings.followTz)
+    val notifSoundState = MutableStateFlow(settings.notificationSound)
+    val memoIntroState = MutableStateFlow(settings.memoIntro)
+    val memoAutoStopState = MutableStateFlow(settings.memoAutoStop)
+    val onboardingState = MutableStateFlow(settings.onboardingDone)
+
+    private val memoRecorder by lazy { MemoRecorder(getApplication()) }
+    private val _memoRecording = MutableStateFlow(false)
+    val memoRecording: StateFlow<Boolean> = _memoRecording
+    private var pendingMemoPath: String? = null
 
     var pendingExportJson: String? = null
 
@@ -71,12 +92,30 @@ class MainViewModel(app: Application) : AndroidViewModel(app) {
 
     fun setListening(v: Boolean) { _listening.value = v }
 
-    private fun fr() = settings.language != "en"
+    private fun fr() = settings.language == "fr"
 
     private fun greeting(): ChatMsg {
         val name = "Ami"
-        return if (fr()) ChatMsg("Bonjour, je suis $name. Dites-moi un rappel, par exemple : « rappelle-moi d'appeler maman demain à 18 h ».", mine = false)
-        else ChatMsg("Hello, I'm $name. Tell me a reminder, for example: \"remind me to call mum tomorrow at 6 pm\".", mine = false)
+        return when (settings.language) {
+            "ar" -> ChatMsg("مرحبا، أنا $name. قل لي تذكيرا، مثال: «ذكرني بالاتصال بأمي غدا الساعة 18».", mine = false)
+            "fr" -> ChatMsg("Bonjour, je suis $name. Dites-moi un rappel, par exemple : « rappelle-moi d'appeler maman demain à 18 h ».", mine = false)
+            else -> ChatMsg("Hello, I'm $name. Tell me a reminder, for example: \"remind me to call mum tomorrow at 6 pm\".", mine = false)
+        }
+    }
+
+    private fun periodTimes(): Map<String, LocalTime> = mapOf(
+        "matin" to parseClock(settings.morningTime, LocalTime.of(8, 0)),
+        "apresmidi" to parseClock(settings.afternoonTime, LocalTime.of(14, 0)),
+        "soir" to parseClock(settings.eveningTime, LocalTime.of(20, 0)),
+        "nuit" to parseClock(settings.nightTime, LocalTime.of(22, 0))
+    )
+
+    private fun parseClock(v: String, fallback: LocalTime): LocalTime =
+        runCatching { LocalTime.parse(v) }.getOrDefault(fallback)
+
+    fun finishOnboarding() {
+        settings.onboardingDone = true
+        onboardingState.value = true
     }
 
     fun say(text: String, speak: Boolean = true) {
@@ -103,6 +142,37 @@ class MainViewModel(app: Application) : AndroidViewModel(app) {
         val pending = pendingDraft
         if (pending != null && awaiting != null) {
             when (awaiting) {
+                "confirm" -> {
+                    val norm = com.ami.assistant.domain.TextNormalizer.normalize(raw)
+                    val ok = norm.startsWith("oui") || norm.startsWith("ok") || norm.contains("d accord") || norm.contains("valide") || norm.startsWith("yes") || norm.startsWith("نعم")
+                    val no = norm.startsWith("non") || norm.contains("annule") || norm.startsWith("no") || norm.startsWith("لا")
+                    if (ok) {
+                        pendingDraft = null; awaiting = null
+                        createFromDraft(pending)
+                        return
+                    }
+                    if (no) {
+                        pendingDraft = null; awaiting = null
+                        say(if (fr()) "D'accord, je n'enregistre pas ce rappel." else "OK, I won't save that reminder.")
+                        return
+                    }
+                    say(if (fr()) "Confirmer ce rappel ? Répondez oui ou non." else "Confirm this reminder? Say yes or no.")
+                    return
+                }
+                "memoTime" -> {
+                    val outcome = CommandParser.parse("rappel $raw", lang, now, zone, periodTimes(), settings.useDefaultPeriodTimes)
+                    if (outcome is ParseOutcome.Create) {
+                        val draft = outcome.draft.copy(
+                            task = when (lang) { "ar" -> "رساله صوتيه"; "en" -> "Voice memo"; else -> "Mémo vocal" },
+                            audioPath = pendingMemoPath
+                        )
+                        pendingDraft = null; awaiting = null; pendingMemoPath = null
+                        createFromDraft(draft)
+                        return
+                    }
+                    say(if (fr()) "Je n'ai pas compris le moment. Essayez « demain à 8 h » ou « dans 10 minutes »." else "I didn't understand the time. Try \"tomorrow at 8 am\" or \"in 10 minutes\".")
+                    return
+                }
                 "task" -> {
                     val dt = pending.dateTime
                     if (dt != null) {
@@ -114,7 +184,7 @@ class MainViewModel(app: Application) : AndroidViewModel(app) {
                 }
                 "time" -> {
                     val combined = "${pending.task} $raw"
-                    val outcome = CommandParser.parse(combined, lang, now, zone)
+                    val outcome = CommandParser.parse(combined, lang, now, zone, periodTimes(), settings.useDefaultPeriodTimes)
                     if (outcome is ParseOutcome.Create) {
                         pendingDraft = null; awaiting = null
                         createFromDraft(outcome.draft)
@@ -125,8 +195,18 @@ class MainViewModel(app: Application) : AndroidViewModel(app) {
             pendingDraft = null; awaiting = null
         }
 
-        when (val outcome = CommandParser.parse(raw, lang, now, zone)) {
-            is ParseOutcome.Create -> createFromDraft(outcome.draft)
+        when (val outcome = CommandParser.parse(raw, lang, now, zone, periodTimes(), settings.useDefaultPeriodTimes)) {
+            is ParseOutcome.Create -> {
+                if (settings.alwaysConfirm && outcome.draft.audioPath == null) {
+                    pendingDraft = outcome.draft; awaiting = "confirm"
+                    val dt = outcome.draft.dateTime
+                    say(
+                        (if (fr()) "Je programme : « ${outcome.draft.task} »" else "I'll set: \"${outcome.draft.task}\"") +
+                        (dt?.let { " ${fmtDateTime(it)}" } ?: "") +
+                        if (fr()) ". Confirmer ? (oui/non)" else ". Confirm? (yes/no)"
+                    )
+                } else createFromDraft(outcome.draft)
+            }
             is ParseOutcome.Ask -> {
                 pendingDraft = outcome.draft; awaiting = outcome.field
                 val q = if (outcome.field == "task") {
@@ -187,12 +267,16 @@ class MainViewModel(app: Application) : AndroidViewModel(app) {
             daysOfWeekMask = draft.daysOfWeekMask,
             dayOfMonth = draft.dayOfMonth,
             deliveryMode = draft.deliveryMode ?: settings.defaultDelivery,
-            language = settings.language
+            language = settings.language,
+            audioPath = draft.audioPath
         )
         services.repository.create(entity)
         say(
-            if (fr()) "C'est noté : « ${entity.text} » ${fmtDateTime(dt)}${if (entity.isRecurring()) " (${labelRecurrence(entity)})" else ""}."
-            else "Done: \"${entity.text}\" at ${fmtDateTime(dt)}${if (entity.isRecurring()) " (${labelRecurrence(entity)})" else ""}."
+            when (settings.language) {
+                "ar" -> "تم: «${entity.text}» ${fmtDateTime(dt)}"
+                "fr" -> "C'est noté : « ${entity.text} » ${fmtDateTime(dt)}${if (entity.isRecurring()) " (${labelRecurrence(entity)})" else ""}."
+                else -> "Done: \"${entity.text}\" at ${fmtDateTime(dt)}${if (entity.isRecurring()) " (${labelRecurrence(entity)})" else ""}."
+            }
         )
     }
 
@@ -237,18 +321,26 @@ class MainViewModel(app: Application) : AndroidViewModel(app) {
         }
     }
 
-    fun addManual(text: String, date: LocalDate, time: LocalTime, recurrence: String, delivery: String) {
+    fun addManual(
+        text: String, date: LocalDate, time: LocalTime, recurrence: String, delivery: String,
+        interval: Int = 1, mask: Int = 0, dayOfMonth: Int = 0, audioPath: String? = null
+    ) {
         viewModelScope.launch {
             val zone = ZoneId.systemDefault()
             val zdt = ZonedDateTime.of(date, time, zone)
-            val mask = if (recurrence == Recurrence.WEEKLY) (1 shl (date.dayOfWeek.value - 1)) else 0
+            val finalMask = when {
+                mask != 0 -> mask
+                recurrence == Recurrence.WEEKLY -> (1 shl (date.dayOfWeek.value - 1))
+                else -> 0
+            }
             services.repository.create(
                 ReminderEntity(
                     text = text.trim(), triggerAt = zdt.toInstant().toEpochMilli(),
                     localDate = date.toString(), localTime = time.toString().substring(0, 5),
-                    zoneId = zone.id, recurrenceType = recurrence, daysOfWeekMask = mask,
-                    dayOfMonth = if (recurrence == Recurrence.MONTHLY) date.dayOfMonth else 0,
-                    deliveryMode = delivery, language = settings.language
+                    zoneId = zone.id, recurrenceType = recurrence,
+                    recurrenceInterval = interval.coerceAtLeast(1), daysOfWeekMask = finalMask,
+                    dayOfMonth = if (recurrence == Recurrence.MONTHLY) (if (dayOfMonth in 1..31) dayOfMonth else date.dayOfMonth) else 0,
+                    deliveryMode = delivery, language = settings.language, audioPath = audioPath
                 )
             )
         }
@@ -273,6 +365,77 @@ class MainViewModel(app: Application) : AndroidViewModel(app) {
     fun setSilent(v: Boolean) { settings.respectSilent = v; silentState.value = v }
     fun setRate(v: Float) { settings.speechRate = v; rateState.value = v }
     fun setBeep(v: Boolean) { settings.activationSound = v; beepState.value = v }
+
+    // ---------- Voice memo (1.x parity) ----------
+
+    fun toggleMemo() {
+        if (_memoRecording.value) stopMemoAndAskTime() else startMemo()
+    }
+
+    fun startMemo() {
+        if (_memoRecording.value) return
+        val ok = memoRecorder.start()
+        if (!ok) {
+            say(if (fr()) "Impossible d'enregistrer : vérifiez le microphone." else "Recording failed: check the microphone.", speak = false)
+            return
+        }
+        _memoRecording.value = true
+        _messages.value = _messages.value + ChatMsg(if (fr()) "Enregistrement du mémo… touchez à nouveau pour arrêter." else "Recording your memo… tap again to stop.", mine = true)
+        viewModelScope.launch {
+            if (settings.memoAutoStop) {
+                var silentMs = 0L
+                var lastAmp = 0
+                while (_memoRecording.value) {
+                    delay(400)
+                    if (!_memoRecording.value) break
+                    val amp = memoRecorder.currentAmplitude()
+                    if (memoRecorder.elapsedMs > 2000 && amp < 500) silentMs += 400 else silentMs = 0
+                    lastAmp = amp
+                    if (silentMs >= 2000 && memoRecorder.elapsedMs > 3000) {
+                        stopMemoAndAskTime()
+                        break
+                    }
+                }
+                @Suppress("UNUSED_EXPRESSION") lastAmp
+            }
+        }
+    }
+
+    fun stopMemoAndAskTime() {
+        if (!_memoRecording.value) return
+        _memoRecording.value = false
+        val path = memoRecorder.stop()
+        if (path == null) {
+            say(if (fr()) "Mémo trop court, je l'ai supprimé. Réessayez en parlant un peu plus longtemps." else "Memo too short, discarded. Try again.", speak = false)
+            return
+        }
+        pendingMemoPath = path
+        pendingDraft = Draft(task = when (settings.language) { "ar" -> "رساله صوتيه"; "en" -> "Voice memo"; else -> "Mémo vocal" }, audioPath = path)
+        awaiting = "memoTime"
+        say(if (fr()) "Mémo enregistré. Pour quand ? Par exemple « demain à 8 h » ou « dans 10 minutes »." else "Memo saved. When should it play? For example \"tomorrow at 8 am\" or \"in 10 minutes\".")
+    }
+
+    fun cancelMemo() {
+        _memoRecording.value = false
+        memoRecorder.cancel()
+        pendingMemoPath = null
+    }
+
+    // ---------- New settings setters ----------
+
+    fun setStyle(v: String) { settings.templateStyle = v; styleState.value = v }
+    fun setCustomTemplate(v: String) { settings.customTemplate = v; customTemplateState.value = v }
+    fun setRepeat(v: Int) { settings.spokenRepeat = v; repeatState.value = settings.spokenRepeat }
+    fun setAlwaysConfirm(v: Boolean) { settings.alwaysConfirm = v; confirmState.value = v }
+    fun setUsePeriods(v: Boolean) { settings.useDefaultPeriodTimes = v; periodsState.value = v }
+    fun setMorning(v: String) { settings.morningTime = v; morningState.value = v }
+    fun setAfternoon(v: String) { settings.afternoonTime = v; afternoonState.value = v }
+    fun setEvening(v: String) { settings.eveningTime = v; eveningState.value = v }
+    fun setNight(v: String) { settings.nightTime = v; nightState.value = v }
+    fun setFollowTz(v: Boolean) { settings.followTz = v; followTzState.value = v }
+    fun setNotifSound(v: Boolean) { settings.notificationSound = v; notifSoundState.value = v }
+    fun setMemoIntro(v: Boolean) { settings.memoIntro = v; memoIntroState.value = v }
+    fun setMemoAutoStop(v: Boolean) { settings.memoAutoStop = v; memoAutoStopState.value = v }
 
     fun prepareExport() {
         viewModelScope.launch {
@@ -307,6 +470,14 @@ class MainViewModel(app: Application) : AndroidViewModel(app) {
             languageState.value = settings.language; themeState.value = settings.themeMode
             dynamicState.value = settings.dynamicColor; silentState.value = settings.respectSilent
             rateState.value = settings.speechRate; beepState.value = settings.activationSound
+            styleState.value = settings.templateStyle; customTemplateState.value = settings.customTemplate
+            repeatState.value = settings.spokenRepeat; confirmState.value = settings.alwaysConfirm
+            periodsState.value = settings.useDefaultPeriodTimes
+            morningState.value = settings.morningTime; afternoonState.value = settings.afternoonTime
+            eveningState.value = settings.eveningTime; nightState.value = settings.nightTime
+            followTzState.value = settings.followTz; notifSoundState.value = settings.notificationSound
+            memoIntroState.value = settings.memoIntro; memoAutoStopState.value = settings.memoAutoStop
+            onboardingState.value = settings.onboardingDone
             _messages.value = listOf(greeting())
         }
     }

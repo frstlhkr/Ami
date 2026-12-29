@@ -27,8 +27,14 @@ class AlarmReceiver : BroadcastReceiver() {
                 val services = AmiApp.of(context.applicationContext as AmiApp)
                 val delivery = services.repository.fire(id, kind, at) ?: return@launch
                 val r = delivery.reminder
-                val msg = MessageFormatter.format(r.text, r.language)
-                NotificationHelper.deliver(context, r, msg, services.settings.respectSilent)
+                val msg = MessageFormatter.format(
+                    r.text, r.language,
+                    services.settings.templateStyle, services.settings.customTemplate
+                )
+                NotificationHelper.deliver(
+                    context, r, msg,
+                    services.settings.respectSilent, services.settings.notificationSound
+                )
                 // If the full-screen screen could not be shown, a tap still opens the app.
             } finally {
                 pending.finish()

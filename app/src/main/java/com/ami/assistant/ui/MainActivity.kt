@@ -18,6 +18,9 @@ import androidx.activity.viewModels
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.core.content.ContextCompat
+import androidx.core.content.pm.ShortcutInfoCompat
+import androidx.core.content.pm.ShortcutManagerCompat
+import androidx.core.graphics.drawable.IconCompat
 import com.ami.assistant.AmiApp
 import com.ami.assistant.system.NotificationHelper
 import com.ami.assistant.ui.theme.AmiTheme
@@ -56,6 +59,7 @@ class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         NotificationHelper.ensureChannels(this)
+        registerShortcuts()
         NotificationHelper.cancelStatus(this)
         pendingRoute = intent.getStringExtra("route")
         handleIntent(intent, first = true)
@@ -103,6 +107,13 @@ class MainActivity : ComponentActivity() {
         }
         if (resume && vm.settings.wakeEnabled) {
             if (WakeWordService.hasMicPermission(this)) WakeWordService.start(this)
+        }
+        val memo = intent.action == "com.ami.assistant.action.MEMO" || intent.getBooleanExtra("memo", false)
+        if (memo) {
+            Handler(Looper.getMainLooper()).postDelayed({
+                if (WakeWordService.hasMicPermission(this)) vm.startMemo()
+                else micPermissionLauncher.launch(Manifest.permission.RECORD_AUDIO)
+            }, 500)
         }
         if (autoListen) {
             // Slight delay so the activity/window is ready and any wake
@@ -186,7 +197,7 @@ class MainActivity : ComponentActivity() {
             putExtra(RecognizerIntent.EXTRA_LANGUAGE_MODEL, RecognizerIntent.LANGUAGE_MODEL_FREE_FORM)
             putExtra(RecognizerIntent.EXTRA_PARTIAL_RESULTS, true)
             putExtra(RecognizerIntent.EXTRA_MAX_RESULTS, 3)
-            putExtra(RecognizerIntent.EXTRA_LANGUAGE, if (vm.settings.language == "en") "en-US" else "fr-FR")
+            putExtra(RecognizerIntent.EXTRA_LANGUAGE, when (vm.settings.language) { "en" -> "en-US"; "ar" -> "ar-SA"; else -> "fr-FR" })
             if (android.os.Build.VERSION.SDK_INT >= 31) putExtra(RecognizerIntent.EXTRA_PREFER_OFFLINE, true)
         }
         try {
@@ -201,7 +212,7 @@ class MainActivity : ComponentActivity() {
     private fun launchVoiceDialog() {
         val intent = Intent(RecognizerIntent.ACTION_RECOGNIZE_SPEECH).apply {
             putExtra(RecognizerIntent.EXTRA_LANGUAGE_MODEL, RecognizerIntent.LANGUAGE_MODEL_FREE_FORM)
-            putExtra(RecognizerIntent.EXTRA_LANGUAGE, if (vm.settings.language == "en") "en-US" else "fr-FR")
+            putExtra(RecognizerIntent.EXTRA_LANGUAGE, when (vm.settings.language) { "en" -> "en-US"; "ar" -> "ar-SA"; else -> "fr-FR" })
             putExtra(RecognizerIntent.EXTRA_PROMPT, "Parlez à Ami…")
         }
         runCatching { voiceDialogLauncher.launch(intent) }
@@ -217,6 +228,34 @@ class MainActivity : ComponentActivity() {
     override fun onDestroy() {
         destroyRecognizer()
         super.onDestroy()
+    }
+
+    /** Dynamic shortcuts (1.x parity): « Parler à Ami » and « Mémo vocal ». */
+    private fun registerShortcuts() {
+        runCatching {
+            val talkIntent = Intent(this, MainActivity::class.java).apply {
+                action = "com.ami.assistant.action.TALK"
+                flags = Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TOP
+            }
+            val memoIntent = Intent(this, MainActivity::class.java).apply {
+                action = "com.ami.assistant.action.MEMO"
+                flags = Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TOP
+                putExtra("memo", true)
+            }
+            val talk = ShortcutInfoCompat.Builder(this, "talk")
+                .setShortLabel("Parler à Ami")
+                .setLongLabel("Parler à Ami")
+                .setIcon(IconCompat.createWithResource(this, com.ami.assistant.R.drawable.ic_stat_ami))
+                .setIntent(talkIntent)
+                .build()
+            val memo = ShortcutInfoCompat.Builder(this, "memo")
+                .setShortLabel("Mémo vocal")
+                .setLongLabel("Enregistrer un mémo vocal")
+                .setIcon(IconCompat.createWithResource(this, com.ami.assistant.R.drawable.ic_stat_ami))
+                .setIntent(memoIntent)
+                .build()
+            ShortcutManagerCompat.setDynamicShortcuts(this, listOf(talk, memo))
+        }
     }
 
     companion object {

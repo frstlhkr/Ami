@@ -69,7 +69,9 @@ data class ReminderEntity(
     val completedAt: Long? = null,
     val lastFiredAt: Long? = null,
     val snoozeUntil: Long? = null,
-    val snoozeCount: Int = 0
+    val snoozeCount: Int = 0,
+    /** Voice-memo file (filesDir/memos/*.m4a) played at delivery, if any. */
+    val audioPath: String? = null
 ) {
     /** Effective next time (snooze wins over the scheduled trigger). */
     fun effectiveAt(): Long = snoozeUntil ?: triggerAt

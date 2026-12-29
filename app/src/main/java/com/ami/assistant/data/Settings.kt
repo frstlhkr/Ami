@@ -29,10 +29,65 @@ class AmiSettings(context: Context) {
         get() = prefs.getInt(KEY_SNOOZE, 10).coerceIn(1, 240)
         set(v) = prefs.edit().putInt(KEY_SNOOZE, v.coerceIn(1, 240)).apply()
 
-    /** Assistant language for parsing/TTS: "fr" or "en". */
+    /** Assistant language for parsing/TTS: "fr", "en" or "ar". */
     var language: String
         get() = prefs.getString(KEY_LANG, "fr") ?: "fr"
-        set(v) = prefs.edit().putString(KEY_LANG, if (v == "en") "en" else "fr").apply()
+        set(v) = prefs.edit().putString(KEY_LANG, when (v) { "en" -> "en"; "ar" -> "ar"; else -> "fr" }).apply()
+
+    /** Message template style: "FRIENDLY" | "SHORT" | "CUSTOM". */
+    var templateStyle: String
+        get() = prefs.getString(KEY_STYLE, "FRIENDLY") ?: "FRIENDLY"
+        set(v) = prefs.edit().putString(KEY_STYLE, when (v) { "SHORT" -> "SHORT"; "CUSTOM" -> "CUSTOM"; else -> "FRIENDLY" }).apply()
+
+    var customTemplate: String
+        get() = prefs.getString(KEY_CUSTOM, "") ?: ""
+        set(v) = prefs.edit().putString(KEY_CUSTOM, v).apply()
+
+    /** How many times a spoken reminder is repeated (1..3). */
+    var spokenRepeat: Int
+        get() = prefs.getInt(KEY_REPEAT, 1).coerceIn(1, 3)
+        set(v) = prefs.edit().putInt(KEY_REPEAT, v.coerceIn(1, 3)).apply()
+
+    var alwaysConfirm: Boolean
+        get() = prefs.getBoolean(KEY_CONFIRM, false)
+        set(v) = prefs.edit().putBoolean(KEY_CONFIRM, v).apply()
+
+    var useDefaultPeriodTimes: Boolean
+        get() = prefs.getBoolean(KEY_PERIODS, true)
+        set(v) = prefs.edit().putBoolean(KEY_PERIODS, v).apply()
+
+    var morningTime: String
+        get() = prefs.getString(KEY_MORNING, "08:00") ?: "08:00"
+        set(v) = prefs.edit().putString(KEY_MORNING, v).apply()
+    var afternoonTime: String
+        get() = prefs.getString(KEY_AFTERNOON, "14:00") ?: "14:00"
+        set(v) = prefs.edit().putString(KEY_AFTERNOON, v).apply()
+    var eveningTime: String
+        get() = prefs.getString(KEY_EVENING, "20:00") ?: "20:00"
+        set(v) = prefs.edit().putString(KEY_EVENING, v).apply()
+    var nightTime: String
+        get() = prefs.getString(KEY_NIGHT, "22:00") ?: "22:00"
+        set(v) = prefs.edit().putString(KEY_NIGHT, v).apply()
+
+    var followTz: Boolean
+        get() = prefs.getBoolean(KEY_FOLLOW_TZ, true)
+        set(v) = prefs.edit().putBoolean(KEY_FOLLOW_TZ, v).apply()
+
+    var notificationSound: Boolean
+        get() = prefs.getBoolean(KEY_NOTIF_SOUND, true)
+        set(v) = prefs.edit().putBoolean(KEY_NOTIF_SOUND, v).apply()
+
+    var onboardingDone: Boolean
+        get() = prefs.getBoolean(KEY_ONBOARDING, false)
+        set(v) = prefs.edit().putBoolean(KEY_ONBOARDING, v).apply()
+
+    var memoIntro: Boolean
+        get() = prefs.getBoolean(KEY_MEMO_INTRO, true)
+        set(v) = prefs.edit().putBoolean(KEY_MEMO_INTRO, v).apply()
+
+    var memoAutoStop: Boolean
+        get() = prefs.getBoolean(KEY_MEMO_AUTO, true)
+        set(v) = prefs.edit().putBoolean(KEY_MEMO_AUTO, v).apply()
 
     var speechRate: Float
         get() = prefs.getFloat(KEY_RATE, 1.0f).coerceIn(0.5f, 2.0f)
@@ -64,5 +119,19 @@ class AmiSettings(context: Context) {
         private const val KEY_SILENT = "respect_silent"
         private const val KEY_THEME = "theme"
         private const val KEY_DYNAMIC = "dynamic_color"
+        private const val KEY_STYLE = "template_style"
+        private const val KEY_CUSTOM = "custom_template"
+        private const val KEY_REPEAT = "spoken_repeat"
+        private const val KEY_CONFIRM = "always_confirm"
+        private const val KEY_PERIODS = "use_default_period_times"
+        private const val KEY_MORNING = "morning_time"
+        private const val KEY_AFTERNOON = "afternoon_time"
+        private const val KEY_EVENING = "evening_time"
+        private const val KEY_NIGHT = "night_time"
+        private const val KEY_FOLLOW_TZ = "follow_tz"
+        private const val KEY_NOTIF_SOUND = "notification_sound"
+        private const val KEY_ONBOARDING = "onboarding_done"
+        private const val KEY_MEMO_INTRO = "memo_intro"
+        private const val KEY_MEMO_AUTO = "memo_auto_stop"
     }
 }

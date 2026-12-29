@@ -16,7 +16,8 @@ data class FireDelivery(val reminder: ReminderEntity, val occurrenceAt: Long, va
 class ReminderRepository(
     private val db: AmiDatabase,
     private val alarms: AlarmScheduler,
-    private val context: Context
+    private val context: Context,
+    private val settings: AmiSettings? = null
 ) {
     val active: Flow<List<ReminderEntity>> = db.reminders().observeActive()
     val fired: Flow<List<ReminderEntity>> = db.reminders().observeFired()
@@ -110,7 +111,9 @@ class ReminderRepository(
         val late = now - occurrenceAt > LATE_THRESHOLD_MS
 
         if (r.isRecurring()) {
-            val zone = runCatching { ZoneId.of(r.zoneId) }.getOrDefault(ZoneId.systemDefault())
+            // follow_tz (1.x setting): re-resolve the local time in the device zone.
+            val zone = if (settings?.followTz != false) ZoneId.systemDefault()
+            else runCatching { ZoneId.of(r.zoneId) }.getOrDefault(ZoneId.systemDefault())
             val next = NextOccurrence.next(
                 recurrenceType = r.recurrenceType,
                 interval = r.recurrenceInterval,

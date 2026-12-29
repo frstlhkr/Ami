@@ -175,7 +175,7 @@ class WakeWordService : Service(), RecognitionListener {
                 putExtra(RecognizerIntent.EXTRA_PARTIAL_RESULTS, true)
                 putExtra(RecognizerIntent.EXTRA_MAX_RESULTS, 3)
                 val lang = runCatching { AmiApp.of(application as AmiApp).settings.language }.getOrNull() ?: "fr"
-                putExtra(RecognizerIntent.EXTRA_LANGUAGE, if (lang == "en") "en-US" else "fr-FR")
+                putExtra(RecognizerIntent.EXTRA_LANGUAGE, when (lang) { "en" -> "en-US"; "ar" -> "ar-SA"; else -> "fr-FR" })
                 if (Build.VERSION.SDK_INT >= 31) {
                     putExtra(RecognizerIntent.EXTRA_PREFER_OFFLINE, true)
                 }

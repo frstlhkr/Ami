@@ -27,6 +27,7 @@ object BackupJson {
             if (r.deliveryMode != Delivery.NOTIFICATION) o.put("deliveryMode", r.deliveryMode)
             if (r.status != Status.ACTIVE) o.put("status", r.status)
             if (r.language != "en") o.put("language", r.language)
+            if (!r.audioPath.isNullOrBlank()) o.put("audioPath", r.audioPath)
             o.put("createdAt", r.createdAt)
             arr.put(o)
         }
@@ -73,7 +74,8 @@ object BackupJson {
                         ?: Status.ACTIVE,
                     language = o.optString("language", "fr").ifBlank { "fr" },
                     createdAt = o.optLong("createdAt", now).takeIf { it > 0 } ?: now,
-                    updatedAt = now
+                    updatedAt = now,
+                    audioPath = o.optString("audioPath", "").ifBlank { null }
                 )
             )
         }

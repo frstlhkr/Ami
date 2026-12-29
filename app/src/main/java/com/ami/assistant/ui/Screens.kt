@@ -138,6 +138,11 @@ fun AmiAppRoot(
     onMicClick: () -> Unit,
     onRequestMic: () -> Boolean
 ) {
+    val onboardingDone by vm.onboardingState.collectAsState()
+    if (!onboardingDone) {
+        OnboardingScreen(vm, onRequestMic)
+        return
+    }
     var tab by remember {
         mutableIntStateOf(
             when (initialRoute) {
@@ -193,17 +198,34 @@ fun AmiAppRoot(
             )
         },
         bottomBar = {
-            NavigationBar(containerColor = MaterialTheme.colorScheme.surface) {
-                NavItem(tab == 0, "Accueil", Icons.Filled.Home) { tab = 0 }
-                NavItem(tab == 1, "Rappels", Icons.Filled.Notifications, badge = firedCount) { tab = 1 }
-                NavItem(tab == 2, "Historique", Icons.Filled.History) { tab = 2 }
-                NavItem(tab == 3, "Réglages", Icons.Filled.Settings) { tab = 3 }
+            Box(
+                Modifier.fillMaxWidth().padding(horizontal = 18.dp, vertical = 10.dp)
+                    .navigationBarsPadding(),
+                contentAlignment = Alignment.Center
+            ) {
+                Surface(
+                    shape = RoundedCornerShape(50),
+                    color = MaterialTheme.colorScheme.surface,
+                    shadowElevation = 10.dp,
+                    modifier = Modifier.fillMaxWidth()
+                ) {
+                    Row(
+                        Modifier.padding(horizontal = 8.dp, vertical = 8.dp),
+                        horizontalArrangement = Arrangement.SpaceEvenly,
+                        verticalAlignment = Alignment.CenterVertically
+                    ) {
+                        PillNavItem(tab == 0, "Accueil", Icons.Filled.Home, 0, Modifier.weight(1f)) { tab = 0 }
+                        PillNavItem(tab == 1, "Rappels", Icons.Filled.Notifications, firedCount, Modifier.weight(1f)) { tab = 1 }
+                        PillNavItem(tab == 2, "Historique", Icons.Filled.History, 0, Modifier.weight(1f)) { tab = 2 }
+                        PillNavItem(tab == 3, "Réglages", Icons.Filled.Settings, 0, Modifier.weight(1f)) { tab = 3 }
+                    }
+                }
             }
         }
     ) { padding ->
         Box(Modifier.fillMaxSize().padding(padding)) {
             when (tab) {
-                0 -> HomeScreen(vm, onMicClick, onRequestMic)
+                0 -> HomeScreen(vm, onMicClick, onRequestMic) { tab = 1 }
                 1 -> RemindersScreen(vm)
                 2 -> HistoryScreen(vm)
                 else -> SettingsScreen(vm, onRequestMic)
@@ -214,27 +236,38 @@ fun AmiAppRoot(
 }
 
 @Composable
-private fun androidx.compose.foundation.layout.RowScope.NavItem(
-    selected: Boolean, label: String, icon: ImageVector, badge: Int = 0, onClick: () -> Unit
+private fun PillNavItem(
+    selected: Boolean, label: String, icon: ImageVector, badge: Int,
+    modifier: Modifier = Modifier, onClick: () -> Unit
 ) {
-    NavigationBarItem(
-        selected = selected,
-        onClick = onClick,
-        icon = {
-            Box {
-                Icon(icon, contentDescription = label)
-                if (badge > 0) {
-                    Box(
-                        Modifier.align(Alignment.TopEnd).size(17.dp).clip(CircleShape).background(Coral),
-                        contentAlignment = Alignment.Center
-                    ) {
-                        Text("$badge", color = Color.White, style = MaterialTheme.typography.labelSmall)
-                    }
+    Column(
+        modifier.clip(RoundedCornerShape(50))
+            .background(if (selected) MaterialTheme.colorScheme.primaryContainer else Color.Transparent)
+            .clickable(onClick = onClick)
+            .padding(vertical = 8.dp),
+        horizontalAlignment = Alignment.CenterHorizontally
+    ) {
+        Box(contentAlignment = Alignment.TopEnd) {
+            Icon(
+                icon, contentDescription = label,
+                tint = if (selected) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurfaceVariant,
+                modifier = Modifier.size(22.dp)
+            )
+            if (badge > 0) {
+                Box(
+                    Modifier.size(17.dp).clip(CircleShape).background(Coral),
+                    contentAlignment = Alignment.Center
+                ) {
+                    Text("$badge", color = Color.White, style = MaterialTheme.typography.labelSmall)
                 }
             }
-        },
-        label = { Text(label) }
-    )
+        }
+        Text(
+            label,
+            style = MaterialTheme.typography.labelMedium,
+            color = if (selected) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurfaceVariant
+        )
+    }
 }
 
 // ---------------------------------------------------------------------------
@@ -242,7 +275,17 @@ private fun androidx.compose.foundation.layout.RowScope.NavItem(
 // ---------------------------------------------------------------------------
 
 @Composable
-private fun HomeScreen(vm: MainViewModel, onMicClick: () -> Unit, onRequestMic: () -> Boolean) {
+private fun StatCard(modifier: Modifier = Modifier, value: String, label: String, accent: Color? = null) {
+    Card(shape = RoundedCornerShape(20.dp), modifier = modifier) {
+        Column(Modifier.padding(vertical = 12.dp, horizontal = 10.dp), horizontalAlignment = Alignment.CenterHorizontally) {
+            Text(value, style = MaterialTheme.typography.titleLarge, color = accent ?: MaterialTheme.colorScheme.primary)
+            Text(label, style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
+        }
+    }
+}
+
+@Composable
+private fun HomeScreen(vm: MainViewModel, onMicClick: () -> Unit, onRequestMic: () -> Boolean, onOpenReminders: () -> Unit = {}) {
     val messages by vm.messages.collectAsState()
     val listening by vm.listening.collectAsState()
     val speaking by vm.speaking.collectAsState()
@@ -351,7 +394,45 @@ private fun HomeScreen(vm: MainViewModel, onMicClick: () -> Unit, onRequestMic: 
             }
         }
 
-        Spacer(Modifier.height(8.dp))
+        Spacer(Modifier.height(12.dp))
+
+        // Stats + À venir (aperçu)
+        val todayCount = active.count { vm.InstantZoned(it).toLocalDate() == LocalDate.now() }
+        Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+            StatCard(Modifier.weight(1f), "$todayCount", "aujourd'hui")
+            StatCard(Modifier.weight(1f), "${active.size}", "à venir")
+            StatCard(Modifier.weight(1f), "${vm.firedReminders.collectAsState().value.size}", "à traiter", Coral)
+        }
+        if (active.isNotEmpty()) {
+            Spacer(Modifier.height(12.dp))
+            Row(verticalAlignment = Alignment.CenterVertically) {
+                Text("À venir", style = MaterialTheme.typography.titleLarge, modifier = Modifier.weight(1f))
+                TextButton(onClick = onOpenReminders) { Text("Tout voir") }
+            }
+            active.take(3).forEach { r ->
+                val z = vm.InstantZoned(r)
+                Card(
+                    shape = RoundedCornerShape(20.dp),
+                    modifier = Modifier.fillMaxWidth().padding(bottom = 8.dp).clickable { onOpenReminders() }
+                ) {
+                    Row(Modifier.padding(12.dp), verticalAlignment = Alignment.CenterVertically) {
+                        Text(
+                            "%02d:%02d".format(z.hour, z.minute),
+                            style = MaterialTheme.typography.titleMedium,
+                            color = MaterialTheme.colorScheme.primary,
+                            modifier = Modifier.width(58.dp)
+                        )
+                        Column(Modifier.weight(1f)) {
+                            Text(r.text, style = MaterialTheme.typography.titleMedium, maxLines = 1, overflow = TextOverflow.Ellipsis)
+                            Text(vm.fmtDateTime(z), style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                        }
+                        MetaChip(deliveryLabel(r.deliveryMode), deliveryIcon(r.deliveryMode))
+                    }
+                }
+            }
+        }
+
+        Spacer(Modifier.height(4.dp))
 
         // Conversation
         LazyColumn(
@@ -422,6 +503,37 @@ private fun HomeScreen(vm: MainViewModel, onMicClick: () -> Unit, onRequestMic: 
                 style = MaterialTheme.typography.labelLarge,
                 color = MaterialTheme.colorScheme.primary
             )
+            val memoRecording by vm.memoRecording.collectAsState()
+            Spacer(Modifier.height(8.dp))
+            OutlinedButton(
+                onClick = {
+                    if (!hasMic) onRequestMic() else vm.toggleMemo()
+                },
+                shape = RoundedCornerShape(50),
+                colors = androidx.compose.material3.ButtonDefaults.outlinedButtonColors(
+                    containerColor = if (memoRecording) Coral.copy(alpha = 0.15f) else Color.Transparent
+                )
+            ) {
+                Icon(
+                    if (memoRecording) Icons.Filled.Close else Icons.Filled.Edit,
+                    contentDescription = null,
+                    tint = if (memoRecording) Coral else MaterialTheme.colorScheme.primary,
+                    modifier = Modifier.size(17.dp)
+                )
+                Spacer(Modifier.width(6.dp))
+                Text(
+                    if (memoRecording) "Arrêter le mémo" else "Mémo vocal",
+                    color = if (memoRecording) Coral else MaterialTheme.colorScheme.primary
+                )
+            }
+            if (memoRecording) {
+                Text(
+                    "Enregistrement en cours… parlez, puis touchez « Arrêter le mémo ».",
+                    style = MaterialTheme.typography.bodyMedium,
+                    color = Coral,
+                    modifier = Modifier.padding(top = 6.dp)
+                )
+            }
         }
 
         // Typed input
@@ -555,8 +667,8 @@ private fun RemindersScreen(vm: MainViewModel) {
         ReminderEditorDialog(
             vm = vm, initial = null,
             onDismiss = { adding = false },
-            onSave = { text, date, time, rec, delivery ->
-                vm.addManual(text, date, time, rec, delivery); adding = false
+            onSave = { text, date, time, rec, delivery, interval, mask, dom ->
+                vm.addManual(text, date, time, rec, delivery, interval, mask, dom); adding = false
             }
         )
     }
@@ -564,8 +676,8 @@ private fun RemindersScreen(vm: MainViewModel) {
         ReminderEditorDialog(
             vm = vm, initial = orig,
             onDismiss = { editing = null },
-            onSave = { text, date, time, rec, delivery ->
-                vm.saveEdited(orig, text, date, time, rec, 1, orig.daysOfWeekMask, orig.dayOfMonth, delivery)
+            onSave = { text, date, time, rec, delivery, interval, mask, dom ->
+                vm.saveEdited(orig, text, date, time, rec, interval, mask, dom, delivery)
                 editing = null
             }
         )
@@ -685,7 +797,7 @@ private fun ReminderEditorDialog(
     vm: MainViewModel,
     initial: ReminderEntity?,
     onDismiss: () -> Unit,
-    onSave: (String, LocalDate, LocalTime, String, String) -> Unit
+    onSave: (String, LocalDate, LocalTime, String, String, Int, Int, Int) -> Unit
 ) {
     var text by remember { mutableStateOf(initial?.text ?: "") }
     var date by remember {
@@ -702,6 +814,9 @@ private fun ReminderEditorDialog(
     }
     var recurrence by remember { mutableStateOf(initial?.recurrenceType ?: Recurrence.NONE) }
     var delivery by remember { mutableStateOf(initial?.deliveryMode ?: vm.settings.defaultDelivery) }
+    var interval by remember { mutableIntStateOf(initial?.recurrenceInterval ?: 1) }
+    var weekMask by remember { mutableIntStateOf(initial?.daysOfWeekMask ?: 0) }
+    var monthDay by remember { mutableIntStateOf(if ((initial?.dayOfMonth ?: 0) in 1..31) initial!!.dayOfMonth else date.dayOfMonth) }
     var showDate by remember { mutableStateOf(false) }
     var showTime by remember { mutableStateOf(false) }
 
@@ -737,6 +852,43 @@ private fun ReminderEditorDialog(
                     RecChip("Chaque mois", recurrence == Recurrence.MONTHLY) { recurrence = Recurrence.MONTHLY }
                     RecChip("Chaque année", recurrence == Recurrence.YEARLY) { recurrence = Recurrence.YEARLY }
                 }
+                if (recurrence != Recurrence.NONE) {
+                    Row(verticalAlignment = Alignment.CenterVertically) {
+                        Text("Tous les", style = MaterialTheme.typography.bodyLarge)
+                        Spacer(Modifier.width(8.dp))
+                        IconButton(onClick = { interval = (interval - 1).coerceAtLeast(1) }) { Text("−", style = MaterialTheme.typography.titleLarge) }
+                        Text("$interval", style = MaterialTheme.typography.titleMedium)
+                        IconButton(onClick = { interval = (interval + 1).coerceAtMost(30) }) { Text("+", style = MaterialTheme.typography.titleLarge) }
+                        Text(
+                            when (recurrence) {
+                                Recurrence.DAILY -> if (interval > 1) "jours" else "jour"
+                                Recurrence.WEEKLY -> if (interval > 1) "semaines" else "semaine"
+                                Recurrence.MONTHLY -> if (interval > 1) "mois" else "mois"
+                                else -> "ans"
+                            },
+                            style = MaterialTheme.typography.bodyLarge
+                        )
+                    }
+                }
+                if (recurrence == Recurrence.WEEKLY) {
+                    Text("Jours de la semaine", style = MaterialTheme.typography.labelLarge)
+                    Row(horizontalArrangement = Arrangement.spacedBy(4.dp)) {
+                        listOf("Lun", "Mar", "Mer", "Jeu", "Ven", "Sam", "Dim").forEachIndexed { idx, label ->
+                            val bit = 1 shl idx
+                            val selected = weekMask and bit != 0
+                            AssistChip(
+                                onClick = { weekMask = weekMask xor bit },
+                                label = { Text(label) },
+                                shape = RoundedCornerShape(50),
+                                leadingIcon = if (selected) { { Icon(Icons.Filled.Check, contentDescription = null, modifier = Modifier.size(15.dp)) } } else null
+                            )
+                        }
+                    }
+                }
+                if (recurrence == Recurrence.MONTHLY) {
+                    Text("Le $monthDay du mois", style = MaterialTheme.typography.labelLarge)
+                    Slider(monthDay.toFloat(), { monthDay = it.toInt().coerceIn(1, 31) }, valueRange = 1f..31f)
+                }
                 Text("Livraison", style = MaterialTheme.typography.labelLarge)
                 Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
                     RecChip("Notification", delivery == Delivery.NOTIFICATION) { delivery = Delivery.NOTIFICATION }
@@ -748,7 +900,7 @@ private fun ReminderEditorDialog(
         confirmButton = {
             TextButton(
                 enabled = text.isNotBlank(),
-                onClick = { onSave(text, date, time, recurrence, delivery) }
+                onClick = { onSave(text, date, time, recurrence, delivery, interval, weekMask, monthDay) }
             ) { Text("Enregistrer") }
         },
         dismissButton = { TextButton(onClick = onDismiss) { Text("Annuler") } }
@@ -909,6 +1061,24 @@ private fun SettingsScreen(vm: MainViewModel, onRequestMic: () -> Boolean) {
     val silent by vm.silentState.collectAsState()
     val rate by vm.rateState.collectAsState()
     val beep by vm.beepState.collectAsState()
+    val style by vm.styleState.collectAsState()
+    val customTemplate by vm.customTemplateState.collectAsState()
+    val repeat by vm.repeatState.collectAsState()
+    val alwaysConfirm by vm.confirmState.collectAsState()
+    val usePeriods by vm.periodsState.collectAsState()
+    val morning by vm.morningState.collectAsState()
+    val afternoon by vm.afternoonState.collectAsState()
+    val evening by vm.eveningState.collectAsState()
+    val night by vm.nightState.collectAsState()
+    val followTz by vm.followTzState.collectAsState()
+    val notifSound by vm.notifSoundState.collectAsState()
+    val memoIntro by vm.memoIntroState.collectAsState()
+    val memoAutoStop by vm.memoAutoStopState.collectAsState()
+    var customInput by remember(customTemplate) { mutableStateOf(customTemplate) }
+    var morningInput by remember(morning) { mutableStateOf(morning) }
+    var afternoonInput by remember(afternoon) { mutableStateOf(afternoon) }
+    var eveningInput by remember(evening) { mutableStateOf(evening) }
+    var nightInput by remember(night) { mutableStateOf(night) }
 
     var phraseInput by remember(wakePhrase) { mutableStateOf(wakePhrase) }
     var confirmDeleteAll by remember { mutableStateOf(false) }
@@ -1010,6 +1180,7 @@ private fun SettingsScreen(vm: MainViewModel, onRequestMic: () -> Boolean) {
             Row(horizontalArrangement = Arrangement.spacedBy(8.dp), modifier = Modifier.padding(vertical = 8.dp)) {
                 FilterChip("Français", language == "fr") { vm.setLanguage("fr") }
                 FilterChip("English", language == "en") { vm.setLanguage("en") }
+                FilterChip("العربية", language == "ar") { vm.setLanguage("ar") }
             }
             Text("Mode de livraison par défaut", style = MaterialTheme.typography.titleMedium)
             Row(horizontalArrangement = Arrangement.spacedBy(8.dp), modifier = Modifier.padding(vertical = 8.dp)) {
@@ -1030,6 +1201,63 @@ private fun SettingsScreen(vm: MainViewModel, onRequestMic: () -> Boolean) {
                 Icon(Icons.Filled.PlayArrow, contentDescription = null)
                 Spacer(Modifier.width(6.dp)); Text("Tester la voix")
             }
+            Spacer(Modifier.height(14.dp))
+            Text("Style des messages livrés", style = MaterialTheme.typography.titleMedium)
+            Row(horizontalArrangement = Arrangement.spacedBy(8.dp), modifier = Modifier.padding(vertical = 8.dp)) {
+                FilterChip("Amical", style == "FRIENDLY") { vm.setStyle("FRIENDLY") }
+                FilterChip("Court", style == "SHORT") { vm.setStyle("SHORT") }
+                FilterChip("Personnalisé", style == "CUSTOM") { vm.setStyle("CUSTOM") }
+            }
+            if (style == "CUSTOM") {
+                OutlinedTextField(
+                    customInput, { customInput = it },
+                    label = { Text("Modèle personnalisé — utilisez {task}") },
+                    modifier = Modifier.fillMaxWidth(), shape = RoundedCornerShape(16.dp)
+                )
+                Spacer(Modifier.height(8.dp))
+                Button(onClick = { vm.setCustomTemplate(customInput) }, shape = RoundedCornerShape(50)) { Text("Enregistrer le modèle") }
+                Spacer(Modifier.height(8.dp))
+            }
+            Text(
+                "Aperçu : « " + com.ami.assistant.domain.MessageFormatter.format("appeler maman", language, style, customInput) + " »",
+                style = MaterialTheme.typography.bodyMedium,
+                color = MaterialTheme.colorScheme.onSurfaceVariant
+            )
+            SwitchRow("Toujours demander confirmation avant création", alwaysConfirm) { vm.setAlwaysConfirm(it) }
+            SwitchRow("Son des notifications de rappel", notifSound) { vm.setNotifSound(it) }
+            Row(verticalAlignment = Alignment.CenterVertically) {
+                Text("Répéter l'annonce vocale", style = MaterialTheme.typography.bodyLarge, modifier = Modifier.weight(1f))
+                IconButton(onClick = { vm.setRepeat(repeat - 1) }) { Text("−", style = MaterialTheme.typography.titleLarge) }
+                Text("×$repeat", style = MaterialTheme.typography.titleMedium)
+                IconButton(onClick = { vm.setRepeat(repeat + 1) }) { Text("+", style = MaterialTheme.typography.titleLarge) }
+            }
+            SwitchRow("Introduction vocale avant un mémo", memoIntro) { vm.setMemoIntro(it) }
+            SwitchRow("Arrêter le mémo après un silence", memoAutoStop) { vm.setMemoAutoStop(it) }
+        }
+
+        // --- Periods ---------------------------------------------------------
+        SettingsCard("Périodes par défaut") {
+            Text(
+                "Heures utilisées pour « ce matin », « cet après-midi », « ce soir », « cette nuit » quand vous ne précisez pas l'heure.",
+                style = MaterialTheme.typography.bodyMedium,
+                color = MaterialTheme.colorScheme.onSurfaceVariant
+            )
+            SwitchRow("Utiliser ces heures par défaut", usePeriods) { vm.setUsePeriods(it) }
+            Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                OutlinedTextField(morningInput, { morningInput = it }, label = { Text("Matin") }, modifier = Modifier.weight(1f), shape = RoundedCornerShape(16.dp), singleLine = true)
+                OutlinedTextField(afternoonInput, { afternoonInput = it }, label = { Text("Après-midi") }, modifier = Modifier.weight(1f), shape = RoundedCornerShape(16.dp), singleLine = true)
+            }
+            Spacer(Modifier.height(8.dp))
+            Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                OutlinedTextField(eveningInput, { eveningInput = it }, label = { Text("Soir") }, modifier = Modifier.weight(1f), shape = RoundedCornerShape(16.dp), singleLine = true)
+                OutlinedTextField(nightInput, { nightInput = it }, label = { Text("Nuit") }, modifier = Modifier.weight(1f), shape = RoundedCornerShape(16.dp), singleLine = true)
+            }
+            Spacer(Modifier.height(8.dp))
+            Button(onClick = {
+                vm.setMorning(morningInput.trim()); vm.setAfternoon(afternoonInput.trim())
+                vm.setEvening(eveningInput.trim()); vm.setNight(nightInput.trim())
+            }, shape = RoundedCornerShape(50)) { Text("Enregistrer les heures (HH:mm)") }
+            SwitchRow("Suivre le fuseau horaire de l'appareil", followTz) { vm.setFollowTz(it) }
         }
 
         // --- Appearance -----------------------------------------------------
@@ -1180,4 +1408,144 @@ private fun requestWakePermissions(context: Context) {
     // Mic + notifications + exact alarms are requested from their own rows;
     // here we simply surface the app settings page with everything in one place.
     openAppSettings(context)
+}
+
+// ---------------------------------------------------------------------------
+// Onboarding (first launch) — 1.x parity, redesigned
+// ---------------------------------------------------------------------------
+
+@Composable
+private fun OnboardingScreen(vm: MainViewModel, onRequestMic: () -> Boolean) {
+    val context = LocalContext.current
+    var step by remember { mutableIntStateOf(0) }
+    val wakeEnabled by vm.wakeEnabledState.collectAsState()
+    val wakePhrase by vm.wakePhraseState.collectAsState()
+    var refresh by remember { mutableIntStateOf(0) }
+    LifecycleEventEffect(Lifecycle.Event.ON_RESUME) { refresh++ }
+    val hasMic = remember(refresh) {
+        ContextCompat.checkSelfPermission(context, Manifest.permission.RECORD_AUDIO) == PackageManager.PERMISSION_GRANTED
+    }
+
+    Column(
+        Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(24.dp),
+        horizontalAlignment = Alignment.CenterHorizontally
+    ) {
+        Spacer(Modifier.height(24.dp))
+        Box(
+            Modifier.size(110.dp).clip(RoundedCornerShape(32.dp))
+                .background(Brush.linearGradient(listOf(Teal, TealDark))),
+            contentAlignment = Alignment.Center
+        ) {
+            Icon(Icons.Filled.Mic, contentDescription = null, tint = Color.White, modifier = Modifier.size(52.dp))
+        }
+        Spacer(Modifier.height(20.dp))
+        // Step dots
+        Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+            for (i in 0..2) {
+                Box(
+                    Modifier.size(if (i == step) 26.dp else 10.dp, 10.dp).clip(RoundedCornerShape(50))
+                        .background(if (i == step) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.outline.copy(alpha = 0.4f))
+                )
+            }
+        }
+        Spacer(Modifier.height(20.dp))
+
+        when (step) {
+            0 -> {
+                Text("Bienvenue dans Ami", style = MaterialTheme.typography.headlineMedium)
+                Spacer(Modifier.height(10.dp))
+                Text(
+                    "Votre assistant de rappels 100 % hors ligne, en français, English et العربية.",
+                    style = MaterialTheme.typography.bodyLarge,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant
+                )
+                Spacer(Modifier.height(18.dp))
+                OnboardBullet("« Rappelle-moi d'appeler maman demain à 18 h » — parlez ou écrivez, Ami comprend.")
+                OnboardBullet("Rappels à l'heure, même téléphone verrouillé : notification, voix ou faux appel.")
+                OnboardBullet("Aucun compte, aucune donnée envoyée sur internet. Tout reste sur votre téléphone.")
+            }
+            1 -> {
+                Text("Autorisez l'essentiel", style = MaterialTheme.typography.headlineSmall)
+                Spacer(Modifier.height(12.dp))
+                OnboardPermRow("Microphone", "Pour parler à Ami et enregistrer des mémos.", hasMic) { onRequestMic() }
+                OnboardPermRow("Notifications", "Pour recevoir vos rappels à l'heure.", true) { openAppSettings(context) }
+                OnboardPermRow("Alarmes exactes", "Pour des rappels à la minute près (pas de retard).", true) { openExactAlarmSettings(context) }
+                OnboardPermRow("Batterie non bridée", "Pour que l'écoute « Salut Ami » ne soit pas tuée en arrière-plan.", true) { openBatterySettings(context) }
+                Text(
+                    "Vous pourrez tout ajuster plus tard dans Réglages → Diagnostic.",
+                    style = MaterialTheme.typography.bodyMedium,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    modifier = Modifier.padding(top = 10.dp)
+                )
+            }
+            else -> {
+                Text("Réveillez Ami à la voix", style = MaterialTheme.typography.headlineSmall)
+                Spacer(Modifier.height(12.dp))
+                Text(
+                    "Activez l'écoute en arrière-plan, puis dites simplement « $wakePhrase » à tout moment — même app fermée.",
+                    style = MaterialTheme.typography.bodyLarge,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant
+                )
+                Spacer(Modifier.height(14.dp))
+                SwitchRow("Écoute en arrière-plan", wakeEnabled) { v ->
+                    if (v && !hasMic) onRequestMic()
+                    vm.setWakeEnabled(v)
+                }
+                Text(
+                    "Reconnaissance 100 % sur l'appareil : aucun modèle à télécharger. La tuile « Parler à Ami » et la notification d'écoute restent toujours disponibles.",
+                    style = MaterialTheme.typography.bodyMedium,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant
+                )
+            }
+        }
+
+        Spacer(Modifier.height(28.dp))
+        if (step < 2) {
+            Button(
+                onClick = { step++ },
+                modifier = Modifier.fillMaxWidth().height(56.dp),
+                shape = RoundedCornerShape(20.dp)
+            ) { Text("Continuer", style = MaterialTheme.typography.labelLarge) }
+            TextButton(onClick = { vm.finishOnboarding() }) { Text("Passer cette étape") }
+        } else {
+            Button(
+                onClick = { vm.finishOnboarding() },
+                modifier = Modifier.fillMaxWidth().height(56.dp),
+                shape = RoundedCornerShape(20.dp)
+            ) { Text("C'est parti !", style = MaterialTheme.typography.labelLarge) }
+        }
+        Spacer(Modifier.height(20.dp))
+    }
+}
+
+@Composable
+private fun OnboardBullet(text: String) {
+    Row(Modifier.padding(vertical = 6.dp), verticalAlignment = Alignment.Top) {
+        Box(
+            Modifier.size(26.dp).clip(CircleShape).background(MaterialTheme.colorScheme.primaryContainer),
+            contentAlignment = Alignment.Center
+        ) {
+            Icon(Icons.Filled.Check, contentDescription = null, tint = MaterialTheme.colorScheme.primary, modifier = Modifier.size(15.dp))
+        }
+        Spacer(Modifier.width(12.dp))
+        Text(text, style = MaterialTheme.typography.bodyLarge, modifier = Modifier.weight(1f))
+    }
+}
+
+@Composable
+private fun OnboardPermRow(title: String, desc: String, ok: Boolean, onClick: () -> Unit) {
+    Card(shape = RoundedCornerShape(20.dp), modifier = Modifier.fillMaxWidth().padding(vertical = 5.dp)) {
+        Row(Modifier.padding(14.dp), verticalAlignment = Alignment.CenterVertically) {
+            Box(
+                Modifier.size(10.dp).clip(CircleShape)
+                    .background(if (ok) Color(0xFF2EAB6B) else Coral)
+            )
+            Spacer(Modifier.width(12.dp))
+            Column(Modifier.weight(1f)) {
+                Text(title, style = MaterialTheme.typography.titleMedium)
+                Text(desc, style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
+            }
+            TextButton(onClick = onClick) { Text(if (ok) "Réglages" else "Autoriser") }
+        }
+    }
 }

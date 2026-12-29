@@ -59,24 +59,24 @@ jobs:
       - name: Prepare APK artifact
         run: |
           mkdir -p dist
-          cp app/build/outputs/apk/release/app-release.apk dist/Ami-2.0.1.apk || cp app/build/outputs/apk/release/*.apk dist/Ami-2.0.1.apk
+          cp app/build/outputs/apk/release/app-release.apk dist/Ami-2.1.0.apk || cp app/build/outputs/apk/release/*.apk dist/Ami-2.1.0.apk
           ls -lh dist/
 
       - name: Upload APK artifact
         uses: actions/upload-artifact@v4
         with:
-          name: Ami-2.0.1-release
-          path: dist/Ami-2.0.1.apk
+          name: Ami-2.1.0-release
+          path: dist/Ami-2.1.0.apk
           retention-days: 30
 
       - name: Publish GitHub Release (on tag)
         if: startsWith(github.ref, 'refs/tags/v')
         uses: softprops/action-gh-release@v2
         with:
-          files: dist/Ami-2.0.1.apk
+          files: dist/Ami-2.1.0.apk
           name: Ami ${{ github.ref_name }}
           body: |
-            Ami 2.0.1 — correctif d'installation (manifeste <queries> conforme à l'original) + nouvelle icône.
+            Ami 2.1.0 — restauration des fonctions de la 1.x (mémo vocal, arabe, styles de messages, périodes par défaut, onboarding, éditeur intervalle/jours) et design repensé.
 
             - Réveil vocal corrigé : plus de modèle Vosk à télécharger, reconnaissance sur l'appareil, redémarrage automatique de l'écoute, correspondance tolérante (« salue ami » → ça réveille), micro libéré avant la commande, reprise après redémarrage de l'appareil.
             - Design repensé : accueil clair (prochain rappel, statut d'écoute toujours visible, gros bouton micro), rappels et historique organisés en cartes, réglages regroupés avec diagnostic.
