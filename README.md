@@ -4,7 +4,9 @@
 
 ## État du dépôt
 
-Ce dépôt contient pour l'instant :
+> **Mise à jour — Ami 2.0.0** : une refonte complète et compilable est maintenant dans ce dépôt (code Kotlin/Compose sous `app/`, compilation par GitHub Actions, APK publié en artefact et en Release GitHub). Le réveil vocal « Salut Ami » est corrigé (plus de modèle Vosk à télécharger, écoute sur l'appareil qui redémarre seule, correspondance tolérante, reprise après redémarrage) et l'interface est entièrement repensée. Détails : [docs/07-version-2.md](docs/07-version-2.md). Les sections ci-dessous décrivent l'analyse de la 1.1.0 d'origine.
+
+Ce dépôt contient :
 
 - une **documentation complète** du fonctionnement de l'application d'origine (architecture, base de données, planification, livraison, voix, compréhension du langage, écrans, réglages, sauvegarde, limites) ;
 - les **ressources de référence** extraites de l'APK (manifeste, chaînes EN/FR/AR, icônes/vecteurs, règles de sauvegarde) ;

@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Ami</string>
+    <string name="tile_label">Parler à Ami</string>
+    <string name="shortcut_talk">Parler à Ami</string>
+    <string name="channel_reminders">Rappels</string>
+    <string name="channel_reminders_silent">Rappels silencieux</string>
+    <string name="channel_calls">Appels Ami</string>
+    <string name="channel_listening">Écoute en arrière-plan</string>
+    <string name="channel_status">Statut Ami</string>
+</resources>
