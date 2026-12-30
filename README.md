@@ -4,7 +4,7 @@
 
 ## État du dépôt
 
-> **Mise à jour — Ami 2.0.0** : une refonte complète et compilable est maintenant dans ce dépôt (code Kotlin/Compose sous `app/`, compilation par GitHub Actions, APK publié en artefact et en Release GitHub). Le réveil vocal « Salut Ami » est corrigé (plus de modèle Vosk à télécharger, écoute sur l'appareil qui redémarre seule, correspondance tolérante, reprise après redémarrage) et l'interface est entièrement repensée. Détails : [docs/07-version-2.md](docs/07-version-2.md). Les sections ci-dessous décrivent l'analyse de la 1.1.0 d'origine.
+> **Mise à jour — Ami 2.2.0** : l'application est entièrement réécrite en Kotlin / Jetpack Compose (`app/`), compilée par GitHub Actions et publiée en Release GitHub. La 2.2.0 apporte une identité de marque complète (icône adaptative bulle souriante corail sur violet, police Plus Jakarta Sans embarquée, écran de démarrage), un design system premium, des écrans repensés (accueil, rappels, historique, réglages en hub, alerte, bienvenue) et une interface FR / EN / AR avec RTL. Toutes les fonctions restaurées de la 1.x sont conservées : mémo vocal, parseur arabe, styles de messages, périodes par défaut, récurrences complètes, sauvegarde JSON. Détails : [docs/08-version-2.2.md](docs/08-version-2.2.md) et [docs/07-version-2.md](docs/07-version-2.md). Les sections ci-dessous décrivent l'analyse de la 1.1.0 d'origine.
 
 Ce dépôt contient :
 
@@ -14,7 +14,7 @@ Ce dépôt contient :
 - les **chaînes de l'application** dans un format exploitable (`design/app_strings.json` et `.csv`) ;
 - une **feuille de route** de refonte et d'évolutions.
 
-Il ne contient **pas encore** de projet Gradle compilable : la prochaine étape est de choisir la direction (reprise en Kotlin/Compose propre, ou patch minimal) puis d'écrire le code source.
+Le projet Gradle compilable se trouve dans `app/` (Kotlin 2.0.20, AGP 8.6.1, Compose 1.7.3 / Material 3, Room 2.6.1, minSdk 26, targetSdk 35). Le workflow `.github/workflows/build.yml` lance les tests unitaires, construit l'APK release signé et publie la Release sur les tags `v*`.
 
 ## Ce que fait Ami
 
