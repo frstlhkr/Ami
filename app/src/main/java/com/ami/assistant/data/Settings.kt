@@ -31,7 +31,7 @@ class AmiSettings(context: Context) {
 
     /** Assistant language for parsing/TTS: "fr", "en" or "ar". */
     var language: String
-        get() = prefs.getString(KEY_LANG, "fr") ?: "fr"
+        get() = prefs.getString(KEY_LANG, null) ?: defaultLanguage()
         set(v) = prefs.edit().putString(KEY_LANG, when (v) { "en" -> "en"; "ar" -> "ar"; else -> "fr" }).apply()
 
     /** Message template style: "FRIENDLY" | "SHORT" | "CUSTOM". */
@@ -103,10 +103,16 @@ class AmiSettings(context: Context) {
         set(v) = prefs.edit().putInt(KEY_THEME, v).apply()
 
     var dynamicColor: Boolean
-        get() = prefs.getBoolean(KEY_DYNAMIC, true)
+        get() = prefs.getBoolean(KEY_DYNAMIC, false)
         set(v) = prefs.edit().putBoolean(KEY_DYNAMIC, v).apply()
 
     fun clearAll() = prefs.edit().clear().apply()
+
+    /** First-launch language follows the device when it is one Ami speaks. */
+    private fun defaultLanguage(): String {
+        val code = java.util.Locale.getDefault().language
+        return if (code == "en" || code == "ar") code else "fr"
+    }
 
     companion object {
         private const val KEY_WAKE = "background_listening"

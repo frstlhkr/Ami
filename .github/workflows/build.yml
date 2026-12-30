@@ -59,29 +59,34 @@ jobs:
       - name: Prepare APK artifact
         run: |
           mkdir -p dist
-          cp app/build/outputs/apk/release/app-release.apk dist/Ami-2.1.0.apk || cp app/build/outputs/apk/release/*.apk dist/Ami-2.1.0.apk
+          cp app/build/outputs/apk/release/app-release.apk dist/Ami-2.2.0.apk || cp app/build/outputs/apk/release/*.apk dist/Ami-2.2.0.apk
           ls -lh dist/
 
       - name: Upload APK artifact
         uses: actions/upload-artifact@v4
         with:
-          name: Ami-2.1.0-release
-          path: dist/Ami-2.1.0.apk
+          name: Ami-2.2.0-release
+          path: dist/Ami-2.2.0.apk
           retention-days: 30
 
       - name: Publish GitHub Release (on tag)
         if: startsWith(github.ref, 'refs/tags/v')
         uses: softprops/action-gh-release@v2
         with:
-          files: dist/Ami-2.1.0.apk
+          files: dist/Ami-2.2.0.apk
           name: Ami ${{ github.ref_name }}
           body: |
-            Ami 2.1.0 — restauration des fonctions de la 1.x (mémo vocal, arabe, styles de messages, périodes par défaut, onboarding, éditeur intervalle/jours) et design repensé.
+            Ami 2.2.0 — grande refonte visuelle « premium » et nouvelle identité de marque, avec toutes les fonctions de la 2.1.0.
 
-            - Réveil vocal corrigé : plus de modèle Vosk à télécharger, reconnaissance sur l'appareil, redémarrage automatique de l'écoute, correspondance tolérante (« salue ami » → ça réveille), micro libéré avant la commande, reprise après redémarrage de l'appareil.
-            - Design repensé : accueil clair (prochain rappel, statut d'écoute toujours visible, gros bouton micro), rappels et historique organisés en cartes, réglages regroupés avec diagnostic.
-            - Rappels fiables : échéances exactes, ré-armement au démarrage, modes Notification / Voix / Appel, snooze, récurrences.
-            - Sauvegarde JSON compatible avec la v1.
+            - Nouvelle identité Ami : icône adaptative (bulle souriante corail sur violet royal), icône monochrome, écran de démarrage et marque dans l'app.
+            - Design system complet : palette violet/corail, typographie Plus Jakarta Sans embarquée, coins généreux, composants partagés.
+            - Accueil : salutation et date, carte « Prochain rappel » en dégradé avec compte à rebours, tuiles de statistiques, panneau assistant animé (micro à ondes, bulles de conversation, suggestions, mémo vocal, composeur).
+            - Rappels : recherche, filtres (Tous, Aujourd'hui, Récurrents, Mémos), liste groupée par jour, rappels « à traiter », éditeur en feuille basse (date, heure, répétition, intervalle, jours, livraison).
+            - Historique : journal groupé par jour avec statistiques et effacement.
+            - Réglages réorganisés en hub avec sous-écrans : réveil vocal, voix et langue, livraison et périodes (sélecteurs d'heure), mémo vocal, apparence (aperçus de thème), diagnostic (état en direct), données et confidentialité, à propos.
+            - Écran d'alerte repensé : dégradé, anneaux animés, action « Terminé » mise en avant, mode appel en plein écran.
+            - Nouvel accompagnement de bienvenue en 3 pages avec choix de langue et état réel des autorisations.
+            - Corrections : l'indicateur « Ami vous répond » se coupe à la fin de la voix, bornes de snooze et de répétition, retour système dans les sous-écrans.
             Installation : désinstallez l'ancienne version signée avec l'ancienne clé (ou exportez vos rappels en JSON depuis Réglages, puis importez-les).
 
   build-alt:

@@ -1,6 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <color name="ami_teal">#00897B</color>
-    <color name="ami_coral">#FF7A59</color>
-    <color name="ami_background">#F7FAF9</color>
+    <color name="ami_primary">#6C5CE7</color>
+    <color name="ami_accent">#FF7A59</color>
+    <color name="ami_background">#F7F5FC</color>
+    <color name="ami_splash">#2A1E8F</color>
 </resources>

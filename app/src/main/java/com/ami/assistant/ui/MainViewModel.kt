@@ -83,7 +83,7 @@ class MainViewModel(app: Application) : AndroidViewModel(app) {
 
     var pendingExportJson: String? = null
 
-    private val tts by lazy { TtsManager(app) }
+    private val tts by lazy { TtsManager(app).also { engine -> engine.onDone = { _speaking.value = false } } }
 
     init {
         // Re-arm alarms on every launch (1.x behaviour, kept): heals after force-stop/kills.
@@ -116,6 +116,12 @@ class MainViewModel(app: Application) : AndroidViewModel(app) {
     fun finishOnboarding() {
         settings.onboardingDone = true
         onboardingState.value = true
+    }
+
+    /** Re-open the first-launch tour from Settings -> About. */
+    fun replayOnboarding() {
+        settings.onboardingDone = false
+        onboardingState.value = false
     }
 
     fun say(text: String, speak: Boolean = true) {
@@ -160,6 +166,12 @@ class MainViewModel(app: Application) : AndroidViewModel(app) {
                     return
                 }
                 "memoTime" -> {
+                    val norm = com.ami.assistant.domain.TextNormalizer.normalize(raw)
+                    if (norm.startsWith("non") || norm.startsWith("annul") || norm.startsWith("no") || norm.startsWith("cancel") || norm.startsWith("لا")) {
+                        pendingDraft = null; awaiting = null; pendingMemoPath = null
+                        say(if (fr()) "D'accord, le mémo est annulé." else "OK, memo cancelled.")
+                        return
+                    }
                     val outcome = CommandParser.parse("rappel $raw", lang, now, zone, periodTimes(), settings.useDefaultPeriodTimes)
                     if (outcome is ParseOutcome.Create) {
                         val draft = outcome.draft.copy(
@@ -358,7 +370,7 @@ class MainViewModel(app: Application) : AndroidViewModel(app) {
     }
     fun setWakePhrase(v: String) { settings.wakePhrase = v; wakePhraseState.value = settings.wakePhrase }
     fun setDelivery(v: String) { settings.defaultDelivery = v; deliveryState.value = v }
-    fun setSnooze(v: Int) { settings.snoozeMinutes = v; snoozeState.value = settings.snoozeMinutes }
+    fun setSnooze(v: Int) { settings.snoozeMinutes = v.coerceIn(1, 240); snoozeState.value = settings.snoozeMinutes }
     fun setLanguage(v: String) { settings.language = v; languageState.value = v }
     fun setTheme(v: Int) { settings.themeMode = v; themeState.value = v }
     fun setDynamic(v: Boolean) { settings.dynamicColor = v; dynamicState.value = v }
@@ -425,7 +437,7 @@ class MainViewModel(app: Application) : AndroidViewModel(app) {
 
     fun setStyle(v: String) { settings.templateStyle = v; styleState.value = v }
     fun setCustomTemplate(v: String) { settings.customTemplate = v; customTemplateState.value = v }
-    fun setRepeat(v: Int) { settings.spokenRepeat = v; repeatState.value = settings.spokenRepeat }
+    fun setRepeat(v: Int) { settings.spokenRepeat = v.coerceIn(1, 3); repeatState.value = settings.spokenRepeat }
     fun setAlwaysConfirm(v: Boolean) { settings.alwaysConfirm = v; confirmState.value = v }
     fun setUsePeriods(v: Boolean) { settings.useDefaultPeriodTimes = v; periodsState.value = v }
     fun setMorning(v: String) { settings.morningTime = v; morningState.value = v }

@@ -13,16 +13,24 @@ import android.util.Log
 import android.widget.Toast
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
+import androidx.activity.enableEdgeToEdge
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.activity.viewModels
+import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.platform.LocalLayoutDirection
+import androidx.compose.ui.unit.LayoutDirection
 import androidx.core.content.ContextCompat
 import androidx.core.content.pm.ShortcutInfoCompat
 import androidx.core.content.pm.ShortcutManagerCompat
 import androidx.core.graphics.drawable.IconCompat
 import com.ami.assistant.AmiApp
 import com.ami.assistant.system.NotificationHelper
+import com.ami.assistant.ui.components.UiLang
+import com.ami.assistant.ui.screens.AmiAppRoot
 import com.ami.assistant.ui.theme.AmiTheme
 import com.ami.assistant.voice.WakeWordService
 
@@ -30,7 +38,7 @@ class MainActivity : ComponentActivity() {
 
     private val vm: MainViewModel by viewModels()
     private var recognizer: SpeechRecognizer? = null
-    private var pendingRoute: String? = null
+    private var pendingRoute by mutableStateOf<String?>(null)
     private var greetingShown = false
 
     private val voiceDialogLauncher = registerForActivityResult(
@@ -58,6 +66,7 @@ class MainActivity : ComponentActivity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+        enableEdgeToEdge()
         NotificationHelper.ensureChannels(this)
         registerShortcuts()
         NotificationHelper.cancelStatus(this)
@@ -67,13 +76,18 @@ class MainActivity : ComponentActivity() {
         setContent {
             val themeMode by vm.themeState.collectAsState()
             val dynamic by vm.dynamicState.collectAsState()
-            AmiTheme(themeMode = themeMode, dynamicColor = dynamic) {
-                AmiAppRoot(
-                    vm = vm,
-                    initialRoute = pendingRoute,
-                    onMicClick = { startVoiceInput() },
-                    onRequestMic = { requestMicIfNeeded() }
-                )
+            val language by vm.languageState.collectAsState()
+            UiLang.code = language
+            val direction = if (language == "ar") LayoutDirection.Rtl else LayoutDirection.Ltr
+            CompositionLocalProvider(LocalLayoutDirection provides direction) {
+                AmiTheme(themeMode = themeMode, dynamicColor = dynamic) {
+                    AmiAppRoot(
+                        vm = vm,
+                        initialRoute = pendingRoute,
+                        onMicClick = { startVoiceInput() },
+                        onRequestMic = { requestMicIfNeeded() }
+                    )
+                }
             }
         }
         // Hands-free listening: (re)start while we are in the foreground.
@@ -101,6 +115,7 @@ class MainActivity : ComponentActivity() {
 
         if (!commandText.isNullOrBlank()) {
             // « Salut Ami, rappelle-moi… » — remainder of the wake sentence.
+            pendingRoute = "home"
             vm.handleUserText(commandText)
             intent.removeExtra(EXTRA_COMMAND_TEXT)
             return
@@ -110,17 +125,19 @@ class MainActivity : ComponentActivity() {
         }
         val memo = intent.action == "com.ami.assistant.action.MEMO" || intent.getBooleanExtra("memo", false)
         if (memo) {
+            pendingRoute = "home"
             Handler(Looper.getMainLooper()).postDelayed({
                 if (WakeWordService.hasMicPermission(this)) vm.startMemo()
                 else micPermissionLauncher.launch(Manifest.permission.RECORD_AUDIO)
             }, 500)
         }
         if (autoListen) {
+            pendingRoute = "home"
             // Slight delay so the activity/window is ready and any wake
             // recogniser has released the microphone.
             Handler(Looper.getMainLooper()).postDelayed({ maybeAutoListen() }, 450)
         }
-        if (!first) pendingRoute = intent.getStringExtra("route")
+        @Suppress("UNUSED_EXPRESSION") first
     }
 
     private fun maybeAutoListen() {

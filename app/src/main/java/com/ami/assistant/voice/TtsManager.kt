@@ -14,6 +14,15 @@ class TtsManager(context: Context) {
     @Volatile var pendingText: String? = null
     @Volatile var pendingLang: String = "fr"
     @Volatile var pendingRate: Float = 1.0f
+    /** Invoked on the TTS thread when the engine finishes (or fails) speaking. */
+    @Volatile var onDone: (() -> Unit)? = null
+
+    private val progressListener = object : android.speech.tts.UtteranceProgressListener() {
+        override fun onStart(utteranceId: String?) = Unit
+        override fun onDone(utteranceId: String?) { onDone?.invoke() }
+        @Deprecated("Deprecated in Java")
+        override fun onError(utteranceId: String?) { onDone?.invoke() }
+    }
 
     private val listener = TextToSpeech.OnInitListener { status ->
         ready = status == TextToSpeech.SUCCESS
@@ -29,7 +38,9 @@ class TtsManager(context: Context) {
     }
 
     init {
-        tts = TextToSpeech(context.applicationContext, listener)
+        tts = TextToSpeech(context.applicationContext, listener).also {
+            runCatching { it.setOnUtteranceProgressListener(progressListener) }
+        }
     }
 
     fun speak(text: String, lang: String, rate: Float = 1.0f, queueAdd: Boolean = false) {
